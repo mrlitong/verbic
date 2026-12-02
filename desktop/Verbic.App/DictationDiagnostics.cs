@@ -515,7 +515,7 @@ internal static partial class DictationDiagnostics
         if (!streaming)
         {
             using var probe = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-            var connected = await AppState.ConnectToCloud(key, false, state.Config.Polish, state.Vocabulary.Snapshot(), probe.Token);
+            var connected = await AppState.ConnectToCloud(key, false, state.Config.Polish, probe.Token);
             report.Check(connected.CorrectionAvailable, "batch connection test validates speech and text services");
         }
         var overlay = new Overlay(PreviewDiagnostics.NoPlatformWindows) { Offscreen = true };
@@ -675,7 +675,7 @@ internal static partial class DictationDiagnostics
         Microphones = () => [], // The tray lists simulated devices only.
         LevelSource = _ => throw new NotSupportedException("The dictation self-test has no settings page."),
         SaveSettings = (_, _) => throw new NotSupportedException("The dictation self-test never saves settings."),
-        TestConnection = (_, _, _, _, _) => throw new NotSupportedException("The dictation self-test has no settings page."),
+        TestConnection = (_, _, _, _) => throw new NotSupportedException("The dictation self-test has no settings page."),
     };
 
     static async Task MicrophoneWarningChecksAsync(App app, string root, Func<IAudioRecording, IAudioRecording> microphone, Report report)

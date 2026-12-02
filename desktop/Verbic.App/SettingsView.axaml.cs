@@ -110,6 +110,7 @@ public partial class SettingsView : UserControl, IDisposable
     {
         app = state; hasSavedKey = app.HasSavedKey;
         RebuildMeterBrushes();
+        app.UpdatesChanged += RefreshUpdate;
         app.LoginStartup.Changed += RefreshLoginStartup;
         microphoneTest = new MicrophoneTestSession(CreateObservedSource,
             a => { if (Dispatcher.UIThread.CheckAccess()) a(); else Dispatcher.UIThread.Post(a); },
@@ -217,8 +218,25 @@ public partial class SettingsView : UserControl, IDisposable
         MacKeyStorageHint.IsVisible = !KeyStorageHint.IsVisible;
         refreshing = false;
         RefreshLoginStartup();
+        RefreshUpdate();
         RefreshKey();
     }
+    void RefreshUpdate()
+    {
+        CurrentBuild.Text = app.VersionLabel;
+        CheckUpdate.IsVisible = UpdatePreference.IsVisible = app.StableBuild;
+        CheckUpdate.IsEnabled = !app.Installing;
+        UpdateToggle.IsChecked = app.Config.AutomaticUpdates;
+        UpdateStatus.Text = app.UpdateMessage;
+        UpdateStatus.IsVisible = !string.IsNullOrEmpty(UpdateStatus.Text);
+    }
+    async void CheckUpdate_Click(object? sender, RoutedEventArgs e)
+    {
+        if (app.CheckUpdates is { } check) await check();
+    }
+    void UpdateToggle_Click(object? sender, RoutedEventArgs e) =>
+        Save(app.Config with { AutomaticUpdates = UpdateToggle.IsChecked == true }, UpdateError);
+
     void RefreshLoginStartup()
     {
         var login = app.LoginStartup;
@@ -482,7 +500,7 @@ public partial class SettingsView : UserControl, IDisposable
         try
         {
             key = ApiKey.Text!.Trim();
-            var result = await app.TestConnection(key, app.Config.StreamingOutput, app.Config.Polish, app.Vocabulary.Snapshot(), request.Token);
+            var result = await app.TestConnection(key, app.Config.StreamingOutput, app.Config.Polish, request.Token);
             request.Token.ThrowIfCancellationRequested();
             if (!active || disposed) return;
             tested = true;
@@ -614,6 +632,7 @@ public partial class SettingsView : UserControl, IDisposable
     {
         if (disposed) return;
         Leave(); disposed = true;
+        app.UpdatesChanged -= RefreshUpdate;
         app.LoginStartup.Changed -= RefreshLoginStartup;
         app.MicrophonesChanged -= PresentMicrophones; app.TrayMicrophoneSelected -= StopMicrophone;
         app.SettingsChanged -= RefreshSettings; app.ShortcutChanged -= RefreshSettings;

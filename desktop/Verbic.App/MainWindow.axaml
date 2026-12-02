@@ -58,6 +58,10 @@
             </Button>
           </StackPanel>
           <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Spacing="4">
+            <StackPanel Name="UpdateNotice" IsVisible="False" Spacing="3" Margin="10,0,0,8">
+              <TextBlock Name="ReadyVersion" Classes="secondary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+              <Button Name="RestartUpdate" HorizontalAlignment="Left" Classes="textAction" Padding="8,4" Margin="-8,0,0,0" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" Content="{local:Loc Update.Restart}" Click="RestartUpdate_Click"/>
+            </StackPanel>
             <Button Name="PerformanceNav" Classes="nav" Click="Performance_Click" AutomationProperties.Name="{local:Loc Performance.Title}">
               <Panel>
                 <Border Classes="navBar" Width="3" Height="16" CornerRadius="1.5" Margin="1,0,0,0" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"/>

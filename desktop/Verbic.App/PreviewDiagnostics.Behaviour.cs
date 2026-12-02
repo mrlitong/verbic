@@ -45,6 +45,26 @@ internal static partial class PreviewDiagnostics
 
     static void SettingsBehaviour(Action<bool, string> check)
     {
+        var update = NewFixture().State;
+        var bridge = new FakeDictation(false);
+        update.Dictation = bridge;
+        update.Update(UpdateStage.Ready, "1.0.2");
+        check(!update.CanInstallUpdate, "active dictation or retry blocks update handoff");
+        bridge.IsIdle = true;
+        var outstanding = new TaskCompletionSource();
+        bridge.AudioRelease = outstanding.Task;
+        check(!update.CanInstallUpdate, "an outstanding microphone release blocks update handoff");
+        bridge.AudioRelease = Task.CompletedTask;
+        bridge.ClipboardRelease = outstanding.Task;
+        check(!update.CanInstallUpdate, "an outstanding clipboard restoration blocks update handoff");
+        outstanding.SetResult();
+        bridge.HasVolatileRetry = true;
+        check(!update.CanInstallUpdate, "memory-only retry audio survives an update request");
+        bridge.HasVolatileRetry = false;
+        check(update.CanInstallUpdate, "an idle client can apply its verified update");
+        update.Installing = true;
+        check(!update.CanChangeData && !update.BeginSettingsActivity(SettingsActivity.Microphone),
+            "install handoff excludes new data transfers and microphone tests");
         DiagnosticFeedbackViewportChecks(check);
         var fixture = NewFixture(Data.Empty);
         var window = OpenSettings(fixture);

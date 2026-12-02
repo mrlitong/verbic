@@ -12,6 +12,23 @@ internal static class WindowsLoginStartup
     const string Name = "Verbic";
     static string Command => $"\"{Environment.ProcessPath}\" --tray";
 
+    // Migrate only the previous Verbic command. Keep Task Manager's approval bytes untouched.
+    public static void MigrateInstalledPath()
+    {
+        try
+        {
+            using var run = Registry.CurrentUser.OpenSubKey(RunPath, writable: true);
+            if (run?.GetValue(Name) is not string old || string.Equals(old, Command, StringComparison.OrdinalIgnoreCase)
+                || !old.StartsWith('"') || !old.EndsWith("\" --tray", StringComparison.OrdinalIgnoreCase)) return;
+            string path = old[1..^8];
+            if (!Path.IsPathFullyQualified(path) || !string.Equals(Path.GetFileName(path), "Verbic.exe", StringComparison.OrdinalIgnoreCase)
+                || !File.Exists(path)) return;
+            var identity = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
+            if (identity.ProductName is { Length: > 0 } name && name == System.Diagnostics.FileVersionInfo.GetVersionInfo(Environment.ProcessPath!).ProductName) run.SetValue(Name, Command, RegistryValueKind.String);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or SecurityException or ArgumentException) { }
+    }
+
     public static bool IsEnabled()
     {
         try

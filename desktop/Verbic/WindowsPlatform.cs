@@ -50,7 +50,8 @@ internal static class WindowsPlatform
         return new AppPlatform
         {
             Kind = PlatformKind.Windows,
-            LoginStartup = new(() => Task.Run(() => WindowsLoginStartup.IsEnabled() ? LoginStartupState.On : LoginStartupState.Off), enabled => Task.Run(() => WindowsLoginStartup.Change(enabled))),
+            Updates = new(WindowsUpdate.CanInstall, WindowsUpdate.Install),
+        LoginStartup = new(() => Task.Run(() => WindowsLoginStartup.IsEnabled() ? LoginStartupState.On : LoginStartupState.Off), enabled => Task.Run(() => WindowsLoginStartup.Change(enabled))),
             Keys = KeyStore.Instance,
             Microphones = Microphone.Devices,
             WatchMicrophones = changed => new MicrophoneNotifications(changed),
@@ -97,6 +98,7 @@ internal sealed class WindowsShortcutListener : IShortcutListener
         hotkeys = new Hotkeys(context: context);
     }
 
+    public event Action? SessionInactive { add => hotkeys.SessionInactive += value; remove => hotkeys.SessionInactive -= value; }
     public event Action<ShortcutActivation>? Activation { add => hotkeys.Activation += value; remove => hotkeys.Activation -= value; }
     public event Action? Cancel { add => hotkeys.Cancel += value; remove => hotkeys.Cancel -= value; }
     public event Action<string>? Diagnostic { add => hotkeys.Diagnostic += value; remove => hotkeys.Diagnostic -= value; }

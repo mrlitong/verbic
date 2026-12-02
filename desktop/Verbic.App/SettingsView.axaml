@@ -126,6 +126,31 @@
           </StackPanel>
         </Border>
 
+        <TextBlock Classes="groupTitle" Text="{local:Loc Update.Title}" Margin="0,7,0,0"/>
+        <Border Classes="settingsGroup">
+          <StackPanel Name="UpdateSection" Spacing="7">
+            <StackPanel Name="UpdatePreference" Spacing="7">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                  <TextBlock Classes="settingLabel" Text="{local:Loc Update.Auto}" TextWrapping="Wrap"/>
+                  <TextBlock Classes="secondary" Text="{local:Loc Update.AutoHint}" TextWrapping="Wrap"/>
+                </StackPanel>
+                <CheckBox Name="UpdateToggle" Grid.Column="1" VerticalAlignment="Center" Click="UpdateToggle_Click"
+                          AutomationProperties.Name="{local:Loc Update.Auto}" AutomationProperties.HelpText="{local:Loc Update.AutoHint}"/>
+              </Grid>
+              <Border Height="1" Background="{DynamicResource Line}"/>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2" VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock Name="CurrentBuild" Classes="settingLabel" TextWrapping="Wrap"/>
+                <TextBlock Name="UpdateStatus" Classes="secondary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+              </StackPanel>
+              <Button Name="CheckUpdate" Grid.Column="1" Theme="{StaticResource SecondaryAction}" Content="{local:Loc Update.Check}" Click="CheckUpdate_Click" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock Name="UpdateError" IsVisible="False" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+          </StackPanel>
+        </Border>
+
         <!-- 2. Shortcut -->
         <TextBlock Classes="groupTitle" Text="{local:Loc ShortcutWindow.Shortcut}" Margin="0,7,0,0"/>
         <Border Classes="settingsGroup">

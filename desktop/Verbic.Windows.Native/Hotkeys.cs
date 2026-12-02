@@ -166,6 +166,7 @@ public sealed class Hotkeys : IDisposable
             }
         });
     }
+    public event Action? SessionInactive;
     public event Action? Cancel;
     public bool IsCapturing => capturing;
     [StructLayout(LayoutKind.Sequential)] struct KeyData { public uint Key, Scan, Flags, Time; public IntPtr Extra; }
@@ -272,19 +273,21 @@ public sealed class Hotkeys : IDisposable
     }
     void PowerModeChanged(object sender, PowerModeChangedEventArgs e)
     {
-        if (e.Mode is PowerModes.Suspend or PowerModes.Resume) QueueSessionReset("power-resume");
+        if (e.Mode is PowerModes.Suspend or PowerModes.Resume)
+            QueueSessionReset("power-resume", e.Mode == PowerModes.Suspend);
     }
     void SessionSwitch(object sender, SessionSwitchEventArgs e)
     {
         if (e.Reason is SessionSwitchReason.SessionLock or SessionSwitchReason.SessionUnlock
             or SessionSwitchReason.ConsoleConnect or SessionSwitchReason.RemoteConnect)
-            QueueSessionReset("session-change");
+            QueueSessionReset("session-change", e.Reason == SessionSwitchReason.SessionLock);
     }
-    void QueueSessionReset(string reason)
+    void QueueSessionReset(string reason, bool inactive)
     {
         if (!disposed) hookDispatcher.BeginInvoke(() =>
         {
             if (disposed) return;
+            if (inactive) Post(() => SessionInactive?.Invoke());
             Interlocked.Increment(ref inputRevision);
             var completed = captureCompleted; EndCapture(); ResetGesture("session-reset");
             PostCapture(() => completed?.Invoke(null, L10n.Get("Hotkeys.SessionChanged")));

@@ -11,6 +11,7 @@ internal sealed record AppPlatform
 {
     // How the shared windows present this platform (PlatformKind).
     public required PlatformKind Kind { get; init; }
+    public UpdatePort? Updates { get; init; }
     public required LoginStartupPorts LoginStartup { get; init; }
     // macOS learns the login launch intent in didFinishLaunching, after App initialization.
     public Task<bool>? BackgroundLaunch { get; init; }

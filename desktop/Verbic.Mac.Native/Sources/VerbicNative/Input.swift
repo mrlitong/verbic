@@ -16,6 +16,20 @@ let transientPasteboardType = NSPasteboard.PasteboardType("org.nspasteboard.Tran
 
 // MARK: Frontmost application
 
+// A failed AX inspection is normally allowed to paste. A locked GUI session or the
+// login window must instead look like an absent target, including at the final PID check.
+func acceptsPasteTarget(bundleId: String?, session: [String: Any]?) -> Bool {
+    guard let session, session[kCGSessionLoginDoneKey] as? Bool == true else { return false }
+    return bundleId != "com.apple.loginwindow" && session["CGSSessionScreenIsLocked"] as? Bool != true
+}
+
+private func frontmostPasteTarget() -> NSRunningApplication? {
+    guard let app = NSWorkspace.shared.frontmostApplication,
+          acceptsPasteTarget(bundleId: app.bundleIdentifier, session: CGSessionCopyCurrentDictionary() as? [String: Any])
+    else { return nil }
+    return app
+}
+
 /// Writes the frontmost application's pid, bundle id and localized name (release strings with
 /// verbic_free). Returns 0, 1 when there is no frontmost application, 2 when it has already
 /// terminated, or -1 for a missing pid pointer. Values refresh on the main run loop.
@@ -29,7 +43,7 @@ public func verbic_input_frontmost(
     pid.pointee = 0
     bundleId?.pointee = nil
     name?.pointee = nil
-    guard let app = NSWorkspace.shared.frontmostApplication else { return 1 }
+    guard let app = frontmostPasteTarget() else { return 1 }
     pid.pointee = app.processIdentifier
     bundleId?.pointee = app.bundleIdentifier.flatMap(makeCString)
     name?.pointee = app.localizedName.flatMap(makeCString)
@@ -39,7 +53,7 @@ public func verbic_input_frontmost(
 /// Returns the frontmost application's pid, or 0 when there is none.
 @_cdecl("verbic_input_frontmost_pid")
 public func verbic_input_frontmost_pid() -> Int32 {
-    NSWorkspace.shared.frontmostApplication?.processIdentifier ?? 0
+    frontmostPasteTarget()?.processIdentifier ?? 0
 }
 
 // MARK: Chromium and Electron targets

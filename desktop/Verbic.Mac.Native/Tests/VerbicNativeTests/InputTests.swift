@@ -22,6 +22,16 @@ final class InputTests: XCTestCase {
                                  valueSettable: settable, editableAncestor: ancestor))
     }
 
+    func testLoginWindowAndLockedSessionHaveNoPasteTarget() {
+        let unlocked = [kCGSessionLoginDoneKey: true]
+        XCTAssertTrue(acceptsPasteTarget(bundleId: "com.apple.TextEdit", session: unlocked))
+        XCTAssertFalse(acceptsPasteTarget(bundleId: "com.apple.loginwindow", session: unlocked))
+        XCTAssertFalse(acceptsPasteTarget(bundleId: "com.apple.TextEdit",
+            session: [kCGSessionLoginDoneKey: true, "CGSSessionScreenIsLocked": true]))
+        XCTAssertFalse(acceptsPasteTarget(bundleId: nil, session: [kCGSessionLoginDoneKey: false]))
+        XCTAssertFalse(acceptsPasteTarget(bundleId: nil, session: nil))
+    }
+
     func testPasswordAndDisabledElementsBlockDelivery() {
         XCTAssertTrue(facts("AXTextField", subrole: "AXSecureTextField", settable: true).contains([.blocked, .secure]))
         XCTAssertTrue(facts("AXSecureTextField").contains(.blocked))

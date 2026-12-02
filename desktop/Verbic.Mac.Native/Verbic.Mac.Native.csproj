@@ -6,7 +6,6 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>Verbic.Mac.Native</AssemblyName>
     <RootNamespace>Verbic</RootNamespace>
-    <Version>0.1.0</Version>
     <Product>琢言 · Verbic</Product>
     <!-- SwiftPM sources and outputs are not MSBuild items. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);.build/**;.swiftpm/**;Sources/**;Tests/**</DefaultItemExcludes>

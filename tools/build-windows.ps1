@@ -1,4 +1,4 @@
-param([switch]$Publish, [string]$OutputDirectory, [string]$StagingDirectory)
+param([switch]$Publish, [string]$OutputDirectory, [string]$StagingDirectory, [string]$Version, [ValidateSet('dev','stable')][string]$Channel = 'dev')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 # Stage the whole desktop folder so project references such as ..\Verbic.Core resolve.
@@ -10,6 +10,9 @@ $source = Join-Path $root 'desktop'
 $inputs = @(foreach ($project in @('Verbic', 'Verbic.App', 'Verbic.Windows.Native', 'Verbic.Core')) {
     Get-ChildItem (Join-Path $source $project) -File -Recurse | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
 })
+$props = Join-Path $source 'Directory.Build.props'
+if (-not $Version) { $Version = ([xml](Get-Content -Raw $props)).Project.PropertyGroup.Version.InnerText }
+$inputs += Get-Item $props
 $inputs += Get-Item (Join-Path $root 'global.json'), $PSCommandPath
 $manifest = ($inputs | Sort-Object FullName | ForEach-Object {
     $_.FullName.Substring($root.Length).Replace('\', '/') + ':' + (Get-FileHash $_.FullName -Algorithm SHA256).Hash
@@ -24,7 +27,7 @@ if (Get-Command git -ErrorAction SilentlyContinue) {
         if ($LASTEXITCODE -eq 0 -and $head -match '^[0-9a-f]{40}$') { $revision = $head }
     } catch { } # Source fingerprint remains authoritative when Git is unavailable.
 }
-$identity = "0.1.0+$revision.$fingerprint"
+$identity = "$Version+$Channel.$revision.$fingerprint"
 $stage = if ($StagingDirectory) { $StagingDirectory } else { Join-Path $env:LOCALAPPDATA 'Verbic\build' }
 New-Item -ItemType Directory -Force $stage | Out-Null
 # Mirror source deletions as well as additions, so moved or deleted files never compile from a stale copy.
@@ -45,9 +48,9 @@ try {
     if ($Publish) {
         # Single file, self-contained; native libraries (Skia, HarfBuzz, ANGLE, the WPF runtime used by the
         # native layer) are not bundled and stay next to Verbic.exe.
-        dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true "-p:InformationalVersion=$identity" -p:IncludeSourceRevisionInInformationalVersion=false -o $OutputDirectory
+        dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true "-p:Version=$Version" "-p:VerbicChannel=$Channel" "-p:InformationalVersion=$identity" -p:IncludeSourceRevisionInInformationalVersion=false -o $OutputDirectory
     } else {
-        dotnet build $project -c Release "-p:InformationalVersion=$identity" -p:IncludeSourceRevisionInInformationalVersion=false
+        dotnet build $project -c Release "-p:Version=$Version" "-p:VerbicChannel=$Channel" "-p:InformationalVersion=$identity" -p:IncludeSourceRevisionInInformationalVersion=false
     }
     $buildExit = $LASTEXITCODE
 } finally {

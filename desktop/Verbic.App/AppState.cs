@@ -11,6 +11,7 @@ namespace Verbic;
 internal interface IDictationBridge
 {
     bool IsIdle { get; }
+    bool HasVolatileRetry => false;
     event Action? ActivityChanged;
     Task RetryHistoryAsync(Guid id);
     void ForgetHistoryResultIfRemoved();
@@ -26,6 +27,8 @@ internal interface IDictationBridge
 internal interface IShortcutListener : IDisposable
 {
     event Action<ShortcutActivation>? Activation;
+    // Lock, sleep or resignation of the active user session.
+    event Action? SessionInactive;
     // Escape while a recording is active (EnableCancel).
     event Action? Cancel;
     // Lifecycle and recovery reasons for hotkeys.log; never pressed keys or dictated text.
@@ -70,7 +73,7 @@ internal sealed partial class AppState
     public AppState(string folder, ThemeManager themes, Settings config, Func<DateTimeOffset>? clock = null)
     {
         Folder = folder; Themes = themes; Config = config;
-        TestConnection = (key, streaming, polish, vocabulary, token) => ConnectToCloud(key, streaming, polish, vocabulary, token, value => LocalDiagnostics.Record(folder, value));
+        TestConnection = (key, streaming, polish, token) => ConnectToCloud(key, streaming, polish, token, value => LocalDiagnostics.Record(folder, value));
         ReadPerformance = clear => LocalDiagnostics.PerformanceAsync(folder, clear);
         Now = clock ?? (() => DateTimeOffset.Now);
         Vocabulary = new VocabularyStore(Path.Combine(folder, "dictionary.json"));
@@ -157,7 +160,7 @@ internal sealed partial class AppState
     public Func<TopLevel, string, Task> Copy { get; init; } = CopyToClipboard;
     // Current-mode ASR plus a fixed, non-user text probe. ASR errors and caller cancellation
     // propagate; when ASR succeeds, report whether correction is available. Previews use no network.
-    public Func<string, bool, bool, IReadOnlyDictionary<string, int>, CancellationToken, Task<ConnectionCheckResult>> TestConnection { get; init; } = ConnectToCloud;
+    public Func<string, bool, bool, CancellationToken, Task<ConnectionCheckResult>> TestConnection { get; init; } = ConnectToCloud;
     public IShortcutListener? Hotkeys { get; set; }
 
     public IDictationBridge? Dictation
@@ -173,9 +176,9 @@ internal sealed partial class AppState
     }
 
     public string ShortcutText => ShortcutBinding.Parse(Config.Shortcut).Label;
-    public bool CanChangeData => (dictation?.IsIdle ?? true) && !transferringData;
+    public bool CanChangeData => (dictation?.IsIdle ?? true) && !TransferringData;
     // Windows checks App.transferringData before starting or retrying a recording.
-    public bool TransferringData => transferringData;
+    public bool TransferringData => transferringData || Installing;
     public bool DataRecoveryPending => File.Exists(Path.Combine(Folder, ".restore", "pending.json"));
     public bool HasSavedKey => !string.IsNullOrEmpty(Keys.Load());
     // Reads for an explicit user action (testing the connection) may ask for access (the macOS
@@ -287,9 +290,9 @@ internal sealed partial class AppState
 
     public void OpenBailianApiKeyConsole() => OpenHttpsUrl(BailianApiKeyUrl);
 
-    internal static Task<ConnectionCheckResult> ConnectToCloud(string key, bool streaming, bool polish, IReadOnlyDictionary<string, int> vocabulary, CancellationToken cancellation)
-        => ConnectToCloud(key, streaming, polish, vocabulary, cancellation, null);
-    static Task<ConnectionCheckResult> ConnectToCloud(string key, bool streaming, bool polish, IReadOnlyDictionary<string, int> vocabulary, CancellationToken cancellation,
+    internal static Task<ConnectionCheckResult> ConnectToCloud(string key, bool streaming, bool polish, CancellationToken cancellation)
+        => ConnectToCloud(key, streaming, polish, cancellation, null);
+    static Task<ConnectionCheckResult> ConnectToCloud(string key, bool streaming, bool polish, CancellationToken cancellation,
         Action<DiagnosticEvent>? diagnostic)
     {
         var trace = new DictationTrace(streaming, false) { Sink = diagnostic };
@@ -297,10 +300,10 @@ internal sealed partial class AppState
         async Task Recognize(CancellationToken token)
         {
             if (!streaming)
-                await new BatchRecognition(key, vocabulary, []).TranscribeAsync(new byte[32000], trace, token);
+                await new BatchRecognition(key, new Dictionary<string, int>(), []).TranscribeAsync(new byte[32000], trace, token);
             else
             {
-                await using var session = new DashScopeSession(key, polish, vocabulary);
+                await using var session = new DashScopeSession(key, polish);
                 session.AttachTrace(trace);
                 await session.ConnectAsync(token);
             }

@@ -15,7 +15,9 @@ mkdir -p "$output"
 output="$(cd "$output" && pwd)"
 app="$output/Verbic.app"
 executable="Verbic.Mac"
-version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$root/desktop/Verbic.Mac/Verbic.Mac.csproj" | head -1)"
+version="${VERBIC_VERSION:-$(dotnet msbuild "$root/desktop/Verbic.Mac/Verbic.Mac.csproj" -getProperty:Version)}"
+channel="${VERBIC_CHANNEL:-dev}"
+revision="${VERBIC_SOURCE_REVISION:-$(git -C "$root" rev-parse HEAD 2>/dev/null || echo source)}"
 
 identity="${VERBIC_CODESIGN_IDENTITY:-}"
 if [ -z "$identity" ]; then
@@ -40,7 +42,7 @@ fi
 publish="$output/publish"
 rm -rf "$publish" "$app"
 dotnet publish "$root/desktop/Verbic.Mac/Verbic.Mac.csproj" \
-    -c Release -r osx-arm64 --self-contained true -p:DebugType=none \
+    -c Release -r osx-arm64 --self-contained true -p:DebugType=none "-p:Version=$version" "-p:VerbicChannel=$channel" "-p:InformationalVersion=$version+$channel.$revision" -p:IncludeSourceRevisionInInformationalVersion=false \
     --artifacts-path "$output/artifacts" -o "$publish"
 for required in "$executable" libVerbicNative.dylib libAvaloniaNative.dylib; do
     if [ ! -f "$publish/$required" ]; then
@@ -127,6 +129,10 @@ sign() {
 # executable. codesign treats everything in Contents/MacOS as nested code, so the managed
 # assemblies and JSON files need their own signatures as well as the Mach-O files. The loop
 # runs in a subshell, so its failure stops the script through pipefail and errexit.
+if [ "$channel" = stable ]; then
+    [ "$identity" != "-" ] || { echo "Stable build requires Developer ID." >&2; exit 1; }
+    "$root/tools/release/mac/embed-sparkle.sh" "$app" "$identity" "${VERBIC_SPARKLE_CACHE:-$output/sparkle-cache}"
+fi
 find "$app/Contents/MacOS" -type f ! -name "$executable" -print0 | while IFS= read -r -d '' file; do
     sign "$file"
 done

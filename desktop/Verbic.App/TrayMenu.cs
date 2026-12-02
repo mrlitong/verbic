@@ -21,6 +21,7 @@ internal sealed class TrayMenu : IDisposable
     readonly NativeMenuItem lastResult, version;
     readonly Dictionary<NativeMenuItem, string> keys = new();
     NativeMenuItem microphone = new();
+    readonly NativeMenuItem update = new();
     IReadOnlyList<MicrophoneChoice>? shownChoices;
     string? shownStatus;
 
@@ -61,6 +62,8 @@ internal sealed class TrayMenu : IDisposable
         L10n.Instance.PropertyChanged += LanguageChanged;
         if (state is not null)
         {
+            update.Click += async (_, _) => { if (state.ApplyUpdate is { } apply) await apply(); };
+            state.UpdatesChanged += RefreshActivity;
             state.ActivityChanged += RefreshActivity;
             state.MicrophonesChanged += DevicesChanged;
             state.SettingsChanged += RefreshMicrophones;
@@ -89,7 +92,6 @@ internal sealed class TrayMenu : IDisposable
         RefreshMicrophones();
         foreach (var (item, key) in keys) item.Header = L10n.Get(key);
         // The product version is the head's (the entry assembly), which also stamps the macOS bundle.
-        version.Header = L10n.Get("TrayMenu.Version") + ProductVersion;
         RefreshToolTip();
     }
 
@@ -118,6 +120,18 @@ internal sealed class TrayMenu : IDisposable
     void RefreshActivity()
     {
         RefreshLastResult();
+        if (state?.UpdateStage == UpdateStage.Ready)
+        {
+            if (!menu.Items.Contains(update)) menu.Items.Insert(menu.Items.IndexOf(version) + 1, update);
+            update.Header = L10n.Get("Update.Restart") + " · " + state.UpdateVersion;
+            update.IsEnabled = state.CanInstallUpdate;
+            version.Header = state.UpdateMessage;
+        }
+        else
+        {
+            if (menu.Items.Contains(update)) menu.Items.Remove(update);
+            version.Header = L10n.Get("TrayMenu.Version") + ProductVersion;
+        }
         bool enabled = state is not null && state.MicrophonesReady && state.CanEditRecognition && !state.Exiting;
         // AppKit validates submenu parents differently from leaves. Replace only this item;
         // mutating Menu on an already-exported item also leaves stale exporter subscriptions.
@@ -170,6 +184,7 @@ internal sealed class TrayMenu : IDisposable
         L10n.Instance.PropertyChanged -= LanguageChanged;
         if (state is not null)
         {
+            state.UpdatesChanged -= RefreshActivity;
             state.ActivityChanged -= RefreshActivity;
             state.MicrophonesChanged -= DevicesChanged;
             state.SettingsChanged -= RefreshMicrophones;

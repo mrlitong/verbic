@@ -34,6 +34,7 @@ public partial class MainWindow : Window
         };
         DictionaryPage.Initialize(app); TranscriptionPage.Initialize(app); SettingsPage.Initialize(app);
         HelpPage.Initialize(app);
+        app.UpdatesChanged += RefreshUpdate; app.ActivityChanged += RefreshUpdate; RefreshUpdate();
         HelpPage.SettingsRequested += ShowSettings;
         HelpPage.DictionaryRequested += ShowDictionary;
         HelpPage.DiagnosticsRequested += ShowPerformance;
@@ -50,12 +51,23 @@ public partial class MainWindow : Window
         Deactivated += (_, _) => SettingsPage.Deactivate(); Activated += (_, _) => { SettingsPage.RefreshPermissions(); TranscriptionPage.RefreshState(); HelpPage.Refresh(); _ = app.LoginStartup.RefreshAsync(); };
         Closed += (_, _) =>
         {
+            app.UpdatesChanged -= RefreshUpdate; app.ActivityChanged -= RefreshUpdate;
             toastTimer.Stop(); HelpPage.Dispose(); PerformancePage.Dispose(); SettingsPage.Dispose(); TranscriptionPage.Dispose(); DictionaryPage.Dispose();
             app.Notice -= Message; app.CorrectionNoticeChanged -= CorrectionNotice; app.DataRestored -= Restored;
             L10n.Instance.PropertyChanged -= LanguageChanged;
         };
         Closing += (_, e) => { if (e.CloseReason == WindowCloseReason.WindowClosing && !app.Exiting) { e.Cancel = true; if (!app.TransferringData) Hide(); } };
         initialized = true; ApplySidebar(); RefreshWindowState();
+    }
+    void RefreshUpdate()
+    {
+        UpdateNotice.IsVisible = app.UpdateStage == UpdateStage.Ready;
+        ReadyVersion.Text = app.UpdateMessage;
+        RestartUpdate.IsEnabled = app.CanInstallUpdate;
+    }
+    async void RestartUpdate_Click(object? sender, RoutedEventArgs e)
+    {
+        if (app.ApplyUpdate is { } apply) await apply();
     }
     internal AppState State => app;
     internal HistoryView HistoryPage => TranscriptionPage.History;
@@ -192,7 +204,8 @@ public partial class MainWindow : Window
     }
     void DismissToast() { toastTimer.Stop(); Toast.IsVisible = false; Feedback.Text = ""; toastText = null; correctionToast = false; }
     void LanguageChanged(object? sender, PropertyChangedEventArgs e)
-    { DictionaryPage.ClearFeedback(); RefreshWindowState(); if (toastText is not null) Feedback.Text = toastText(); }
+    {
+        RefreshUpdate(); DictionaryPage.ClearFeedback(); RefreshWindowState(); if (toastText is not null) Feedback.Text = toastText(); }
     void Restored() { DictionaryPage.Refresh(); TranscriptionPage.Refresh(); }
     internal DictionaryWordWindow? ActiveWordDialog { get; private set; }
     internal async Task<bool> EditDictionaryWord(string word)

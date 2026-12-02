@@ -2,6 +2,58 @@
   "culture": "en",
   "nativeName": "English",
   "messages": {
+    "Update.Title": {
+      "text": "Software updates",
+      "source": "软件更新"
+    },
+    "Update.AutoHint": {
+      "text": "Check at startup and about once a day. You can still check manually when this is off.",
+      "source": "启动时及此后约每天检查一次。关闭后仍可手动检查。"
+    },
+    "Update.Auto": {
+      "text": "Automatically check for updates",
+      "source": "自动检查更新"
+    },
+    "Update.Check": {
+      "text": "Check for updates",
+      "source": "检查更新"
+    },
+    "Update.Checking": {
+      "text": "Checking for updates…",
+      "source": "正在检查更新…"
+    },
+    "Update.Latest": {
+      "text": "You’re up to date",
+      "source": "已是最新版本"
+    },
+    "Update.Downloading": {
+      "text": "Version {0} is downloading…",
+      "source": "发现新版 {0}，正在下载…"
+    },
+    "Update.Ready": {
+      "text": "Version {0} is ready",
+      "source": "新版 {0} 已就绪"
+    },
+    "Update.Failed": {
+      "text": "Couldn’t check for updates. Try again later.",
+      "source": "检查失败，请稍后再试"
+    },
+    "Update.Restart": {
+      "text": "Restart and update",
+      "source": "重启并更新"
+    },
+    "Update.Applying": {
+      "text": "Updating Verbic…",
+      "source": "正在更新琢言…"
+    },
+    "Update.Version": {
+      "text": "Current version {0}",
+      "source": "当前版本 {0}"
+    },
+    "Update.DevVersion": {
+      "text": "Development build {0} · {1}",
+      "source": "开发版 {0} · {1}"
+    },
     "DesktopInput.ShortcutHeld": {
       "text": "A key is still held. Your text is ready to copy.",
       "source": "按键仍被按住，文字已为你保留"

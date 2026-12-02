@@ -8,6 +8,7 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.FirstOrDefault() == "--verify-upgrade-fixture") return UpgradeFixtureDiagnostics.Run(args, KeyStore.Instance);
         if (args.Any(a => a.StartsWith("--export-diagnostics", StringComparison.Ordinal))) return LocalDiagnostics.RunExport(args);
         // Every entry below renders text, so the font list is set before any of them starts Avalonia.
         WindowsPlatform.UseFonts();
@@ -31,6 +32,12 @@ internal static class Program
         // One app per user session; a second launch asks the running app to show its main window.
         using var instance = WindowsInstance.TryAcquire(WindowsInstance.Name);
         if (instance is null) { if (!args.Contains("--tray")) WindowsInstance.RequestShow(WindowsInstance.Name, WindowsInstance.AllowRunningAppToForeground); return 0; }
+        if (ReleaseUpdate.Stable && SoftwareUpdates.InstallerRunning()) return 0;
+        if (ReleaseUpdate.Stable && WindowsUpdate.CanInstall())
+        {
+            WindowsLoginStartup.MigrateInstalledPath();
+            if (WindowsUpdate.ApplyAtLaunch(args.Contains("--tray"))) return 0;
+        }
         running = instance;
         // Closing windows keeps the tray icon, as the WPF client's explicit shutdown did; --tray (login)
         // starts without windows.

@@ -10,7 +10,6 @@
     <Nullable>enable</Nullable>
     <AssemblyName>Verbic.Windows.Native</AssemblyName>
     <RootNamespace>Verbic</RootNamespace>
-    <Version>0.1.0</Version>
     <Product>琢言 · Verbic</Product>
   </PropertyGroup>
   <ItemGroup>

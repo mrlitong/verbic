@@ -2,6 +2,58 @@
   "culture": "zh-Hant",
   "nativeName": "繁體中文",
   "messages": {
+    "Update.Title": {
+      "text": "軟體更新",
+      "source": "软件更新"
+    },
+    "Update.AutoHint": {
+      "text": "啟動時及之後約每天檢查一次。關閉後仍可手動檢查。",
+      "source": "启动时及此后约每天检查一次。关闭后仍可手动检查。"
+    },
+    "Update.Auto": {
+      "text": "自動檢查更新",
+      "source": "自动检查更新"
+    },
+    "Update.Check": {
+      "text": "檢查更新",
+      "source": "检查更新"
+    },
+    "Update.Checking": {
+      "text": "正在檢查更新…",
+      "source": "正在检查更新…"
+    },
+    "Update.Latest": {
+      "text": "已是最新版本",
+      "source": "已是最新版本"
+    },
+    "Update.Downloading": {
+      "text": "發現新版 {0}，正在下載…",
+      "source": "发现新版 {0}，正在下载…"
+    },
+    "Update.Ready": {
+      "text": "新版 {0} 已就緒",
+      "source": "新版 {0} 已就绪"
+    },
+    "Update.Failed": {
+      "text": "檢查失敗，請稍後再試",
+      "source": "检查失败，请稍后再试"
+    },
+    "Update.Restart": {
+      "text": "重新啟動並更新",
+      "source": "重启并更新"
+    },
+    "Update.Applying": {
+      "text": "正在更新琢言…",
+      "source": "正在更新琢言…"
+    },
+    "Update.Version": {
+      "text": "目前版本 {0}",
+      "source": "当前版本 {0}"
+    },
+    "Update.DevVersion": {
+      "text": "開發版 {0} · {1}",
+      "source": "开发版 {0} · {1}"
+    },
     "DesktopInput.ShortcutHeld": {
       "text": "按鍵仍被按住，文字已為你保留",
       "source": "按键仍被按住，文字已为你保留"

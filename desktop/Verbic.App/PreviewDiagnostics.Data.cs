@@ -66,7 +66,7 @@ internal static partial class PreviewDiagnostics
     {
         TaskCompletionSource<ConnectionCheckResult>? pending;
         public List<(string Key, bool Streaming, bool Polish)> Calls { get; } = [];
-        public Task<ConnectionCheckResult> Connect(string key, bool streaming, bool polish, IReadOnlyDictionary<string, int> vocabulary, CancellationToken cancellation)
+        public Task<ConnectionCheckResult> Connect(string key, bool streaming, bool polish, CancellationToken cancellation)
         {
             Calls.Add((key, streaming, polish));
             pending = new TaskCompletionSource<ConnectionCheckResult>();
@@ -92,12 +92,16 @@ internal static partial class PreviewDiagnostics
     internal sealed class FakeDictation(bool idle) : IDictationBridge
     {
         public bool IsIdle { get; set; } = idle;
+        public bool HasVolatileRetry { get; set; }
+        public Task AudioRelease { get; set; } = Task.CompletedTask;
+        public Task ClipboardRelease { get; set; } = Task.CompletedTask;
         public event Action? ActivityChanged;
         public List<Guid> Retried { get; } = [];
         public Task RetryHistoryAsync(Guid id) { Retried.Add(id); return Task.CompletedTask; }
         public void ForgetHistoryResultIfRemoved() { }
         public Task CancelAsync() => Task.CompletedTask;
-        public Task WaitForAudioReleaseAsync() => Task.CompletedTask;
+        public Task WaitForAudioReleaseAsync() => AudioRelease;
+        public Task WaitForClipboardReleaseAsync() => ClipboardRelease;
         public void ResetResult() { }
         public void Raise() => ActivityChanged?.Invoke();
     }
@@ -107,6 +111,7 @@ internal static partial class PreviewDiagnostics
         public Action<string>? Preview;
         public Action<ShortcutBinding?, string?>? Completed;
         public event Action<ShortcutActivation>? Activation { add { } remove { } }
+        public event Action? SessionInactive { add { } remove { } }
         public event Action? Cancel { add { } remove { } }
         public event Action<string>? Diagnostic { add { } remove { } }
         public bool IsCapturing => Completed is not null;

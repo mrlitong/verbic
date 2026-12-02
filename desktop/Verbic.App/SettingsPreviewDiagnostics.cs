@@ -78,6 +78,17 @@ internal static partial class PreviewDiagnostics
         }
 
         var configured = NewFixture();
+        foreach (var (name, stage) in new[] { ("default", UpdateStage.Idle), ("ready", UpdateStage.Ready), ("busy", UpdateStage.Ready),
+            ("off", UpdateStage.Idle), ("latest", UpdateStage.Latest), ("downloading", UpdateStage.Downloading),
+            ("failed", UpdateStage.Failed), ("dev", UpdateStage.Idle) })
+        {
+            var sample = NewFixture();
+            sample.State.StableBuild = name != "dev";
+            sample.State.Config.AutomaticUpdates = name != "off";
+            if (name == "busy") sample.State.BeginDataTransfer();
+            sample.State.Update(stage, "1.0.2");
+            yield return Target("update-" + name, sample, w => w.SettingsPage.UpdateSection.BringIntoView());
+        }
         yield return Target("settings", configured);
         yield return Target("settings-minimum", NewFixture(), minimum: true);
         yield return Target("settings-key-editing", NewFixture(), PrepareKeyEditing);

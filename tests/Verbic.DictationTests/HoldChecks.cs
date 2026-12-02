@@ -37,6 +37,40 @@ internal static partial class Program
             Check(f.Controller.IsIdle && f.Host.Microphones.Count == 1 && f.Host.Insertions.Count == 1,
                 $"streaming={streaming} modifier={modifier} hold={hold}: one recording and delivery, stop-key release cannot restart");
         }
+        foreach (bool streaming in new[] { false, true })
+        foreach (bool held in new[] { false, true })
+        using (var f = new Fixture())
+        {
+            f.Host.StreamingOutput = streaming;
+            var p = Press(608);
+            await f.Controller.ActivateAsync(Confirm(p) with { Held = held });
+            if (!held) await f.Controller.ActivateAsync(Released(p, false));
+            var mic = f.Host.Microphones.Single();
+            mic.Emit([1, 2, 3, 4]);
+            Task stop = f.Controller.StopForSessionInactiveAsync();
+            if (held) await f.Controller.ActivateAsync(Reject(p) with { Held = true });
+            await f.Controller.StopForSessionInactiveAsync(); // Lock and sleep can both arrive.
+            await stop;
+            await f.Controller.Completion;
+            Check(mic.Stops == 1 && mic.Disposals == 1 && f.Controller.IsIdle
+                && f.Host.Sessions.Single().Audio.SequenceEqual(new byte[] { 1, 2, 3, 4 })
+                && f.History.Entries.Single() is { Status: HistoryStatus.Completed, Text: "recognized" }
+                && f.Host.Insertions.Count == 1, "session interruption finishes tap and hold recordings exactly once");
+        }
+        using (var f = new Fixture())
+        {
+            f.Host.BatchOverride = (_, _, _) => Task.FromException<string>(new HttpRequestException("offline"));
+            await f.Controller.ToggleAsync();
+            f.Host.Microphones.Single().Emit([1, 2]);
+            await f.Controller.StopForSessionInactiveAsync(); await f.Controller.Completion;
+            var entry = f.History.Entries.Single();
+            Check(f.History.CanRetry(entry) && f.History.ReadAudio(entry.Id).SequenceEqual(new byte[] { 1, 2 }),
+                "network failure after automatic finish preserves the captured audio for retry");
+            f.Host.BatchOverride = null;
+            await f.Controller.RetryHistoryAsync(entry.Id); await f.Controller.Completion;
+            Check(f.History.Find(entry.Id) is { Status: HistoryStatus.Completed, Text: "recognized" }
+                && f.Host.Microphones.Count == 1, "retry after sleep reuses the recording without reopening the microphone");
+        }
         foreach (bool finish in new[] { false, true })
         using (var f = new Fixture())
         {

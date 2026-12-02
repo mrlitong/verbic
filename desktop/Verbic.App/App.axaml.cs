@@ -23,6 +23,7 @@ public partial class App : Application
     IShortcutListener? hotkeys;
     DictationBridge? dictation;
     AppExit? exit;
+    SoftwareUpdates? updates;
     IDisposable? showRequests;
     MicrophoneRefreshSubscription? microphoneRefresh;
     bool shortcutReady = true, cleanedUp;
@@ -71,7 +72,7 @@ public partial class App : Application
         });
     }
 
-    void Start(IClassicDesktopStyleApplicationLifetime desktop, bool trayOnly)
+    async void Start(IClassicDesktopStyleApplicationLifetime desktop, bool trayOnly)
     {
         // A desktop lifetime comes only from a head, which always passes its ports.
         var platform = this.platform ?? throw new InvalidOperationException("A desktop lifetime needs the platform head's ports: build the app with new App(AppPlatform).");
@@ -91,6 +92,13 @@ public partial class App : Application
                 LevelSource = platform.LevelSource, SaveSettings = platform.SaveSettings, Permissions = platform.Permissions, OpenExternalUrl = platform.OpenExternalUrl,
                 ReduceMotion = platform.Floating.ReduceMotion,
             };
+            if (ReleaseUpdate.Stable && platform.Updates is { } port)
+            {
+                if (SoftwareUpdates.InstallerRunning()) { desktop.Shutdown(); return; }
+                updates = new SoftwareUpdates(state, port, () => desktop.Shutdown());
+                bool applied = await updates.ApplyAtLaunch(trayOnly);
+                if (applied || cleanedUp) return;
+            }
             state.Load();
             microphoneRefresh = new(state, platform.WatchMicrophones);
             overlay = new Overlay(platform.Floating); result = new ResultWindow(platform.Floating);
@@ -114,6 +122,7 @@ public partial class App : Application
             var controller = dictation = new DictationBridge(state, overlay, result, ports);
             // Both listeners already deliver in order on the supplied UI context.
             shortcuts.Activation += async activation => await controller.ActivateAsync(activation);
+            shortcuts.SessionInactive += async () => await controller.Controller.StopForSessionInactiveAsync();
             shortcuts.Cancel += async () => await controller.CancelAsync();
             shortcutReady = shortcuts.Set(config.Shortcut);
             state.Hotkeys = shortcuts;
@@ -171,6 +180,8 @@ public partial class App : Application
                 }
             };
             trayTimer.Start();
+            updates?.Configure();
+            HostedUpdateDiagnostics.Attach(desktop.Args, state, window, () => _ = ExitAsync(desktop));
             _ = PrepareConnection();
             if (!trayOnly)
             {
@@ -242,6 +253,7 @@ public partial class App : Application
     {
         if (cleanedUp) return;
         cleanedUp = true;
+        updates?.Dispose();
         historyTimer.Stop(); standbyTimer.Stop(); trayTimer.Stop();
         standby.Dispose();
         Themes.Dispose();

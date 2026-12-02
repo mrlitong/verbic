@@ -91,4 +91,5 @@ Check(ShortcutBinding.FromKeys([0x1B]).Error == L10n.Get("ShortcutBinding.Escape
 Check(ShortcutBinding.Parse("nonsense").Encoded == ShortcutBinding.PlatformDefault.Encoded, "invalid shortcuts fall back to the platform default");
 Check(new Settings().Shortcut == ShortcutBinding.DefaultSetting && ShortcutBinding.Parse(ShortcutBinding.DefaultSetting).Error is null, "fresh settings use a valid platform default");
 Check(OperatingSystem.IsMacOS() ? ShortcutBinding.PlatformDefault.Encoded == "33" : ShortcutBinding.PlatformDefault.Encoded == "17+18+32", "platform default is Page Up on macOS and Ctrl+Alt+Space elsewhere");
+UpdateChecks.Run(Check);
 Console.WriteLine($"{checks} checks passed.");

@@ -11,7 +11,6 @@
     <RootNamespace>Verbic</RootNamespace>
     <!-- The single product version: tools/build-mac-app.sh stamps it on the bundle, and the shared
          app's tray menu and preview report read it from the entry assembly. -->
-    <Version>0.1.0</Version>
     <Product>琢言 · Verbic</Product>
     <Description>Speak naturally. Write clearly. 自然说，清晰表达。</Description>
     <!-- Avalonia.props arrives through Verbic.App and adds this list; clearing it skips

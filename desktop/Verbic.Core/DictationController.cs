@@ -129,6 +129,7 @@ internal sealed class DictationController(HistoryStore history, IDictationHost h
     string lastText = "";
     public DictationPhase Phase { get; private set; }
     public bool IsIdle => Phase == DictationPhase.Idle;
+    public bool HasVolatileRetry => lastAudio is { Length: > 0 } && (resultHistoryId is not { } id || history.Find(id) is not { } entry || !history.CanRetry(entry));
     public bool CanShowLastResult => IsIdle && (!string.IsNullOrWhiteSpace(lastText) || lastAudio is { Length: > 0 });
     public Task Completion { get; private set; } = Task.CompletedTask;
     public event Action? ActivityChanged;
@@ -602,6 +603,12 @@ internal sealed class DictationController(HistoryStore history, IDictationHost h
             recording.Trace.Error(DiagnosticArea.Recognition, error);
             if (IsCurrent(recording)) await FailAsync(recording, error.Message.Replace(key, L10n.Get("App.KeyHidden")), DictationTrace.Classify(error));
         }
+    }
+
+    public Task StopForSessionInactiveAsync()
+    {
+        DiscardPendingActivation(ActivationReason.BridgePaused);
+        return StopAsync();
     }
 
     public Task StopAsync()

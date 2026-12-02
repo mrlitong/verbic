@@ -17,11 +17,13 @@ sealed class HoldChecks : ISelfTestSuite
         readonly HashSet<int> physicalDown = [];
         readonly Context context = new();
         readonly MacHotkeys hotkeys;
+        public List<int> InactiveAt { get; } = [];
         public int Cancels { get; private set; }
         public Rig(string binding)
         {
             hotkeys = new(false, context, false, false, code => Down.Contains(MacKeyMap.ToVirtualKey(code)), Clock);
-            hotkeys.Set(binding); hotkeys.Activation += Events.Add; hotkeys.Cancel += () => Cancels++;
+            hotkeys.Set(binding); hotkeys.SessionInactive += () => InactiveAt.Add(Events.Count);
+            hotkeys.Activation += Events.Add; hotkeys.Cancel += () => Cancels++;
         }
         public bool Key(int vk, bool down)
         {
@@ -36,6 +38,14 @@ sealed class HoldChecks : ISelfTestSuite
         }
         public void Notice(int notice) => hotkeys.HandleNotice(notice);
         public void Pump() => context.Pump();
+        public void SessionChange(bool sleep, bool inactive)
+        {
+            var change = sleep
+                ? (inactive ? MacKeyboardSessionEvent.ResignedActive : MacKeyboardSessionEvent.DidWake)
+                : (inactive ? MacKeyboardSessionEvent.ScreenLocked : MacKeyboardSessionEvent.ScreenUnlocked);
+            hotkeys.NotifySessionChange(change);
+            SessionReset();
+        }
         public void SessionReset() => hotkeys.SessionReset("test-session");
         public void Suspend() => hotkeys.Suspend();
         public void EnableCancel() => hotkeys.EnableCancel(true);

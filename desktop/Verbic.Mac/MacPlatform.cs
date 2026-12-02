@@ -35,6 +35,7 @@ internal static class MacPlatform
     public static AppPlatform Create() => new()
     {
         Kind = PlatformKind.MacOS,
+        Updates = new(MacUpdate.CanInstall, MacUpdate.Install),
         LoginStartup = new(() => Task.Run(() => MacLoginStartup.Status switch
         {
             1 => LoginStartupState.On,
@@ -86,6 +87,7 @@ internal static class MacPlatform
 // MacHotkeys behind the shared listener interface; Mac.Native does not reference the app.
 internal sealed class MacShortcutListener(MacHotkeys hotkeys) : IShortcutListener
 {
+    public event Action? SessionInactive { add => hotkeys.SessionInactive += value; remove => hotkeys.SessionInactive -= value; }
     public event Action<ShortcutActivation>? Activation { add => hotkeys.Activation += value; remove => hotkeys.Activation -= value; }
     public event Action? Cancel { add => hotkeys.Cancel += value; remove => hotkeys.Cancel -= value; }
     public event Action<string>? Diagnostic { add => hotkeys.Diagnostic += value; remove => hotkeys.Diagnostic -= value; }

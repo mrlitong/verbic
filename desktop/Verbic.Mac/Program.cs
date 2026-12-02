@@ -9,6 +9,7 @@ internal static class Program
     [STAThread]
     public static int Main(string[] args)
     {
+        if (args.FirstOrDefault() == "--verify-upgrade-fixture") return UpgradeFixtureDiagnostics.Run(args, MacKeyStore.Instance);
         if (args.Any(a => a.StartsWith("--export-diagnostics", StringComparison.Ordinal))) return LocalDiagnostics.RunExport(args);
         // Every entry below renders text, so the font list is set before any of them starts Avalonia.
         MacPlatform.UseFonts();

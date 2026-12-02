@@ -1,0 +1,27 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="琢言 · Verbic" Manufacturer="Verbic" Version="$(Version)" Scope="perUser"
+           UpgradeCode="4B1C90EF-DFA2-46A3-8651-BD376F4E5795" Language="2052" Codepage="65001">
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="已安装更新版本的琢言。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
+    <CustomAction Id="OpenVerbic" Directory="INSTALLFOLDER" ExeCommand="&quot;[INSTALLFOLDER]Verbic.exe&quot;" Return="asyncNoWait" />
+    <InstallExecuteSequence>
+      <Custom Action="OpenVerbic" After="InstallFinalize" Condition="UILevel &gt; 2 AND NOT Installed AND NOT WIX_UPGRADE_DETECTED AND NOT REMOVE" />
+    </InstallExecuteSequence>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Verbic" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartShortcut" Guid="4B6616DE-EB08-4019-AC61-D8B4DCBDD6EE">
+        <Shortcut Id="VerbicShortcut" Name="琢言" Target="[INSTALLFOLDER]Verbic.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\Verbic\Installer" Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Client">
+      <Files Directory="INSTALLFOLDER" Include="$(Source)\**" />
+      <ComponentRef Id="StartShortcut" />
+    </Feature>
+  </Package>
+</Wix>

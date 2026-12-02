@@ -11,7 +11,6 @@
     <RootNamespace>Verbic</RootNamespace>
     <!-- The Windows product version: tools/build-windows.ps1 adds the build identity, and the shared
          app's tray menu and preview report read it from the entry assembly. -->
-    <Version>0.1.0</Version>
     <Product>琢言 · Verbic</Product>
     <Description>Speak naturally. Write clearly. 自然说，清晰表达。</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>

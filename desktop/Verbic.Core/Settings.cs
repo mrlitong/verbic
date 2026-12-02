@@ -12,6 +12,7 @@ public sealed record Settings
     public AppearanceMode Theme { get; set; } = AppearanceMode.System;
     public string Language { get; set; } = "zh-Hans";
     public string? MicrophoneId { get; set; }
+    public bool AutomaticUpdates { get; set; } = true;
     public bool ContextEnhancement { get; set; }
     public bool StreamingOutput { get; set; }
     public bool LowerOtherAudio { get; set; }

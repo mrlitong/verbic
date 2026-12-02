@@ -11,12 +11,14 @@ internal static partial class Program
         readonly QueuedContext context = new();
         readonly Hotkeys hotkeys;
         readonly Dispatcher worker;
+        public List<int> InactiveAt { get; } = [];
         public int Cancels { get; private set; }
         public HoldRig(string binding)
         {
             hotkeys = new(context: context, timeProvider: Clock, keyDown: key => Down.Contains(key));
             worker = Read<Dispatcher>(hotkeys, "hookDispatcher");
             worker.Invoke(() => { Write(hotkeys, "binding", ShortcutBinding.Parse(binding)); Write(hotkeys, "registered", true); Call(hotkeys, "ResetGesture", "test-binding"); });
+            hotkeys.SessionInactive += () => InactiveAt.Add(Events.Count);
             hotkeys.Activation += Events.Add; hotkeys.Cancel += () => Cancels++;
         }
         public bool Key(int vk, bool down) => worker.Invoke(() =>
@@ -36,7 +38,14 @@ internal static partial class Program
             return hotkeys.InstallCount == installs;
         });
         public void Pump() { worker.Invoke(() => { }, DispatcherPriority.Background); context.Run(); }
-        public void SessionReset() => Call(hotkeys, "QueueSessionReset", "test-session");
+        public void SessionChange(bool sleep, bool inactive)
+        {
+            if (sleep) Call(hotkeys, "PowerModeChanged", hotkeys, new Microsoft.Win32.PowerModeChangedEventArgs(
+                inactive ? Microsoft.Win32.PowerModes.Suspend : Microsoft.Win32.PowerModes.Resume));
+            else Call(hotkeys, "SessionSwitch", hotkeys, new Microsoft.Win32.SessionSwitchEventArgs(
+                inactive ? Microsoft.Win32.SessionSwitchReason.SessionLock : Microsoft.Win32.SessionSwitchReason.SessionUnlock));
+        }
+        public void SessionReset() => Call(hotkeys, "QueueSessionReset", "test-session", false);
         public void Suspend() => hotkeys.Suspend();
         public void EnableCancel() => worker.Invoke(() => Write(hotkeys, "cancelEnabled", true));
         public void Repair() => worker.Invoke(() => { Write(hotkeys, "lastEventAt", Environment.TickCount64 - 150); Call(hotkeys, "Maintain"); });

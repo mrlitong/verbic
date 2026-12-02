@@ -9,6 +9,8 @@ internal interface IShortcutRig : IDisposable
     void Pump();
     void Suspend();
     void SessionReset();
+    void SessionChange(bool sleep, bool inactive);
+    List<int> InactiveAt { get; }
     void EnableCancel();
     int Cancels { get; }
     void Repair();
@@ -18,6 +20,16 @@ internal static class ShortcutHoldContract
 {
     internal static void Run(Action<bool, string> check, Func<string, IShortcutRig> create, int lastFunction)
     {
+        foreach (bool sleep in new[] { false, true })
+        using (var r = create("33"))
+        {
+            r.Key(33, true); r.Clock.Advance(300); r.Pump();
+            int beforeReset = r.Events.Count;
+            r.SessionChange(sleep, inactive: true); r.Pump();
+            r.SessionChange(sleep, inactive: false); r.Pump();
+            check(r.InactiveAt.SequenceEqual([beforeReset]) && r.Events.Last().Kind == ShortcutActivationKind.Cancelled,
+                "lock/suspend requests finish before held gesture reset, unlock/resume does not request it");
+        }
         foreach (int key in Enumerable.Range(0x70, lastFunction).Concat([0x21, 0x22]))
         foreach (int ms in new[] { 299, 300, 301 })
         using (var r = create(key.ToString()))

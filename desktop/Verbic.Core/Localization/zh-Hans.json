@@ -2,6 +2,45 @@
   "culture": "zh-Hans",
   "nativeName": "简体中文",
   "messages": {
+    "Update.Title": {
+      "text": "软件更新"
+    },
+    "Update.AutoHint": {
+      "text": "启动时及此后约每天检查一次。关闭后仍可手动检查。"
+    },
+    "Update.Auto": {
+      "text": "自动检查更新"
+    },
+    "Update.Check": {
+      "text": "检查更新"
+    },
+    "Update.Checking": {
+      "text": "正在检查更新…"
+    },
+    "Update.Latest": {
+      "text": "已是最新版本"
+    },
+    "Update.Downloading": {
+      "text": "发现新版 {0}，正在下载…"
+    },
+    "Update.Ready": {
+      "text": "新版 {0} 已就绪"
+    },
+    "Update.Failed": {
+      "text": "检查失败，请稍后再试"
+    },
+    "Update.Restart": {
+      "text": "重启并更新"
+    },
+    "Update.Applying": {
+      "text": "正在更新琢言…"
+    },
+    "Update.Version": {
+      "text": "当前版本 {0}"
+    },
+    "Update.DevVersion": {
+      "text": "开发版 {0} · {1}"
+    },
     "DesktopInput.ShortcutHeld": {
       "text": "按键仍被按住，文字已为你保留"
     },

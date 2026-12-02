@@ -5,6 +5,9 @@ namespace Verbic;
 
 internal enum MacKeyboardTapMode { None = 0, ListenOnly = 1, Intercepting = 2 }
 
+// Raw values are shared with KeyboardSessionEvent in Keyboard.swift.
+internal enum MacKeyboardSessionEvent { DidWake = 1, BecameActive, ResignedActive, ScreenLocked, ScreenUnlocked }
+
 // Global shortcut listener shaped like the Windows Hotkeys. A CGEventTap on a native run-loop
 // thread reports raw key transitions; matching reuses Core's ShortcutBinding and
 // ModifierGesture on Windows virtual-key codes. Windows registers combinations and Escape
@@ -174,6 +177,7 @@ internal sealed unsafe partial class MacHotkeys : IDisposable
             }
         });
     }
+    public event Action? SessionInactive;
     public event Action? Cancel;
     public bool IsCapturing => capturing;
 
@@ -544,11 +548,19 @@ internal sealed unsafe partial class MacHotkeys : IDisposable
         }
     }
 
+    internal void NotifySessionChange(MacKeyboardSessionEvent sessionEvent)
+    {
+        // The native observer maps willSleep to ResignedActive as well.
+        if (sessionEvent is MacKeyboardSessionEvent.ResignedActive or MacKeyboardSessionEvent.ScreenLocked) Post(() => SessionInactive?.Invoke());
+    }
+
     [UnmanagedCallersOnly]
     static void OnSession(nint context, int sessionEvent) => MacNative.Dispatch(null, () =>
     {
         if (GCHandle.FromIntPtr(context).Target is not MacHotkeys hotkeys) return;
-        string reason = sessionEvent == 1 ? "power-resume" : "session-change";
+        var change = (MacKeyboardSessionEvent)sessionEvent;
+        hotkeys.NotifySessionChange(change); // Finish before a reset can cancel the held gesture.
+        string reason = change == MacKeyboardSessionEvent.DidWake ? "power-resume" : "session-change";
         // Delivered on the main thread; the reset waits for the tap lifecycle, so leave it.
         ThreadPool.QueueUserWorkItem(_ => hotkeys.SessionReset(reason));
     });

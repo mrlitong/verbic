@@ -159,7 +159,7 @@ internal static partial class Program
             Check(UnhookWindowsHookEx(Read<IntPtr>(hotkeys, "keyboardHook")), "renewed hook is accepted by Windows as installed");
             Write(hotkeys, "keyboardHook", IntPtr.Zero);
         });
-        Call(hotkeys, "QueueSessionReset", "diagnostic-resume");
+        Call(hotkeys, "QueueSessionReset", "diagnostic-resume", false);
         worker.Invoke(() => { }, DispatcherPriority.Background);
         Check(worker.Invoke(() => Read<IntPtr>(hotkeys, "keyboardHook") != IntPtr.Zero
             && Read<bool>(hotkeys, "suspended") && Read<ModifierGesture?>(hotkeys, "gesture") is null),

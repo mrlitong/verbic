@@ -170,6 +170,7 @@ internal sealed class DictationBridge : IDictationBridge
     public Task WaitForClipboardReleaseAsync() => ClipboardDeliveryGate.Shared.Pending;
     public Task RestoreClipboardOnExitAsync() => ClipboardDeliveryGate.Shared.BeginExitAsync();
 
+    public bool HasVolatileRetry => Controller.HasVolatileRetry;
     public bool IsIdle => Controller.IsIdle;
     public event Action? ActivityChanged
     {
