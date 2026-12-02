@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Verbic.Mac.Native</AssemblyName>
+    <RootNamespace>Verbic</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>琢言 · Verbic</Product>
+    <!-- SwiftPM sources and outputs are not MSBuild items. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);.build/**;.swiftpm/**;Sources/**;Tests/**</DefaultItemExcludes>
+    <VerbicNativeBuild>$([MSBuild]::IsOSPlatform('OSX'))</VerbicNativeBuild>
+    <!-- `.build/release` is SwiftPM's link to the host architecture's release folder. -->
+    <VerbicNativeDylib>$(MSBuildProjectDirectory)/.build/release/libVerbicNative.dylib</VerbicNativeDylib>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Verbic.Core/Verbic.Core.csproj" />
+    <InternalsVisibleTo Include="Verbic.Mac" />
+    <InternalsVisibleTo Include="Verbic.MacNativeTests" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(VerbicNativeBuild)' == 'true'">
+    <VerbicNativeSource Include="Package.swift;Sources/**/*.swift" />
+    <!-- Copied to this output and, through the project reference, to every referencing app. -->
+    <None Include="$(VerbicNativeDylib)" Link="libVerbicNative.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Target Name="BuildVerbicNative" BeforeTargets="BeforeBuild" Condition="'$(VerbicNativeBuild)' == 'true'"
+          Inputs="@(VerbicNativeSource)" Outputs="$(VerbicNativeDylib)">
+    <Exec Command="swift build -c release --product VerbicNative" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <!-- SwiftPM skips relinking when nothing changed; keep the output newer than its inputs. -->
+    <Touch Files="$(VerbicNativeDylib)" />
+  </Target>
+</Project>

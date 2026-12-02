@@ -1,0 +1,317 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.SettingsView">
+  <UserControl.Resources>
+    <ControlTheme x:Key="SecondaryAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MicTestAction" TargetType="Button" BasedOn="{StaticResource SecondaryAction}">
+      <Style Selector="^.testing">
+        <Setter Property="Background" Value="{DynamicResource Selected}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="TextBox.keyError /template/ Border#Surface"><Setter Property="BorderBrush" Value="{DynamicResource Danger}"/></Style>
+    <Style Selector="Button#CaptureButton">
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button#CaptureButton.capturing">
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+      <Setter Property="Background" Value="{DynamicResource Selected}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+    </Style>
+    <Style Selector="TextBlock"><Setter Property="LineHeight" Value="18"/></Style>
+    <Style Selector="TextBlock.settingLabel"><Setter Property="FontWeight" Value="Medium"/></Style>
+    <Style Selector="TextBlock.secondary"><Setter Property="LineHeight" Value="17"/></Style>
+    <Style Selector="TextBlock.pageTitle"><Setter Property="LineHeight" Value="28"/></Style>
+    <Style Selector="Border.settingsGroup"><Setter Property="Padding" Value="14,10"/></Style>
+    <Style Selector="ComboBox"><Setter Property="MinHeight" Value="34"/></Style>
+    <Style Selector="TextBlock.keyError"><Setter Property="Foreground" Value="{DynamicResource DangerText}"/></Style>
+    <Style Selector="ComboBox#Microphones ComboBoxItem.unavailable"><Setter Property="Opacity" Value="0.5"/></Style>
+    <Style Selector="TextBlock.error"><Setter Property="IsVisible" Value="False"/><Setter Property="Foreground" Value="{DynamicResource DangerText}"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.error.deviceWarning"><Setter Property="Foreground" Value="{DynamicResource WarningText}"/></Style>
+    <Style Selector="TextBlock#MicrophoneStatus.failed"><Setter Property="Foreground" Value="{DynamicResource DangerText}"/></Style>
+    <Style Selector="StackPanel#MicrophoneMeterLeds > Border"><Setter Property="Background" Value="{DynamicResource MeterTrack}"/></Style>
+    <Style Selector="Border#PermissionBadge">
+      <Setter Property="Background" Value="{DynamicResource WarningSoft}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource WarningBorder}"/>
+    </Style>
+    <Style Selector="Border#PermissionBadge.granted">
+      <Setter Property="Background" Value="{DynamicResource SuccessSoft}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SuccessBorder}"/>
+    </Style>
+    <Style Selector="TextBlock#PermissionSummary"><Setter Property="Foreground" Value="{DynamicResource WarningText}"/></Style>
+    <Style Selector="Border#PermissionBadge.granted TextBlock#PermissionSummary"><Setter Property="Foreground" Value="{DynamicResource SuccessText}"/></Style>
+  </UserControl.Styles>
+
+  <Grid Margin="24,2,8,14" ColumnDefinitions="*,16" RowDefinitions="Auto,Auto,Auto,*">
+    <TextBlock Name="SettingsHeading" Classes="pageTitle" Text="{local:Loc TrayMenu.Settings}" Margin="0,0,0,10"/>
+
+    <Border Name="BusyBanner" Grid.Row="1" Background="{DynamicResource WarningSoft}" BorderBrush="{DynamicResource WarningBorder}" BorderThickness="1" CornerRadius="10" Padding="12,9" Margin="0,0,0,10" IsVisible="False">
+      <Grid ColumnDefinitions="14,*">
+        <Ellipse Width="7" Height="7" Fill="{DynamicResource Warning}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+        <TextBlock Name="SettingsStatus" Grid.Column="1" Classes="secondary" Foreground="{DynamicResource WarningText}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+      </Grid>
+    </Border>
+
+    <Border Name="SettingsHeaderDivider" Grid.Row="2" Height="1" Background="{DynamicResource Line}"/>
+
+    <ScrollViewer Grid.ColumnSpan="2" Name="SettingsScroll" Grid.Row="3" HorizontalScrollBarVisibility="Disabled" Theme="{StaticResource PaperScrollViewer}">
+      <StackPanel Spacing="5" Margin="0,10,16,8">
+        <!-- 1. General -->
+        <TextBlock Classes="groupTitle" Text="{local:Loc Settings.General}"/>
+        <Border Classes="settingsGroup">
+          <StackPanel Spacing="7">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="settingLabel" Text="{local:Loc Settings.Language}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+              <ComboBox Name="LanguagePicker" Grid.Column="1" MinWidth="128" HorizontalAlignment="Right" SelectionChanged="Language_Changed"
+                        AutomationProperties.Name="{local:Loc Settings.Language}" ToolTip.Tip="{local:Loc Settings.LanguageHint}"/>
+            </Grid>
+            <TextBlock Name="LanguageError" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+            <Border Height="1" Background="{DynamicResource Line}"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="settingLabel" Text="{local:Loc Settings.Appearance}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+              <Border Name="Appearance" Grid.Column="1" CornerRadius="8" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="3" HorizontalAlignment="Right" AutomationProperties.Name="{local:Loc Settings.AppearanceName}">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                  <RadioButton Name="ThemeSystem" Theme="{StaticResource Segment}" Content="{local:Loc Settings.System}" GroupName="appearance" Tag="System" Click="Appearance_Click"/>
+                  <RadioButton Name="ThemeLight" Theme="{StaticResource Segment}" Content="{local:Loc Settings.Light}" GroupName="appearance" Tag="Light" Click="Appearance_Click"/>
+                  <RadioButton Name="ThemeDark" Theme="{StaticResource Segment}" Content="{local:Loc Settings.Dark}" GroupName="appearance" Tag="Dark" Click="Appearance_Click"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+            <TextBlock Name="AppearanceError" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+            <Border Height="1" Background="{DynamicResource Line}"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                <TextBlock Classes="settingLabel" Text="{local:Loc Settings.LoginStartup}" TextWrapping="Wrap"/>
+                <TextBlock Name="LoginStartupHint" Classes="secondary" Text="{local:Loc Settings.LoginStartupHint}" TextWrapping="Wrap"/>
+                <TextBlock Name="MacLoginStartupHint" Classes="secondary" Text="{local:Loc Mac.LoginStartupHint}" TextWrapping="Wrap"/>
+                <TextBlock Name="LoginStartupApproval" Classes="secondary" Text="{local:Loc Mac.LoginStartupApproval}" TextWrapping="Wrap" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+                <Button Name="LoginStartupSettings" Classes="textAction" Foreground="{DynamicResource AccentText}" FontWeight="SemiBold" Margin="-8,0,0,0" Content="{local:Loc Mac.LoginStartupSettings}" HorizontalAlignment="Left" IsVisible="False" Click="LoginStartupSettings_Click"/>
+                <TextBlock Name="LoginStartupError" Classes="error" Text="{local:Loc Settings.LoginStartupFailed}" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+              </StackPanel>
+              <CheckBox Name="LoginStartupToggle" Grid.Column="1" VerticalAlignment="Center" Click="LoginStartup_Click" AutomationProperties.Name="{local:Loc Settings.LoginStartup}"/>
+            </Grid>
+            <Border Height="1" Background="{DynamicResource Line}"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                <TextBlock Classes="settingLabel" Text="{local:Loc Settings.LowerOtherAudio}" TextWrapping="Wrap"/>
+                <TextBlock Classes="secondary" Text="{local:Loc Settings.LowerOtherAudioHint}"/>
+                <TextBlock Name="LowerOtherAudioError" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+              </StackPanel>
+              <CheckBox Name="LowerOtherAudio" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc Settings.LowerOtherAudio}" Click="LowerOtherAudio_Click"/>
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource Line}"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                <TextBlock Classes="settingLabel" Text="{local:Loc Settings.RecordingSounds}" TextWrapping="Wrap"/>
+                <TextBlock Classes="secondary" Text="{local:Loc Settings.RecordingSoundsHint}" TextWrapping="Wrap"/>
+                <TextBlock Name="RecordingSoundsError" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+              </StackPanel>
+              <CheckBox Name="RecordingSounds" AutomationProperties.HelpText="{local:Loc Settings.RecordingSoundsHint}" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc Settings.RecordingSounds}" Click="RecordingSounds_Click"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- 2. Shortcut -->
+        <TextBlock Classes="groupTitle" Text="{local:Loc ShortcutWindow.Shortcut}" Margin="0,7,0,0"/>
+        <Border Classes="settingsGroup">
+          <StackPanel Spacing="5">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+              <StackPanel Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                <TextBlock Classes="settingLabel" Text="{local:Loc ShortcutWindow.VoiceInput}" TextWrapping="Wrap"/>
+                <TextBlock Name="ShortcutToggleHint" Classes="secondary" Text="{local:Loc ShortcutWindow.ToggleHint}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <Button Name="CaptureButton" Grid.Column="1" Classes="keycap" VerticalAlignment="Center" Click="Capture_Click"
+                      AutomationProperties.Name="{local:Loc ShortcutWindow.CaptureName}" ToolTip.Tip="{local:Loc ShortcutWindow.CaptureHint}"/>
+              <Button Name="ResetShortcut" Grid.Column="2" Classes="textAction" Foreground="{DynamicResource AccentText}" FontWeight="SemiBold"
+                      Content="{local:Loc ShortcutWindow.Reset}" Click="Reset_Click" ToolTip.Tip="{local:Loc ShortcutWindow.ResetHint}" Margin="6,0,-4,0" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock Name="CaptureHint" Classes="secondary" Text="{local:Loc ShortcutWindow.CaptureInstructions}" IsVisible="False"/>
+            <TextBlock Name="ShortcutError" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 3. Recognition & API Key -->
+        <TextBlock Classes="groupTitle" Text="{local:Loc Settings.Recognition}" Margin="0,7,0,0"/>
+        <Border Classes="settingsGroup">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                <TextBlock Classes="settingLabel" Text="{local:Loc Settings.ApiKeyLabel}" VerticalAlignment="Center" Margin="0,2,8,2"/>
+                <Border Background="{DynamicResource Selected}" BorderBrush="{DynamicResource SelectedBorder}" BorderThickness="1" CornerRadius="999" Padding="8,2" VerticalAlignment="Center" Margin="0,2,0,2">
+                  <TextBlock Text="{local:Loc Settings.BeijingRegion}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+                </Border>
+              </WrapPanel>
+              <Button Name="GetApiKeyButton" Grid.Column="1" Classes="textAction" Padding="6,4" Margin="4,0,-6,0" VerticalAlignment="Center"
+                      Click="GetApiKey_Click" AutomationProperties.Name="{local:Loc Transcription.HowToGetKey}" ToolTip.Tip="{local:Loc Transcription.HowToGetKey}">
+                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                  <TextBlock Text="{local:Loc Transcription.GetKeyLink}" Foreground="{DynamicResource AccentText}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                  <Viewbox Width="12" Height="12" VerticalAlignment="Center">
+                    <Canvas Width="16" Height="16">
+                      <Path Data="{StaticResource IconExternalLink}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round"/>
+                    </Canvas>
+                  </Viewbox>
+                </StackPanel>
+              </Button>
+            </Grid>
+
+            <StackPanel Name="KeyEditor" Spacing="5">
+              <TextBox Name="ApiKey" Theme="{StaticResource PasswordBox}" MinHeight="36" PlaceholderText="{local:Loc Settings.BeijingKey}"
+                       TextChanged="ApiKey_Changed" AutomationProperties.Name="{local:Loc ShortcutWindow.KeyName}" ToolTip.Tip="{local:Loc ShortcutWindow.KeyHint}"/>
+              <TextBlock Name="KeyTestHint" Classes="secondary" Foreground="{DynamicResource Muted}" Text="{local:Loc Settings.KeyTestHint}" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <Grid Name="KeyFeedbackPanel" IsVisible="False" ColumnDefinitions="12,*">
+              <Ellipse Name="KeyWarningDot" Width="6" Height="6" Fill="{DynamicResource Warning}" VerticalAlignment="Top" Margin="0,5,0,0" IsVisible="False"/>
+              <TextBlock Name="Feedback" Grid.Column="1" Classes="secondary" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center" Margin="0,0,12,0">
+                <Viewbox Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,6,0">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="{StaticResource IconLock}" Stroke="{DynamicResource Muted}" StrokeThickness="1.4" StrokeLineCap="Round" StrokeJoin="Round"/>
+                  </Canvas>
+                </Viewbox>
+                <Panel Grid.Column="1" VerticalAlignment="Center">
+                  <TextBlock Name="KeyStorageHint" Classes="secondary" Foreground="{DynamicResource Muted}" Text="{local:Loc ShortcutWindow.KeyStorageHint}" IsVisible="False"/>
+                  <TextBlock Name="MacKeyStorageHint" Classes="secondary" Foreground="{DynamicResource Muted}" Text="{local:Loc Mac.KeyStorageHint}"/>
+                </Panel>
+              </Grid>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <StackPanel Name="KeyConfiguredActions" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Border Name="KeyStatusBadge" Background="{DynamicResource SuccessSoft}" BorderBrush="{DynamicResource SuccessBorder}" BorderThickness="1" CornerRadius="999" Padding="9,3" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                      <Viewbox Width="11" Height="11" VerticalAlignment="Center">
+                        <Canvas Width="16" Height="16">
+                          <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource SuccessText}" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round"/>
+                        </Canvas>
+                      </Viewbox>
+                      <TextBlock Name="KeyStatus" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SuccessText}" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                  </Border>
+                  <Button Name="ReplaceKey" Theme="{StaticResource SecondaryAction}" Content="{local:Loc Settings.ReplaceKey}" Click="ReplaceKey_Click" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc ShortcutWindow.KeyName}"/>
+                </StackPanel>
+                <StackPanel Name="KeyActions" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Button Name="CancelKeyButton" Theme="{StaticResource SecondaryAction}" Content="{local:Loc HistoryView.Cancel}" Click="CancelKey_Click" VerticalAlignment="Center"/>
+                  <Button Name="TestConnectionButton" Theme="{StaticResource Primary}" MinHeight="34" Padding="14,6" Content="{local:Loc Settings.TestAndSave}" Click="TestConnection_Click"
+                          ToolTip.Tip="{local:Loc Settings.KeyTestHint}" AutomationProperties.Name="{local:Loc Settings.TestAndSave}" VerticalAlignment="Center"/>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource Line}"/>
+            <local:RecognitionOptionsView Name="Options"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 4. Audio & Microphone -->
+        <TextBlock Name="AudioHeading" Classes="groupTitle" Text="{local:Loc ShortcutWindow.Audio}" Margin="0,7,0,0"/>
+        <Border Name="MicrophoneTestPanel" Classes="settingsGroup">
+          <StackPanel Spacing="9">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <TextBlock Classes="settingLabel" Text="{local:Loc Settings.InputDevice}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+              <ComboBox Name="Microphones" Grid.Column="1" MinWidth="200" HorizontalAlignment="Right" SelectionChanged="Microphones_Changed" AutomationProperties.Name="{local:Loc ShortcutWindow.Microphone}"/>
+              <Button Name="RefreshMicrophonesButton" Grid.Column="2" Theme="{StaticResource SecondaryAction}" Width="34" Height="34" Padding="0" Margin="6,0,0,0"
+                      Click="RefreshMicrophones_Click" AutomationProperties.Name="{local:Loc ShortcutWindow.RefreshMicrophones}" ToolTip.Tip="{local:Loc ShortcutWindow.RefreshMicrophones}">
+                <Path Classes="icon" Data="{StaticResource IconRefresh}" Stroke="{DynamicResource Secondary}"/>
+              </Button>
+            </Grid>
+
+            <Grid Name="MicrophoneFeedbackPanel" IsVisible="False" ColumnDefinitions="12,*">
+              <Ellipse Name="MicrophoneWarningDot" Width="6" Height="6" Fill="{DynamicResource Warning}" IsVisible="False" VerticalAlignment="Top" Margin="0,5,0,0"/>
+              <TextBlock Name="MicrophoneError" Grid.Column="1" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource Line}"/>
+
+            <StackPanel Spacing="9">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2" Margin="0,0,12,0" VerticalAlignment="Center">
+                  <TextBlock Classes="settingLabel" Text="{local:Loc Settings.MicrophoneTestTitle}" TextWrapping="Wrap"/>
+                  <TextBlock Name="MicrophoneStatus" Classes="secondary" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+                <Button Name="TestMicrophoneButton" Grid.Column="1" Theme="{StaticResource MicTestAction}" VerticalAlignment="Center"
+                        Click="TestMicrophone_Click" ToolTip.Tip="{local:Loc ShortcutWindow.TestMicrophoneHint}"/>
+              </Grid>
+
+              <Border Name="MicrophoneMeter" IsVisible="False" AutomationProperties.Name="{local:Loc ShortcutWindow.MicrophoneLevel}">
+                <Grid ColumnDefinitions="Auto,Auto,*" VerticalAlignment="Center">
+                  <StackPanel Name="MicrophoneMeterLeds" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"/>
+                  <Border Grid.Column="1" Width="1" Height="14" Background="{DynamicResource LineStrong}" Margin="12,0" VerticalAlignment="Center"/>
+                  <TextBlock Name="MicrophoneDbLabel" Grid.Column="2" FontSize="12.5" FontFeatures="tnum" Foreground="{DynamicResource Ink}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- 5. System Permissions (macOS only) -->
+        <TextBlock Name="PermissionHeading" Classes="groupTitle" Text="{local:Loc Permissions.Title}" Margin="0,7,0,0"/>
+        <Border Name="PermissionDetails" Classes="settingsGroup">
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBlock Classes="settingLabel" Text="{local:Loc Permissions.SettingsDescription}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <Border Name="PermissionBadge" Grid.Column="1" CornerRadius="999" Padding="10,4" BorderThickness="1" VerticalAlignment="Center" Margin="0,0,8,0">
+              <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                <Viewbox Name="PermissionsGranted" Width="11" Height="11" VerticalAlignment="Center">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="{StaticResource IconCheck}" Stroke="{DynamicResource SuccessText}" StrokeThickness="1.9" StrokeLineCap="Round" StrokeJoin="Round"/>
+                  </Canvas>
+                </Viewbox>
+                <Ellipse Name="PermissionsMissing" Width="6" Height="6" Fill="{DynamicResource Warning}" VerticalAlignment="Center"/>
+                <TextBlock Name="PermissionSummary" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <Button Name="PermissionsButton" Grid.Column="2" Theme="{StaticResource SecondaryAction}" Content="{local:Loc Permissions.Review}" VerticalAlignment="Center" Click="Permissions_Click" ToolTip.Tip="{local:Loc Permissions.ReviewHint}"/>
+          </Grid>
+        </Border>
+
+        <!-- 6. Data & Backup -->
+        <TextBlock Classes="groupTitle" Text="{local:Loc Settings.Data}" Margin="0,7,0,0"/>
+        <Border Classes="settingsGroup">
+          <StackPanel Spacing="9">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Margin="0,0,12,0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Classes="settingLabel" Text="{local:Loc ShortcutWindow.Backup}" TextWrapping="Wrap"/>
+                <TextBlock Classes="secondary" Text="{local:Loc Settings.BackupDescription}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Name="RestoreBackupButton" Theme="{StaticResource SecondaryAction}" AutomationProperties.Name="{local:Loc Settings.Restore}" Click="RestoreBackup_Click">
+                  <TextBlock Text="{local:Loc Settings.Restore}" Padding="0,0,3,0"/>
+                </Button>
+                <Button Name="ExportBackupButton" Theme="{StaticResource SecondaryAction}" AutomationProperties.Name="{local:Loc Settings.Export}" Click="ExportBackup_Click">
+                  <TextBlock Text="{local:Loc Settings.Export}" Padding="0,0,3,0"/>
+                </Button>
+              </StackPanel>
+            </Grid>
+            <Border Height="1" Background="{DynamicResource Line}"/>
+            <local:HistorySettingsView Name="HistorySettings"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Margin="0,0,12,0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Classes="settingLabel" Text="{local:Loc Diagnostics.Title}" TextWrapping="Wrap"/>
+                <TextBlock Classes="secondary" Text="{local:Loc Diagnostics.Description}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <Button Name="ExportDiagnosticsButton" Grid.Column="1" Theme="{StaticResource SecondaryAction}" Content="{local:Loc Diagnostics.Export}" VerticalAlignment="Center" Click="ExportDiagnostics_Click"/>
+            </Grid>
+            <TextBlock Name="DiagnosticsStatus" Classes="secondary" TextWrapping="Wrap" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock Name="DataError" Classes="error" AutomationProperties.LiveSetting="Polite"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

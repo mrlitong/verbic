@@ -1,0 +1,12 @@
+{
+  "Verbic.App/App.axaml.cs": {
+    "A desktop lifetime needs the platform head's ports: build the app with new App(AppPlatform).": "Programming-error exception for developers; a head always passes its ports, so users never see it."
+  },
+  "Verbic.App/Themes/UiFonts.cs": {
+    "UiFonts.Configure must run in the platform head before Avalonia starts.": "Programming-error exception for developers; every head entry configures the fonts first.",
+    "UiFonts is already configured with other fonts; the platform head configures it once.": "Programming-error exception for developers; heads repeat only the same font configuration."
+  },
+  "Verbic.App/AppState.cs": {
+    "Connection test.": "Fixed non-user transcript used to probe the text-model API; never displayed as interface copy."
+  }
+}

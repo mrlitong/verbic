@@ -1,0 +1,491 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic">
+  <!-- Clarity & Jade shared controls. Disabled states follow hover/pressed states. -->
+
+  <FocusAdornerTemplate x:Key="KeyboardFocus">
+    <Border Margin="2" BorderBrush="{DynamicResource Accent}" BorderThickness="1.5" CornerRadius="8"/>
+  </FocusAdornerTemplate>
+  <FocusAdornerTemplate x:Key="CapsuleFocus">
+    <Border Margin="2" BorderBrush="{DynamicResource Accent}" BorderThickness="1.5" CornerRadius="18"/>
+  </FocusAdornerTemplate>
+
+  <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
+    <Setter Property="Background" Value="#141922"/>
+    <Setter Property="BorderBrush" Value="#2A3342"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="#F8FAFC"/>
+    <Setter Property="FontFamily" Value="{x:Static local:UiFonts.Family}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="MaxWidth" Value="320"/>
+    <Setter Property="Opacity" Value="0"/>
+    <Setter Property="Transitions">
+      <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15"/></Transitions>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="8" Padding="{TemplateBinding Padding}" BoxShadow="0 4 12 0 #38000000">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Foreground="{TemplateBinding Foreground}" TextWrapping="Wrap"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:open"><Setter Property="Opacity" Value="1"/></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+    <Setter Property="ToolTip.ShowDelay" Value="400"/>
+    <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+    <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+    <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+    <Setter Property="Background" Value="{DynamicResource ButtonSurface}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+    <Setter Property="Padding" Value="16,8"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Name="Surface">
+          <Border Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8"/>
+          <Border Name="Feedback" Background="{DynamicResource FeedbackBrush}" Opacity="0" CornerRadius="8" IsHitTestVisible="False"/>
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Feedback"><Setter Property="Opacity" Value="0.07"/></Style>
+    <Style Selector="^:pressed /template/ Border#Feedback"><Setter Property="Opacity" Value="0.14"/></Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+      <Style Selector="^ /template/ Panel#Surface"><Setter Property="Opacity" Value="0.38"/></Style>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{DynamicResource Accent}"/>
+    <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource AccentHover}"/>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource AccentPressed}"/>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Background" Value="{DynamicResource ButtonSurface}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="DangerPrimary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{DynamicResource DangerButton}"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </ControlTheme>
+
+  <ControlTheme x:Key="PaperScrollThumb" TargetType="Thumb">
+    <Setter Property="Background" Value="{DynamicResource ScrollThumb}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Grip" Background="{TemplateBinding Background}" CornerRadius="3" Margin="{TemplateBinding Padding}"/>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Grip"><Setter Property="Background" Value="{DynamicResource ScrollHover}"/></Style>
+    <Style Selector="^:pressed /template/ Border#Grip"><Setter Property="Background" Value="{DynamicResource Muted}"/></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="PaperScrollPage" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="Template">
+      <ControlTemplate><Border Background="Transparent"/></ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="PaperScrollBar" TargetType="ScrollBar">
+    <Setter Property="Opacity" Value="0"/>
+    <Style Selector="^[IsExpanded=true]"><Setter Property="Opacity" Value="1"/></Style>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="AllowAutoHide" Value="True"/>
+    <Style Selector="^:vertical">
+      <Setter Property="Width" Value="6"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}">
+            <Track Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}"
+                   ViewportSize="{TemplateBinding ViewportSize}" Orientation="Vertical" IsDirectionReversed="True"
+                   DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+              <Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource PaperScrollPage}"/></Track.DecreaseButton>
+              <Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource PaperScrollPage}"/></Track.IncreaseButton>
+              <Thumb Theme="{StaticResource PaperScrollThumb}" MinHeight="28" Padding="1,0"/>
+            </Track>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="^:horizontal">
+      <Setter Property="Height" Value="6"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}">
+            <Track Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}"
+                   ViewportSize="{TemplateBinding ViewportSize}" Orientation="Horizontal"
+                   DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}">
+              <Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource PaperScrollPage}"/></Track.DecreaseButton>
+              <Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource PaperScrollPage}"/></Track.IncreaseButton>
+              <Thumb Theme="{StaticResource PaperScrollThumb}" MinWidth="28" Padding="0,1"/>
+            </Track>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar" BasedOn="{StaticResource PaperScrollBar}"/>
+
+  <!-- Shared overlay scroller; content retains its width when the bar appears. -->
+  <ControlTheme x:Key="PaperScrollViewer" TargetType="ScrollViewer">
+    <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+    <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="AllowAutoHide" Value="True"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="*,Auto">
+          <ScrollContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                                  ScrollViewer.IsScrollInertiaEnabled="{TemplateBinding IsScrollInertiaEnabled}"/>
+          <ScrollBar Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Grid.ColumnSpan="2" Orientation="Vertical" Theme="{StaticResource PaperScrollBar}"/>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <!-- Avalonia generates the Windows tray rows without local padding. -->
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Item" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Panel Name="ToggleSpace" Width="20" IsVisible="False" VerticalAlignment="Center">
+              <Ellipse Name="RadioMark" Width="6" Height="6" HorizontalAlignment="Left" Fill="{DynamicResource Accent}" IsVisible="False"/>
+              <Path Name="CheckMark" Data="M0,4 L3,7 L9,0" Stroke="{DynamicResource Accent}" StrokeThickness="1.5" IsVisible="False"/>
+            </Panel>
+            <ContentPresenter Grid.Column="1" Name="PART_HeaderPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True"/>
+            <Path Grid.Column="2" Name="SubmenuArrow" Margin="16,0,0,0" VerticalAlignment="Center" Data="M0,0 L4,4 L0,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.2"/>
+            <Popup Name="PART_Popup" IsLightDismissEnabled="False" IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}" Placement="RightEdgeAlignedTop">
+              <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="4" Cursor="Arrow">
+                <ScrollViewer MaxHeight="480" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                </ScrollViewer>
+              </Border>
+            </Popup>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:empty /template/ Path#SubmenuArrow"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="^:radio /template/ Panel#ToggleSpace, ^:toggle /template/ Panel#ToggleSpace"><Setter Property="IsVisible" Value="True"/></Style>
+    <Style Selector="^:radio:checked /template/ Ellipse#RadioMark"><Setter Property="IsVisible" Value="True"/></Style>
+    <Style Selector="^:toggle:checked /template/ Path#CheckMark"><Setter Property="IsVisible" Value="True"/></Style>
+    <!-- :selected is Avalonia's IsHighlighted. -->
+    <Style Selector="^:selected /template/ Border#Item"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+    <!-- No highlight on a disabled item, even if it was highlighted when disabled. -->
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.38"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Style Selector="^ /template/ Border#Item"><Setter Property="Background" Value="Transparent"/></Style>
+    </Style>
+  </ControlTheme>
+
+  <StreamGeometry x:Key="IconEye">M 1.5,8 C 3.2,4.6 5.5,3.2 8,3.2 C 10.5,3.2 12.8,4.6 14.5,8 C 12.8,11.4 10.5,12.8 8,12.8 C 5.5,12.8 3.2,11.4 1.5,8 Z M 9.8,8 A 1.8,1.8 0 1 1 6.2,8 A 1.8,1.8 0 1 1 9.8,8 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconEyeOff">M 2.2,2.2 L 13.8,13.8 M 6.5,3.4 C 7,3.25 7.5,3.2 8,3.2 C 10.5,3.2 12.8,4.6 14.5,8 C 13.8,9.4 12.9,10.5 11.8,11.3 M 4.3,4.8 C 3.1,5.6 2.2,6.7 1.5,8 C 3.2,11.4 5.5,12.8 8,12.8 C 9.2,12.8 10.3,12.5 11.3,11.9</StreamGeometry>
+
+  <ControlTheme x:Key="PasswordRevealButton" TargetType="ToggleButton">
+    <Setter Property="ToolTip.ShowDelay" Value="400"/>
+    <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+    <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+    <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+    <Setter Property="Width" Value="28"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Margin" Value="0,0,4,0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+    <Setter Property="AutomationProperties.Name" Value="{local:Loc PasswordBox.Show}"/>
+    <Setter Property="ToolTip.Tip" Value="{local:Loc PasswordBox.Show}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Name="Surface">
+          <Border Name="Feedback" Background="{DynamicResource FeedbackBrush}" Opacity="0" CornerRadius="6" IsHitTestVisible="False"/>
+          <Path Name="EyeOpen" Width="16" Height="16" Stretch="None" Data="{StaticResource IconEye}"
+                Stroke="{DynamicResource Muted}" StrokeThickness="1.35" StrokeLineCap="Round" StrokeJoin="Round"
+                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <Path Name="EyeClosed" Width="16" Height="16" Stretch="None" Data="{StaticResource IconEyeOff}"
+                Stroke="{DynamicResource AccentText}" StrokeThickness="1.35" StrokeLineCap="Round" StrokeJoin="Round"
+                HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False"/>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Feedback"><Setter Property="Opacity" Value="0.07"/></Style>
+    <Style Selector="^:pressed /template/ Border#Feedback"><Setter Property="Opacity" Value="0.14"/></Style>
+    <Style Selector="^:checked">
+      <Setter Property="AutomationProperties.Name" Value="{local:Loc PasswordBox.Hide}"/>
+      <Setter Property="ToolTip.Tip" Value="{local:Loc PasswordBox.Hide}"/>
+      <Style Selector="^ /template/ Path#EyeOpen"><Setter Property="IsVisible" Value="False"/></Style>
+      <Style Selector="^ /template/ Path#EyeClosed"><Setter Property="IsVisible" Value="True"/></Style>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+    </Style>
+  </ControlTheme>
+
+  <!-- PasswordBox with built-in reveal toggle button: <TextBox Theme="{StaticResource PasswordBox}"/>. -->
+  <ControlTheme x:Key="PasswordBox" TargetType="TextBox">
+    <Setter Property="ToolTip.ShowDelay" Value="400"/>
+    <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+    <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+    <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+    <Setter Property="PasswordChar" Value="•"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Surface" Background="{DynamicResource Card}" CornerRadius="8" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" MinHeight="{TemplateBinding MinHeight}">
+          <Grid ColumnDefinitions="*,Auto">
+            <Panel Margin="12,0,4,0" VerticalAlignment="Center">
+              <TextBlock Text="{TemplateBinding PlaceholderText}" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                         IsHitTestVisible="False"/>
+              <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" VerticalAlignment="Center">
+                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                               CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}"
+                               TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="NoWrap" PasswordChar="{TemplateBinding PasswordChar}"
+                               RevealPassword="{TemplateBinding RevealPassword}" SelectionBrush="{TemplateBinding SelectionBrush}"
+                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" CaretBrush="{TemplateBinding CaretBrush}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+              </ScrollViewer>
+            </Panel>
+            <ToggleButton Name="PART_RevealButton" Grid.Column="1" Theme="{StaticResource PasswordRevealButton}"
+                          IsChecked="{Binding RevealPassword, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Surface">
+      <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+    </Style>
+    <Style Selector="^:focus-within /template/ Border#Surface"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    <Style Selector="^:disabled /template/ Border#Surface">
+      <Setter Property="Background" Value="{DynamicResource CardSubtle}"/>
+      <Setter Property="Opacity" Value="0.38"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ComboBoxItem}" TargetType="ComboBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Item" Background="Transparent" CornerRadius="7" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Item"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+    <Style Selector="^:selected"><Setter Property="Foreground" Value="{DynamicResource AccentText}"/></Style>
+    <Style Selector="^:selected /template/ Border#Item"><Setter Property="Background" Value="{DynamicResource Selected}"/></Style>
+    <!-- No hover or selection background on a disabled option. -->
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Style Selector="^ /template/ Border#Item"><Setter Property="Background" Value="Transparent"/></Style>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
+    <Setter Property="ToolTip.ShowDelay" Value="400"/>
+    <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+    <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+    <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="MinHeight" Value="35"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Name="Surface">
+          <Border Name="Background" Background="{DynamicResource Card}" CornerRadius="8" BorderBrush="{DynamicResource Line}" BorderThickness="1"/>
+          <Border Name="Feedback" Background="{DynamicResource FeedbackBrush}" Opacity="0" CornerRadius="8" IsHitTestVisible="False"/>
+          <Path Data="M 0 0 L 4 4 L 8 0" Stroke="{DynamicResource Secondary}" StrokeThickness="1.4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <ContentControl Name="ContentPresenter" Margin="12,5,30,5" VerticalAlignment="Center" IsHitTestVisible="False"
+                          Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+          <!-- Options inherit the hand cursor from the ComboBox; the list itself shows the arrow,
+               so a disabled option (not hit-tested) does not show the hand through it. -->
+          <Popup Name="PART_Popup" Placement="Bottom" PlacementTarget="Background" IsLightDismissEnabled="True"
+                 IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" InheritsTransform="True">
+            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="4" Cursor="Arrow"
+                    BoxShadow="0 8 24 0 #28000000"
+                    MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">
+              <ScrollViewer MaxHeight="240" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+              </ScrollViewer>
+            </Border>
+          </Popup>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#Background"><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    <Style Selector="^:pointerover /template/ Border#Feedback"><Setter Property="Opacity" Value="0.07"/></Style>
+    <Style Selector="^:dropdownopen /template/ Border#Feedback"><Setter Property="Opacity" Value="0.07"/></Style>
+    <Style Selector="^:pressed /template/ Border#Feedback"><Setter Property="Opacity" Value="0.14"/></Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+      <Style Selector="^ /template/ Panel#Surface"><Setter Property="Opacity" Value="0.38"/></Style>
+    </Style>
+  </ControlTheme>
+
+  <!-- CheckBox drawn as a Jade toggle switch. -->
+  <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+    <Setter Property="ToolTip.ShowDelay" Value="400"/>
+    <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+    <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+    <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusAdorner" Value="{StaticResource CapsuleFocus}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Surface" Background="Transparent" Padding="4" CornerRadius="10">
+          <StackPanel Orientation="Horizontal">
+            <Panel Width="40" Height="22">
+              <Border Name="Track" CornerRadius="11" Background="{DynamicResource ToggleTrack}"/>
+              <Border Name="Feedback" CornerRadius="11" Background="{DynamicResource FeedbackBrush}" Opacity="0"/>
+              <Ellipse Name="Thumb" Fill="#FFFFFF" Width="16" Height="16" Margin="3" HorizontalAlignment="Left"/>
+            </Panel>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Margin="10,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"
+                              IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:not(:checked):pointerover /template/ Border#Feedback"><Setter Property="Opacity" Value="0.07"/></Style>
+    <Style Selector="^:not(:checked):pressed /template/ Border#Feedback"><Setter Property="Opacity" Value="0.14"/></Style>
+    <Style Selector="^:checked">
+      <Style Selector="^ /template/ Border#Track"><Setter Property="Background" Value="{DynamicResource Accent}"/></Style>
+      <Style Selector="^ /template/ Ellipse#Thumb"><Setter Property="HorizontalAlignment" Value="Right"/></Style>
+      <Style Selector="^:pointerover /template/ Border#Track"><Setter Property="Background" Value="{DynamicResource AccentHover}"/></Style>
+      <Style Selector="^:pressed /template/ Border#Track"><Setter Property="Background" Value="{DynamicResource AccentPressed}"/></Style>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Style Selector="^ /template/ Border#Surface">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Opacity" Value="0.38"/>
+      </Style>
+      <Style Selector="^ /template/ Border#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+    </Style>
+    <Style Selector="^:checked:disabled /template/ Border#Track"><Setter Property="Background" Value="{DynamicResource Accent}"/></Style>
+  </ControlTheme>
+
+  <!-- Caption buttons of the Windows custom chrome. -->
+  <ControlTheme x:Key="WindowControl" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Width" Value="36"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="FontSize" Value="14"/>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Segment" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+    <Setter Property="FontSize" Value="12.5"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="11,5"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+    <Setter Property="Template"><ControlTemplate>
+      <Border Name="SegmentSurface" CornerRadius="6" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+        <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+    </ControlTemplate></Setter>
+    <Style Selector="^:pointerover /template/ Border#SegmentSurface"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+    <Style Selector="^:checked"><Setter Property="Foreground" Value="{DynamicResource AccentText}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="^:checked /template/ Border#SegmentSurface"><Setter Property="Background" Value="{DynamicResource Selected}"/><Setter Property="BorderBrush" Value="{DynamicResource SelectedBorder}"/></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.38"/><Setter Property="Cursor" Value="Arrow"/></Style>
+  </ControlTheme>
+
+  <!-- Balanced 16x16 geometric line icons. Draw with Path.icon (Styles.axaml) and set Stroke. -->
+  <StreamGeometry x:Key="IconHome">M 2.2,7.4 L 8,2.6 L 13.8,7.4 M 3.9,6.1 V 13.4 H 12.1 V 6.1 M 6.6,13.4 V 9.6 H 9.4 V 13.4</StreamGeometry>
+  <StreamGeometry x:Key="IconHistory">M 2.6,8 A 5.4,5.4 0 1 0 4.2,4.2 M 2.4,2.6 V 4.9 H 4.7 M 8,5.1 V 8.3 L 10.2,9.7</StreamGeometry>
+  <StreamGeometry x:Key="IconMicrophone">M 8,1.8 C 9.3,1.8 10.3,2.8 10.3,4.1 V 7.8 C 10.3,9.1 9.3,10.1 8,10.1 C 6.7,10.1 5.7,9.1 5.7,7.8 V 4.1 C 5.7,2.8 6.7,1.8 8,1.8 Z M 3.6,7.6 A 4.4,4.4 0 0 0 12.4,7.6 M 8,12 V 14.2 M 5.8,14.2 H 10.2</StreamGeometry>
+  <StreamGeometry x:Key="IconDictionary">M 8,3.6 C 6.3,2.3 3.9,2.1 2,2.8 V 13.1 C 3.9,12.4 6.3,12.6 8,13.9 C 9.7,12.6 12.1,12.4 14,13.1 V 2.8 C 12.1,2.1 9.7,2.3 8,3.6 Z M 8,3.6 V 13.9</StreamGeometry>
+  <StreamGeometry x:Key="IconDiagnostics">M 3.5,13.2 V 9.2 M 8,13.2 V 5.8 M 12.5,13.2 V 2.8</StreamGeometry>
+  <StreamGeometry x:Key="IconSettings">M 12.79,6.95 L 14.25,7.19 L 14.25,8.81 L 12.79,9.05 L 12.13,10.64 L 12.99,11.84 L 11.84,12.99 L 10.64,12.13 L 9.05,12.79 L 8.81,14.25 L 7.19,14.25 L 6.95,12.79 L 5.36,12.13 L 4.16,12.99 L 3.01,11.84 L 3.87,10.64 L 3.21,9.05 L 1.75,8.81 L 1.75,7.19 L 3.21,6.95 L 3.87,5.36 L 3.01,4.16 L 4.16,3.01 L 5.36,3.87 L 6.95,3.21 L 7.19,1.75 L 8.81,1.75 L 9.05,3.21 L 10.64,3.87 L 11.84,3.01 L 12.99,4.16 L 12.13,5.36 Z M 10.2,8 A 2.2,2.2 0 1 1 5.8,8 A 2.2,2.2 0 1 1 10.2,8 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconFile">M 9,1.8 H 3.4 V 14.2 H 12.6 V 5.4 L 9,1.8 V 5.4 H 12.6</StreamGeometry>
+  <StreamGeometry x:Key="IconKeyboard">M 2.4,4.2 H 13.6 Q 14.5,4.2 14.5,5.1 V 10.9 Q 14.5,11.8 13.6,11.8 H 2.4 Q 1.5,11.8 1.5,10.9 V 5.1 Q 1.5,4.2 2.4,4.2 Z M 4.2,6.8 H 4.5 M 6.8,6.8 H 7.1 M 9.2,6.8 H 9.5 M 11.6,6.8 H 11.9 M 5,9.4 H 11</StreamGeometry>
+  <StreamGeometry x:Key="IconModel">M 8,1.8 L 9.4,6.6 L 14.2,8 L 9.4,9.4 L 8,14.2 L 6.6,9.4 L 1.8,8 L 6.6,6.6 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconBackup">M 2.4,3 H 13.6 V 5.8 H 2.4 Z M 3.4,5.8 V 13 H 12.6 V 5.8 M 6.4,8.4 H 9.6</StreamGeometry>
+  <StreamGeometry x:Key="IconAppearance">M 13.6,8 A 5.6,5.6 0 1 1 2.4,8 A 5.6,5.6 0 1 1 13.6,8 Z M 8,2.4 V 13.6 M 8,5 H 12.8 M 8,8 H 13.6 M 8,11 H 12.8</StreamGeometry>
+  <StreamGeometry x:Key="IconPermission">M 8,1.8 L 13.2,3.8 V 7.8 Q 13.2,12.2 8,14.2 Q 2.8,12.2 2.8,7.8 V 3.8 Z M 5.7,8 L 7.3,9.6 L 10.4,6.4</StreamGeometry>
+  <StreamGeometry x:Key="IconEdit">M 10.6,2.6 L 13.4,5.4 L 5.6,13.2 L 2.6,13.4 L 2.8,10.4 Z M 9.2,4 L 12,6.8</StreamGeometry>
+  <StreamGeometry x:Key="IconDelete">M 2.8,4.4 H 13.2 M 6.2,4.4 V 2.6 H 9.8 V 4.4 M 4.4,4.4 L 5.1,13.4 H 10.9 L 11.6,4.4 M 6.9,7 V 11 M 9.1,7 V 11</StreamGeometry>
+  <StreamGeometry x:Key="IconCheck">M 2.5,8.2 L 6.2,11.8 L 13.5,4.2</StreamGeometry>
+  <StreamGeometry x:Key="IconRefresh">M 13.2,8 A 5.2,5.2 0 1 1 11.7,4.3 M 13.4,2.5 V 5.2 H 10.7</StreamGeometry>
+  <StreamGeometry x:Key="IconCopy">M 5.2,4.2 V 2.8 Q 5.2,1.8 6.2,1.8 H 12.4 Q 13.4,1.8 13.4,2.8 V 9 Q 13.4,10 12.4,10 H 11 M 3.6,5.8 H 9.8 Q 10.8,5.8 10.8,6.8 V 13 Q 10.8,14 9.8,14 H 3.6 Q 2.6,14 2.6,13 V 6.8 Q 2.6,5.8 3.6,5.8 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconWinMinimize">M 3,8 H 13</StreamGeometry>
+  <StreamGeometry x:Key="IconWinMaximize">M 3.5,3.5 H 12.5 V 12.5 H 3.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconWinRestore">M 3.5,5.5 H 10.5 V 12.5 H 3.5 Z M 5.5,5.5 V 3.5 H 12.5 V 10.5 H 10.5</StreamGeometry>
+  <StreamGeometry x:Key="IconWinClose">M 3.5,3.5 L 12.5,12.5 M 12.5,3.5 L 3.5,12.5</StreamGeometry>
+  <StreamGeometry x:Key="IconSearch">M 11.2,7.2 A 4,4 0 1 1 3.2,7.2 A 4,4 0 1 1 11.2,7.2 Z M 10.2,10.2 L 13.6,13.6</StreamGeometry>
+  <StreamGeometry x:Key="IconUpload">M 8,10.4 V 2.8 M 4.8,5.8 L 8,2.6 L 11.2,5.8 M 2.6,10.4 V 12.6 Q 2.6,13.6 3.6,13.6 H 12.4 Q 13.4,13.6 13.4,12.6 V 10.4</StreamGeometry>
+  <StreamGeometry x:Key="IconPlus">M 8,3.2 V 12.8 M 3.2,8 H 12.8</StreamGeometry>
+  <StreamGeometry x:Key="IconInfo">M 14,8 A 6,6 0 1 1 2,8 A 6,6 0 1 1 14,8 Z M 8,7.4 V 11 M 8,5 V 5.2</StreamGeometry>
+  <StreamGeometry x:Key="IconCloseSmall">M 4.2,4.2 L 11.8,11.8 M 11.8,4.2 L 4.2,11.8</StreamGeometry>
+  <StreamGeometry x:Key="IconArrowRight">M 2.5,8 H 13 M 9,4.2 L 13,8 L 9,11.8</StreamGeometry>
+  <StreamGeometry x:Key="IconExternalLink">M 4,12 L 12,4 M 6.2,4 H 12 V 9.8</StreamGeometry>
+  <StreamGeometry x:Key="IconLock">M 5,7.2 V 5.2 A 3,3 0 0 1 11,5.2 V 7.2 M 4.2,7.2 H 11.8 Q 12.8,7.2 12.8,8.2 V 12.8 Q 12.8,13.8 11.8,13.8 H 4.2 Q 3.2,13.8 3.2,12.8 V 8.2 Q 3.2,7.2 4.2,7.2 Z M 8,9.9 V 11.3</StreamGeometry>
+  <StreamGeometry x:Key="IconShieldLock">M 8,1.8 L 13,3.7 V 7.7 Q 13,11.9 8,14.2 Q 3,11.9 3,7.7 V 3.7 Z M 6.5,7.8 V 6.6 A 1.5,1.5 0 0 1 9.5,6.6 V 7.8 M 5.8,7.8 H 10.2 V 10.8 H 5.8 Z</StreamGeometry>
+  <!-- 24x24 gesture icons for the empty-state cards (TranscriptionView). -->
+  <StreamGeometry x:Key="IconGestureTap">M 12,3.5 V 9.2 M 9.2,6.6 L 12,9.4 L 14.8,6.6 M 6.5,12.5 H 17.5 A 2.5,2.5 0 0 1 20,15 V 17 A 2.5,2.5 0 0 1 17.5,19.5 H 6.5 A 2.5,2.5 0 0 1 4,17 V 15 A 2.5,2.5 0 0 1 6.5,12.5 Z M 9.5,16 H 14.5</StreamGeometry>
+  <StreamGeometry x:Key="IconGestureHold">M 5,6.2 V 8.3 M 8.5,4.7 V 9.8 M 12,3.2 V 11.2 M 15.5,4.7 V 9.8 M 19,6.2 V 8.3 M 6.2,14.5 H 17.8 A 2.2,2.2 0 0 1 20,16.7 V 17.3 A 2.2,2.2 0 0 1 17.8,19.5 H 6.2 A 2.2,2.2 0 0 1 4,17.3 V 16.7 A 2.2,2.2 0 0 1 6.2,14.5 Z</StreamGeometry>
+</ResourceDictionary>

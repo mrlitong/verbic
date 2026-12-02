@@ -1,0 +1,264 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.TranscriptionView">
+  <UserControl.Resources>
+    <ControlTheme x:Key="StatusPillButton" TargetType="Button">
+      <Setter Property="ToolTip.ShowDelay" Value="400"/>
+      <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+      <Setter Property="ToolTip.Placement" Value="Bottom"/>
+      <Setter Property="ToolTip.VerticalOffset" Value="6"/>
+      <Setter Property="Background" Value="{DynamicResource HeaderStatusSurface}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource HeaderStatusBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,5,6,5"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+      <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel Name="Surface">
+            <Border Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8"/>
+            <Border Name="Feedback" Background="{DynamicResource FeedbackBrush}" Opacity="0" CornerRadius="8" IsHitTestVisible="False"/>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^.actionable"><Setter Property="Cursor" Value="Hand"/></Style>
+      <Style Selector="^.actionable:pointerover /template/ Border#Feedback"><Setter Property="Opacity" Value="0.06"/></Style>
+      <Style Selector="^.actionable:pressed /template/ Border#Feedback"><Setter Property="Opacity" Value="0.12"/></Style>
+      <Style Selector="^.warning">
+        <Setter Property="Background" Value="{DynamicResource WarningSoft}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource WarningBorder}"/>
+      </Style>
+      <Style Selector="^.neutral">
+        <Setter Property="Background" Value="{DynamicResource CardSubtle}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Ellipse#ReadyDot"><Setter Property="Fill" Value="{DynamicResource SuccessText}"/></Style>
+    <Style Selector="Ellipse#ReadyDot.warning"><Setter Property="Fill" Value="{DynamicResource WarningText}"/></Style>
+    <Style Selector="Ellipse#ReadyDot.neutral"><Setter Property="Fill" Value="{DynamicResource Accent}"/></Style>
+    <Style Selector="TextBlock#ConnectionLabel"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+    <Style Selector="Button#StatusButton.warning TextBlock#ConnectionLabel"><Setter Property="Foreground" Value="{DynamicResource WarningText}"/></Style>
+    <Style Selector="Button#StatusButton.neutral TextBlock#ConnectionLabel"><Setter Property="Foreground" Value="{DynamicResource Secondary}"/></Style>
+    <Style Selector="Border#ShortcutBadge">
+      <Setter Property="Background" Value="{DynamicResource HeaderKeySurface}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource HeaderStatusBorder}"/>
+    </Style>
+    <Style Selector="Button#StatusButton.warning Border#ShortcutBadge"><Setter Property="BorderBrush" Value="{DynamicResource WarningBorder}"/></Style>
+    <Style Selector="Button#StatusButton.neutral Border#ShortcutBadge"><Setter Property="BorderBrush" Value="{DynamicResource Line}"/></Style>
+    <Style Selector="Button#ModeButton">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Padding" Value="10,5"/>
+    </Style>
+    <Style Selector="Button#ModeButton:pointerover /template/ Border#Border"><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    <Style Selector="Button#ModeButton.open /template/ Border#Border"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+  </UserControl.Styles>
+
+  <Grid Margin="24,2,8,14" ColumnDefinitions="*,16" RowDefinitions="Auto,Auto,*">
+    <!-- Top header: row 0 holds only title on left + status pill and mode switcher on right; row 1 spans both columns for today's summary -->
+    <Grid Margin="0,0,0,12" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+      <TextBlock Name="Heading" Classes="pageTitle" Text="{local:Loc Transcription.Transcription}" VerticalAlignment="Center"/>
+      <StackPanel Name="HeaderActions" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="10">
+        <Button Name="StatusButton" Theme="{StaticResource StatusPillButton}" Click="Status_Click">
+          <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <Ellipse Name="ReadyDot" Width="6" Height="6" VerticalAlignment="Center"/>
+            <TextBlock Name="ConnectionLabel" FontSize="13" FontWeight="Normal" VerticalAlignment="Center"/>
+            <Ellipse Width="2" Height="2" Fill="{DynamicResource Muted}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <Border Name="ShortcutBadge" BorderThickness="1" CornerRadius="3" Padding="6,1" VerticalAlignment="Center">
+              <TextBlock Name="Shortcut" FontSize="12" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
+            </Border>
+          </StackPanel>
+        </Button>
+        <Button Name="ModeButton" Click="Modes_Click" AutomationProperties.Name="{local:Loc Recognition.OpenRecognition}">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Name="ModeLabel" FontSize="13" FontWeight="Normal" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
+            <Path Name="ModeChevron" Width="9" Height="5.5" Stretch="None" Data="M 1,1.1 L 4.5,4.4 L 8,1.1" Stroke="{DynamicResource Secondary}" StrokeThickness="1.35" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <TextBlock Name="TodaySummary" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0" Classes="secondary" ToolTip.Tip="{local:Loc MainWindow.TimeSavedHint}"/>
+    </Grid>
+
+    <!-- Top banners: history warning or missing-key banner when restored history exists -->
+    <StackPanel Name="TopBanners" Grid.Row="1" Spacing="8" Margin="0,0,0,10" IsVisible="False">
+      <Border Name="HistoryWarning" Background="{DynamicResource WarningSoft}" BorderBrush="{DynamicResource WarningBorder}" BorderThickness="1" CornerRadius="10" Padding="12,10" IsVisible="False">
+        <Grid ColumnDefinitions="14,*">
+          <Ellipse Width="7" Height="7" Fill="{DynamicResource Warning}" Margin="0,4,0,0" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+          <TextBlock Name="HistoryWarningText" Grid.Column="1" TextWrapping="Wrap" FontSize="12" LineHeight="18"/>
+        </Grid>
+      </Border>
+      <Border Name="MissingKeyBanner" Background="{DynamicResource WarningSoft}" BorderBrush="{DynamicResource WarningBorder}" BorderThickness="1" CornerRadius="10" Padding="12,9" IsVisible="False">
+        <Grid ColumnDefinitions="14,*,Auto">
+          <Ellipse Width="7" Height="7" Fill="{DynamicResource Warning}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+          <TextBlock Name="MissingKeyBannerText" Grid.Column="1" Text="{local:Loc Transcription.MissingKeyBanner}" FontSize="12" LineHeight="17" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button Name="BannerBailianLink" Classes="textAction" Padding="8,5" Click="BailianGuide_Click">
+              <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+                <TextBlock Text="{local:Loc Transcription.GetKeyLink}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+                <Viewbox Width="11" Height="11" VerticalAlignment="Center">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="{StaticResource IconExternalLink}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round"/>
+                  </Canvas>
+                </Viewbox>
+              </StackPanel>
+            </Button>
+            <Button Name="BannerConfigureKey" Theme="{StaticResource Primary}" Content="{local:Loc Transcription.GoConfigureKey}" Padding="12,6" FontSize="12" Click="ConfigureKey_Click"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </StackPanel>
+
+    <!-- Main timeline when history has entries -->
+    <local:HistoryView Grid.ColumnSpan="2" Name="History" Grid.Row="2"/>
+
+    <!-- Empty states container -->
+    <ScrollViewer Grid.ColumnSpan="2" Name="EmptyScroll" Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Theme="{StaticResource PaperScrollViewer}">
+      <Grid VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="0,0,16,0">
+        <!-- Unavailable history empty label (T7) -->
+        <TextBlock Name="UnavailableEmptyLabel" Text="{local:Loc HistoryStore.UnavailableLabel}" FontSize="13" Foreground="{DynamicResource Muted}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" IsVisible="False"/>
+
+        <!-- 02: Unconfigured API Key onboarding card (T4) -->
+        <Border Name="OnboardingKeyCard" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                CornerRadius="14" Padding="20,16" MaxWidth="580" HorizontalAlignment="Stretch" VerticalAlignment="Center" IsVisible="False">
+          <StackPanel Spacing="12">
+            <Border Background="{DynamicResource Selected}" BorderBrush="{DynamicResource SelectedBorder}" BorderThickness="1" CornerRadius="999" Padding="12,4" HorizontalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Viewbox Width="14" Height="14" VerticalAlignment="Center">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="{StaticResource IconShieldLock}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Text="{local:Loc Transcription.TrustBadge}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="5">
+              <TextBlock Name="KeyGuideTitle" Text="{local:Loc Transcription.KeyGuideTitle}" FontSize="19" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+              <TextBlock Name="KeyGuideDescription" MaxWidth="448" HorizontalAlignment="Center" Foreground="{DynamicResource Secondary}" FontSize="12" LineHeight="18" TextWrapping="Wrap" TextAlignment="Center"/>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,10,*,10,*">
+              <Border Grid.Column="0" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="10,10">
+                <StackPanel Spacing="4">
+                  <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource Selected}" HorizontalAlignment="Center">
+                    <TextBlock Text="1" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock Text="{local:Loc Transcription.KeyStep1Title}" FontSize="12.5" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                  <TextBlock Text="{local:Loc Transcription.KeyStep1Hint}" Classes="secondary" FontSize="11.5" LineHeight="16" TextAlignment="Center" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="10,10">
+                <StackPanel Spacing="4">
+                  <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource Selected}" HorizontalAlignment="Center">
+                    <TextBlock Text="2" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock Text="{local:Loc Transcription.KeyStep2Title}" FontSize="12.5" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                  <TextBlock Name="KeyStep2Hint" Classes="secondary" FontSize="11.5" LineHeight="16" TextAlignment="Center" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="4" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="10,10">
+                <StackPanel Spacing="4">
+                  <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource Selected}" HorizontalAlignment="Center">
+                    <TextBlock Text="3" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentText}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock Text="{local:Loc Transcription.KeyStep3Title}" FontSize="12.5" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                  <TextBlock Text="{local:Loc Transcription.KeyStep3Hint}" Classes="secondary" FontSize="11.5" LineHeight="16" TextAlignment="Center" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <StackPanel Spacing="4" HorizontalAlignment="Center" Margin="0,2,0,0">
+              <Button Name="ConfigureKey" Theme="{StaticResource Primary}" Padding="24,8" MinWidth="200" HorizontalAlignment="Center" Click="ConfigureKey_Click">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                  <TextBlock Text="{local:Loc Transcription.GoConfigureKey}" VerticalAlignment="Center"/>
+                  <Viewbox Width="13" Height="13" VerticalAlignment="Center">
+                    <Canvas Width="16" Height="16">
+                      <Path Data="{StaticResource IconArrowRight}" Stroke="{DynamicResource OnAccent}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round"/>
+                    </Canvas>
+                  </Viewbox>
+                </StackPanel>
+              </Button>
+              <Button Name="BailianGuideLink" Classes="textAction" Padding="10,4" HorizontalAlignment="Center" Click="BailianGuide_Click">
+                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                  <TextBlock Text="{local:Loc Transcription.HowToGetKey}" FontSize="12" Foreground="{DynamicResource AccentText}" VerticalAlignment="Center"/>
+                  <Viewbox Width="11" Height="11" VerticalAlignment="Center">
+                    <Canvas Width="16" Height="16">
+                      <Path Data="{StaticResource IconExternalLink}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"/>
+                    </Canvas>
+                  </Viewbox>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- 03: Ready empty state with sculpted keycap & dual gesture cards (T5, T5-history-disabled) -->
+        <StackPanel Name="ReadyEmptyPanel" VerticalAlignment="Center" HorizontalAlignment="Stretch" MaxWidth="564" Spacing="12" Margin="0,4" IsVisible="False">
+          <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <Panel HorizontalAlignment="Center">
+              <Border CornerRadius="20" Margin="-8,-4,-8,-6" Background="{DynamicResource Selected}" Opacity="0.75" IsHitTestVisible="False"/>
+              <Border Name="EmptyKeycap" Background="{DynamicResource LineStrong}" BorderBrush="{DynamicResource LineStrong}" BorderThickness="1"
+                      CornerRadius="14" Padding="0,0,0,5" BoxShadow="0 6 18 0 #1F0F766E" HorizontalAlignment="Center">
+                <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="26,11" MinWidth="128">
+                  <TextBlock Name="EmptyShortcut" FontSize="21" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+              </Border>
+            </Panel>
+            <Border Name="MacBookKeyHintBadge" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                    CornerRadius="999" Padding="12,4" HorizontalAlignment="Center" IsVisible="False">
+              <TextBlock Name="MacBookKeyHint" FontSize="12" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center"/>
+            </Border>
+          </StackPanel>
+
+          <TextBlock Name="EmptyTitle" FontSize="20" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+
+          <Grid ColumnDefinitions="*,12,*">
+            <Border Grid.Column="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource Selected}" VerticalAlignment="Center" Margin="0,0,12,0">
+                  <Path Width="24" Height="24" Stretch="None" Data="{StaticResource IconGestureTap}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                  <TextBlock Text="{local:Loc Transcription.TapGestureTitle}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                  <TextBlock Text="{local:Loc Transcription.TapGestureHint}" Classes="secondary" FontSize="12" LineHeight="17" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Border Grid.Column="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,12">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource Selected}" VerticalAlignment="Center" Margin="0,0,12,0">
+                  <Path Width="24" Height="24" Stretch="None" Data="{StaticResource IconGestureHold}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                  <TextBlock Text="{local:Loc Transcription.HoldGestureTitle}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                  <TextBlock Text="{local:Loc Transcription.HoldGestureHint}" Classes="secondary" FontSize="12" LineHeight="17" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <TextBlock Name="EmptyDescription" MaxWidth="520" HorizontalAlignment="Center" Foreground="{DynamicResource Muted}" FontSize="12" LineHeight="18" TextWrapping="Wrap" TextAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <!-- 06: Recognition mode quick popover -->
+    <Popup Name="ModePopup" PlacementTarget="ModeButton" Placement="BottomEdgeAlignedRight" VerticalOffset="4" IsLightDismissEnabled="True">
+      <Border Name="RecognitionPanel" Background="{DynamicResource Dialog}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+              CornerRadius="12" Padding="16" Width="340" Margin="8" BoxShadow="0 8 24 0 #28000000">
+        <ScrollViewer MaxHeight="380" Theme="{StaticResource PaperScrollViewer}">
+          <StackPanel Spacing="10">
+            <TextBlock Name="ModeBusyHint" Classes="secondary" Text="{local:Loc ShortcutWindow.RecordingActive}" IsVisible="False"/>
+            <local:RecognitionOptionsView Name="Options" ShowSettingsLink="True"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Popup>
+  </Grid>
+</UserControl>

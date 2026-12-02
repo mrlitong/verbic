@@ -1,0 +1,129 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic"
+        x:Class="Verbic.MainWindow" Title="{local:Loc MainWindow.Title}" Width="1080" Height="750" MinWidth="988" MinHeight="685"
+        WindowStartupLocation="CenterScreen" ExtendClientAreaToDecorationsHint="True">
+  <Window.Resources>
+    <Bitmap x:Key="Brand32">avares://Verbic.App/Assets/verbic-32.png</Bitmap>
+    <Bitmap x:Key="BrandLarge">avares://Verbic.App/Assets/verbic.png</Bitmap>
+    <StreamGeometry x:Key="IconHelp">M 10,1 A 9,9 0 1 1 9.999,1 M 7,7 A 3,3 0 0 1 13,7 C 13,9 10,9 10,12 M 10,15 L 10,15.2</StreamGeometry>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="Border#Sidebar"><Setter Property="Background" Value="{DynamicResource Sidebar}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="0,0,1,0"/></Style>
+    <Style Selector="Border#Sidebar.glass"><Setter Property="Background" Value="{DynamicResource SidebarGlass}"/></Style>
+    <Style Selector="Button.nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+    <Style Selector="Button.nav Path.icon"><Setter Property="Stroke" Value="{DynamicResource Secondary}"/></Style>
+    <Style Selector="Button.nav:not(.selected):pointerover"><Setter Property="Background" Value="{DynamicResource Hover}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+    <Style Selector="Button.nav:not(.selected):pointerover Path.icon"><Setter Property="Stroke" Value="{DynamicResource Ink}"/></Style>
+    <Style Selector="Button.nav.selected">
+      <Setter Property="Background" Value="{DynamicResource Selected}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SelectedBorder}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.nav.selected Path.icon"><Setter Property="Stroke" Value="{DynamicResource AccentText}"/></Style>
+    <Style Selector="Border.navBar"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector=":is(Window).windowsFrame Button.nav.selected Border.navBar"><Setter Property="IsVisible" Value="True"/></Style>
+  </Window.Styles>
+  <Grid>
+    <Grid ColumnDefinitions="196,*">
+      <Border Name="Sidebar">
+        <Grid Name="SidebarLayout" Margin="12,50,12,16" RowDefinitions="Auto,*,Auto">
+          <StackPanel Name="BrandHeader" Margin="8,0,0,16" Spacing="5" IsHitTestVisible="False">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Image Name="BrandIcon" Source="{StaticResource Brand32}" Width="32" Height="32" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+              <TextBlock Text="{local:Loc MainWindow.Brand}" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <TextBlock Text="{local:Loc MainWindow.BrandSlogan}" FontSize="11" Foreground="{DynamicResource Secondary}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1" VerticalAlignment="Top" Spacing="4">
+            <Button Name="HomeNav" Classes="nav selected" Click="Transcription_Click" AutomationProperties.Name="{local:Loc Transcription.OpenTranscription}">
+              <Panel>
+                <Border Classes="navBar" Width="3" Height="16" CornerRadius="1.5" Margin="1,0,0,0" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,9"><Path Classes="icon" Data="{StaticResource IconMicrophone}"/><TextBlock Text="{local:Loc Transcription.Transcription}" VerticalAlignment="Center"/></StackPanel>
+              </Panel>
+            </Button>
+            <Button Name="DictionaryNav" Classes="nav" Click="Dictionary_Click" AutomationProperties.Name="{local:Loc MainWindow.Dictionary}">
+              <Panel>
+                <Border Classes="navBar" Width="3" Height="16" CornerRadius="1.5" Margin="1,0,0,0" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,9"><Path Classes="icon" Data="{StaticResource IconDictionary}"/><TextBlock Text="{local:Loc MainWindow.Dictionary}" VerticalAlignment="Center"/></StackPanel>
+              </Panel>
+            </Button>
+          </StackPanel>
+          <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Spacing="4">
+            <Button Name="PerformanceNav" Classes="nav" Click="Performance_Click" AutomationProperties.Name="{local:Loc Performance.Title}">
+              <Panel>
+                <Border Classes="navBar" Width="3" Height="16" CornerRadius="1.5" Margin="1,0,0,0" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,9"><Path Classes="icon" Data="{StaticResource IconDiagnostics}"/><TextBlock Text="{local:Loc Performance.Title}" VerticalAlignment="Center"/></StackPanel>
+              </Panel>
+            </Button>
+            <Button Name="SettingsNav" Classes="nav" Click="Settings_Click" AutomationProperties.Name="{local:Loc TrayMenu.Settings}">
+              <Panel>
+                <Border Classes="navBar" Width="3" Height="16" CornerRadius="1.5" Margin="1,0,0,0" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,9"><Path Classes="icon" Data="{StaticResource IconSettings}"/><TextBlock Text="{local:Loc TrayMenu.Settings}" VerticalAlignment="Center"/></StackPanel>
+              </Panel>
+            </Button>
+            <Button Name="HelpNav" Classes="nav" Click="Help_Click" AutomationProperties.Name="{local:Loc Help.Title}">
+              <Panel>
+                <Border Classes="navBar" Width="3" Height="16" CornerRadius="1.5" Margin="1,0,0,0" Background="{DynamicResource Accent}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="12,9"><Path Classes="icon" Data="{StaticResource IconHelp}"/><TextBlock Text="{local:Loc Help.Title}" VerticalAlignment="Center"/></StackPanel>
+              </Panel>
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Column="1" Background="{DynamicResource Paper}" RowDefinitions="48,*">
+        <Border Background="Transparent" PointerPressed="Caption_PointerPressed"/>
+        <local:TranscriptionView Name="TranscriptionPage" Grid.Row="1"/>
+        <local:DictionaryView Name="DictionaryPage" Grid.Row="1" IsVisible="False"/>
+        <local:PerformanceView Name="PerformancePage" Grid.Row="1" IsVisible="False"/>
+        <local:SettingsView Name="SettingsPage" Grid.Row="1" IsVisible="False"/>
+        <local:HelpView Name="HelpPage" Grid.Row="1" IsVisible="False"/>
+        <Border Name="Toast" Grid.Row="1" IsVisible="False" IsHitTestVisible="False" Background="{DynamicResource FloatingSurface}" BorderBrush="{DynamicResource FloatingBorder}" BorderThickness="1"
+                CornerRadius="20" Padding="14,9" BoxShadow="{DynamicResource FloatingShadow}" MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="12,0,12,16">
+          <Grid ColumnDefinitions="Auto,*">
+            <Panel Margin="0,0,8,0" VerticalAlignment="Center">
+              <Border Name="ToastSuccessBadge" Width="18" Height="18" CornerRadius="9" Background="{DynamicResource Success}">
+                <Path Width="10" Height="8" Stretch="None" Data="M 1.5,4.2 L 4,6.7 L 8.5,1.5" Stroke="#FFFFFF" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <Border Name="ToastWarningBadge" Width="18" Height="18" CornerRadius="9" Background="{DynamicResource Warning}" IsVisible="False">
+                <Path Width="10" Height="10" Stretch="None" Data="M 5,2 V 5.8 M 5,8.2 V 8.4" Stroke="#0F172A" StrokeThickness="1.7" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+            </Panel>
+            <TextBlock Name="Feedback" Grid.Column="1" Foreground="{DynamicResource FloatingInk}" TextWrapping="Wrap" FontSize="12" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+    <!-- Windows: native geometric minimise, maximise/restore and close-to-tray buttons. -->
+    <StackPanel Name="WindowControls" IsVisible="False" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,12,8">
+      <Button Name="MinimizeButton" Theme="{StaticResource WindowControl}" Margin="0,0,4,0" Click="Minimize_Click"
+              ToolTip.Tip="{local:Loc MainWindow.Minimize}" AutomationProperties.Name="{local:Loc MainWindow.Minimize}">
+        <Path Width="16" Height="16" Stretch="None" Data="{StaticResource IconWinMinimize}" Stroke="{DynamicResource Ink}" StrokeThickness="1.2" StrokeLineCap="Round"/>
+      </Button>
+      <Button Name="MaximizeButton" Theme="{StaticResource WindowControl}" Margin="0,0,4,0" Click="Maximize_Click"
+              ToolTip.Tip="{local:Loc MainWindow.Maximize}" AutomationProperties.Name="{local:Loc MainWindow.Maximize}">
+        <Path Name="MaximizeIcon" Width="16" Height="16" Stretch="None" Data="{StaticResource IconWinMaximize}" Stroke="{DynamicResource Ink}" StrokeThickness="1.2" StrokeLineCap="Round" StrokeJoin="Round"/>
+      </Button>
+      <Button Name="CloseButton" Theme="{StaticResource WindowControl}" Click="CloseToTray_Click"
+              ToolTip.Tip="{local:Loc MainWindow.CloseToTray}" AutomationProperties.Name="{local:Loc MainWindow.Close}">
+        <Path Width="16" Height="16" Stretch="None" Data="{StaticResource IconWinClose}" Stroke="{DynamicResource Ink}" StrokeThickness="1.2" StrokeLineCap="Round"/>
+      </Button>
+    </StackPanel>
+    <!-- Modal dialog scrim using theme Scrim token. -->
+    <Border Name="SettingsShade" Background="{DynamicResource Scrim}" IsVisible="False"/>
+    <!-- Windows: top 48 DIP caption across the window except the right 128 DIP reserved for the 3 caption buttons. -->
+    <Grid Name="WindowsCaption" IsVisible="False" Height="48" VerticalAlignment="Top" ColumnDefinitions="*,128">
+      <Border Name="CaptionDrag" Background="Transparent"/>
+    </Grid>
+    <!-- Windows: 1 px outer line in the Line colour around the window, above the shade. -->
+    <Border Name="WindowsFrameLine" IsVisible="False" BorderBrush="{DynamicResource Line}" BorderThickness="1" IsHitTestVisible="False"/>
+  </Grid>
+</Window>

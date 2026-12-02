@@ -1,0 +1,67 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Clarity & Jade (清澄 · 琢玉) — Light palette -->
+  <SolidColorBrush x:Key="Paper" Color="#F8FAFC"/>
+  <SolidColorBrush x:Key="Sidebar" Color="#EFF2F6"/>
+  <SolidColorBrush x:Key="SidebarGlass" Color="#DCEFF2F6"/>
+  <SolidColorBrush x:Key="Card" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="CardSubtle" Color="#F1F5F9"/>
+  <SolidColorBrush x:Key="Hover" Color="#E8EEF5"/>
+  <SolidColorBrush x:Key="Selected" Color="#E6F4F1"/>
+  <SolidColorBrush x:Key="SelectedBorder" Color="#CBE8E2"/>
+  <SolidColorBrush x:Key="Line" Color="#E2E8F0"/>
+  <SolidColorBrush x:Key="LineStrong" Color="#CBD5E1"/>
+  <SolidColorBrush x:Key="Ink" Color="#0F172A"/>
+  <SolidColorBrush x:Key="Secondary" Color="#475569"/>
+  <SolidColorBrush x:Key="Muted" Color="#64748B"/>
+  <SolidColorBrush x:Key="Accent" Color="#0F766E"/>
+  <SolidColorBrush x:Key="AccentHover" Color="#0D9488"/>
+  <SolidColorBrush x:Key="AccentPressed" Color="#115E59"/>
+  <SolidColorBrush x:Key="AccentText" Color="#0F766E"/>
+  <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="HeaderStatusSurface" Color="#ECFDF5"/>
+  <SolidColorBrush x:Key="HeaderStatusBorder" Color="#CBE8E2"/>
+  <SolidColorBrush x:Key="HeaderKeySurface" Color="#60FFFFFF"/>
+  <SolidColorBrush x:Key="Success" Color="#10B981"/>
+  <SolidColorBrush x:Key="SuccessText" Color="#047857"/>
+  <SolidColorBrush x:Key="SuccessSoft" Color="#ECFDF5"/>
+  <SolidColorBrush x:Key="SuccessBorder" Color="#A7F3D0"/>
+  <SolidColorBrush x:Key="Warning" Color="#F59E0B"/>
+  <SolidColorBrush x:Key="WarningText" Color="#B45309"/>
+  <SolidColorBrush x:Key="WarningSoft" Color="#FEF3C7"/>
+  <SolidColorBrush x:Key="WarningBorder" Color="#FDE68A"/>
+  <SolidColorBrush x:Key="Danger" Color="#E11D48"/>
+  <SolidColorBrush x:Key="DangerButton" Color="#E11D48"/>
+  <SolidColorBrush x:Key="DangerText" Color="#BE123C"/>
+  <SolidColorBrush x:Key="DangerSoft" Color="#FFF1F2"/>
+  <SolidColorBrush x:Key="DangerBorder" Color="#FECDD3"/>
+  <SolidColorBrush x:Key="Scrim" Color="#5C0F172A"/>
+  <SolidColorBrush x:Key="StageAudio" Color="#22C55E"/>
+  <SolidColorBrush x:Key="StagePolish" Color="#6366F1"/>
+  <SolidColorBrush x:Key="StageDelivery" Color="#94A3B8"/>
+  <SolidColorBrush x:Key="MeterTrack" Color="#E2E8F0"/>
+  <SolidColorBrush x:Key="MeterLow" Color="#10B981"/>
+  <SolidColorBrush x:Key="MeterMid" Color="#14B8A6"/>
+  <SolidColorBrush x:Key="MeterHigh" Color="#F59E0B"/>
+  <SolidColorBrush x:Key="MeterPeak" Color="#E11D48"/>
+
+  <!-- Shared control & cross-batch compatibility tokens mapped to Clarity & Jade -->
+  <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Group" Color="#F1F5F9"/>
+  <SolidColorBrush x:Key="Dialog" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="DialogGroup" Color="#F8FAFC"/>
+  <SolidColorBrush x:Key="ButtonSurface" Color="#F1F5F9"/>
+  <SolidColorBrush x:Key="AccentSoft" Color="#E6F4F1"/>
+  <SolidColorBrush x:Key="WarningSurface" Color="#FEF3C7"/>
+  <SolidColorBrush x:Key="WarningDot" Color="#F59E0B"/>
+  <SolidColorBrush x:Key="StrongLine" Color="#CBD5E1"/>
+  <SolidColorBrush x:Key="ScrollThumb" Color="#CBD5E1"/>
+  <SolidColorBrush x:Key="ScrollHover" Color="#94A3B8"/>
+  <SolidColorBrush x:Key="ToggleTrack" Color="#CBD5E1"/>
+  <SolidColorBrush x:Key="FeedbackBrush" Color="#0F172A"/>
+  <SolidColorBrush x:Key="WordAccent" Color="#64748B"/>
+  <SolidColorBrush x:Key="OnInk" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="FloatingSurface" Color="#141922"/>
+  <SolidColorBrush x:Key="FloatingBorder" Color="#2A3342"/>
+  <SolidColorBrush x:Key="FloatingInk" Color="#F8FAFC"/>
+  <BoxShadows x:Key="FloatingShadow">0 6 20 0 #38000000</BoxShadows>
+</ResourceDictionary>

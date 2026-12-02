@@ -1,0 +1,80 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.Overlay"
+        Width="268" Height="64" WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" CanResize="False" Focusable="False">
+  <!-- Both heads share an obsidian glass capsule in either system appearance. -->
+  <Window.Resources>
+    <ControlTheme x:Key="RecordingButton" TargetType="Button">
+      <Setter Property="ToolTip.ShowDelay" Value="400"/>
+      <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+      <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+      <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+      <Setter Property="Width" Value="24"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Ellipse Fill="{TemplateBinding Background}"/>
+            <Ellipse Name="Feedback" Fill="{TemplateBinding Foreground}" Opacity="0"/>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Ellipse#Feedback"><Setter Property="Opacity" Value="0.15"/></Style>
+      <Style Selector="^:pressed /template/ Ellipse#Feedback"><Setter Property="Opacity" Value="0.28"/></Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.4"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Style Selector="^ /template/ Ellipse#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+      </Style>
+    </ControlTheme>
+  </Window.Resources>
+  <Border Name="Capsule" Margin="12" CornerRadius="999" Background="#12161D" BorderBrush="#2A3342" BorderThickness="1"
+          BackgroundSizing="CenterBorder" Padding="0" BoxShadow="0 2 7 0 #58000000">
+    <Panel>
+      <Border CornerRadius="999" BorderBrush="#1FFFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
+      <Panel Margin="8,3">
+        <Grid Name="RecordingControls" ColumnDefinitions="24,*,24">
+          <Button Name="CancelButton" Theme="{StaticResource RecordingButton}" Background="Transparent" Click="CancelClick"
+                  ToolTip.Tip="{local:Loc Overlay.CancelHint}" AutomationProperties.Name="{local:Loc Overlay.Cancel}" VerticalAlignment="Center">
+            <Path Data="M 4.5,4.5 L 11.5,11.5 M 11.5,4.5 L 4.5,11.5" Width="16" Height="16" Stretch="None" Stroke="#CBD5E1" StrokeThickness="1.5" StrokeLineCap="Round"/>
+          </Button>
+          <Panel Grid.Column="1">
+            <StackPanel Name="Waveform" Width="105" Height="24" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        ToolTip.Tip="{local:Loc Overlay.Listening}" AutomationProperties.Name="{local:Loc Overlay.Listening}"/>
+            <StackPanel Name="NoSoundPanel" IsVisible="False" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Ellipse Width="6" Height="6" Fill="#F59E0B" VerticalAlignment="Center"/>
+              <TextBlock Name="MicrophoneWarning" IsVisible="False" FontSize="12" Foreground="#F8FAFC" VerticalAlignment="Center"/>
+              <Path Data="M 0,3 L 22,3" Width="22" Height="6" Stretch="None" Stroke="#64748B" StrokeThickness="1.3" StrokeLineCap="Round" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Panel>
+          <Button Name="FinishButton" Grid.Column="2" Theme="{StaticResource RecordingButton}" Background="Transparent" Click="FinishClick"
+                  ToolTip.Tip="{local:Loc Overlay.FinishHint}" AutomationProperties.Name="{local:Loc Overlay.Finish}" VerticalAlignment="Center">
+            <Path Data="M 3.2,8.2 L 6.5,11.5 L 12.8,4.8" Width="16" Height="16" Stretch="None" Stroke="#2DD4BF" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </Button>
+        </Grid>
+        <Grid Name="StatusControls" ColumnDefinitions="24,*,24" IsVisible="False">
+          <Button Name="BusyCancelButton" Theme="{StaticResource RecordingButton}" Background="Transparent" Click="CancelClick"
+                  ToolTip.Tip="{local:Loc Overlay.CancelBusyHint}" AutomationProperties.Name="{local:Loc Overlay.CancelRecognition}" VerticalAlignment="Center">
+            <Path Data="M 4.5,4.5 L 11.5,11.5 M 11.5,4.5 L 4.5,11.5" Width="16" Height="16" Stretch="None" Stroke="#CBD5E1" StrokeThickness="1.5" StrokeLineCap="Round"/>
+          </Button>
+          <StackPanel Name="StatusRow" Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse Name="StatusWarningDot" IsVisible="False" Width="6" Height="6" Fill="#F59E0B" VerticalAlignment="Center"/>
+            <local:CapsuleActivity Name="ConnectingActivity" Dots="True" Width="20" Height="16" IsVisible="False" VerticalAlignment="Center"/>
+            <TextBlock Name="Status" Padding="0,0,3,0" LineHeight="16" Text="{local:Loc Overlay.Connecting}" Foreground="#F8FAFC" FontSize="12" VerticalAlignment="Center"/>
+            <Ellipse Name="ReconnectSeparator" IsVisible="False" Width="3" Height="3" Fill="#64748B" VerticalAlignment="Center"/>
+            <TextBlock Name="ReconnectMicrophoneWarning" LineHeight="16" IsVisible="False" Foreground="#CBD5E1" FontSize="12" VerticalAlignment="Center"/>
+            <local:CapsuleActivity Name="ProcessingActivity" Width="44" Height="16" IsVisible="False" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button Name="ReconnectFinishButton" Grid.Column="2" Theme="{StaticResource RecordingButton}" Background="Transparent" Click="FinishClick" IsVisible="False"
+                  ToolTip.Tip="{local:Loc Overlay.FinishHint}" AutomationProperties.Name="{local:Loc Overlay.Finish}" VerticalAlignment="Center">
+            <Path Data="M 3.2,8.2 L 6.5,11.5 L 12.8,4.8" Width="16" Height="16" Stretch="None" Stroke="#2DD4BF" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </Button>
+        </Grid>
+      </Panel>
+    </Panel>
+  </Border>
+</Window>

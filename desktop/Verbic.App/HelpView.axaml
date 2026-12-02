@@ -1,0 +1,153 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.HelpView">
+  <UserControl.Styles>
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="Expander /template/ ToggleButton#ExpanderHeader:pointerover /template/ Border#ToggleButtonBackground">
+      <Setter Property="Background" Value="{DynamicResource Hover}"/>
+    </Style>
+    <Style Selector="Expander">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="TextBlock.helpBody">
+      <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="21"/>
+    </Style>
+    <Style Selector="TextBlock.helpLabel">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.helpQuestion">
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.helpSection">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+    <Style Selector="Border.helpCard">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="18"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid Margin="24,2,8,14" ColumnDefinitions="*,16" RowDefinitions="Auto,*">
+    <TextBlock Classes="pageTitle" Text="{local:Loc Help.Title}" Margin="0,0,0,14"/>
+    <ScrollViewer Grid.ColumnSpan="2" Name="HelpScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" Theme="{StaticResource PaperScrollViewer}">
+      <StackPanel Spacing="12" Margin="0,0,16,8">
+        <TextBlock Classes="helpSection" Text="{local:Loc Help.QuickStart}"/>
+        <Border Classes="helpCard" Name="QuickStartCard">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="helpLabel" Text="{local:Loc Help.Shortcut}"/>
+            <TextBlock Name="CurrentShortcut" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.Gestures}"/>
+            <TextBlock Name="MacPageUp" Classes="helpBody" Text="{local:Loc Help.MacPageUp}"/>
+            <TextBlock Name="MacPageDown" Classes="helpBody" Text="{local:Loc Help.MacPageDown}"/>
+            <Button Name="ShortcutSettingsButton" Content="{local:Loc Help.ShortcutSettings}" AutomationProperties.Name="{local:Loc Help.ShortcutSettings}" Click="Settings_Click"/>
+            <Border Height="1" Background="{DynamicResource Line}" Margin="0,4"/>
+            <TextBlock Classes="helpLabel" Text="{local:Loc Help.ApiKey}"/>
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.KeySteps}"/>
+            <WrapPanel Orientation="Horizontal">
+              <Button Name="ConsoleButton" Content="{local:Loc Help.Console}" AutomationProperties.Name="{local:Loc Help.Console}" Click="Console_Click"/>
+              <Button Content="{local:Loc Help.Settings}" AutomationProperties.Name="{local:Loc Help.Settings}" Click="Settings_Click"/>
+            </WrapPanel>
+            <StackPanel Name="PermissionsSection" Spacing="10">
+              <Border Height="1" Background="{DynamicResource Line}" Margin="0,4"/>
+              <TextBlock Classes="helpLabel" Text="{local:Loc Help.Permissions}"/>
+              <TextBlock Classes="helpBody" Text="{local:Loc Help.PermissionsBody}"/>
+              <TextBlock Name="PermissionSummary" Classes="helpBody"/>
+              <Button Name="PermissionsButton" Content="{local:Loc Help.PermissionGuide}" AutomationProperties.Name="{local:Loc Help.PermissionGuide}" Click="Permissions_Click"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock Classes="helpSection" Text="{local:Loc Help.Features}"/>
+        <Border Classes="helpCard" Name="FeaturesCard">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="helpLabel" Text="{local:Loc Help.Modes}"/>
+            <TextBlock Name="ModesWindows" Classes="helpBody" Text="{local:Loc Help.ModesWindows}"/>
+            <TextBlock Name="ModesMac" Classes="helpBody" Text="{local:Loc Help.ModesMac}"/>
+            <TextBlock Classes="helpLabel" Text="{local:Loc Help.Polish}"/>
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.PolishBody}"/>
+            <TextBlock Classes="helpLabel" Text="{local:Loc Help.Dictionary}"/>
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.DictionaryBody}"/>
+            <Button Name="DictionaryButton" Content="{local:Loc Help.OpenDictionary}" AutomationProperties.Name="{local:Loc Help.OpenDictionary}" Click="Dictionary_Click"/>
+            <TextBlock Name="ContextHeading" Classes="helpLabel" Text="{local:Loc Help.Context}"/>
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.ContextBody}"/>
+            <Button Content="{local:Loc Help.Settings}" AutomationProperties.Name="{local:Loc Help.Settings}" Click="Settings_Click"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Classes="helpSection" Text="{local:Loc Help.Faq}"/>
+        <Border Classes="helpCard" Name="FaqCard">
+          <StackPanel Spacing="10">
+            <Expander Name="DeliveryFaq" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <Expander.Header>
+                <TextBlock Classes="helpQuestion" Text="{local:Loc Help.DeliveryQuestion}"/>
+              </Expander.Header>
+              <StackPanel Spacing="10" Margin="0,4,0,8">
+                <TextBlock Name="DeliveryWindows" Classes="helpBody" Text="{local:Loc Help.DeliveryWindows}"/>
+                <TextBlock Name="DeliveryMac" Classes="helpBody" Text="{local:Loc Help.DeliveryMac}"/>
+              </StackPanel>
+            </Expander>
+            <Expander Name="RetryFaq" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <Expander.Header>
+                <TextBlock Classes="helpQuestion" Text="{local:Loc Help.RetryQuestion}"/>
+              </Expander.Header>
+              <StackPanel Spacing="10" Margin="0,4,0,8">
+                <TextBlock Classes="helpBody" Text="{local:Loc Help.RetryBody}"/>
+              </StackPanel>
+            </Expander>
+            <Expander Name="ShortcutFaq" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <Expander.Header>
+                <TextBlock Classes="helpQuestion" Text="{local:Loc Help.ShortcutQuestion}"/>
+              </Expander.Header>
+              <StackPanel Spacing="10" Margin="0,4,0,8">
+                <TextBlock Name="ShortcutWindows" Classes="helpBody" Text="{local:Loc Help.ShortcutWindows}"/>
+                <TextBlock Name="ShortcutMac" Classes="helpBody" Text="{local:Loc Help.ShortcutMac}"/>
+              </StackPanel>
+            </Expander>
+            <Expander Name="MigrationFaq" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <Expander.Header>
+                <TextBlock Classes="helpQuestion" Text="{local:Loc Help.MigrationQuestion}"/>
+              </Expander.Header>
+              <StackPanel Spacing="10" Margin="0,4,0,8">
+                <TextBlock Classes="helpBody" Text="{local:Loc Help.MigrationBody}"/>
+              </StackPanel>
+            </Expander>
+            <Expander Name="DiagnosticsFaq" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+              <Expander.Header>
+                <TextBlock Classes="helpQuestion" Text="{local:Loc Help.DiagnosticsQuestion}"/>
+              </Expander.Header>
+              <StackPanel Spacing="10" Margin="0,4,0,8">
+                <TextBlock Classes="helpBody" Text="{local:Loc Help.DiagnosticsBody}"/>
+                <Button Name="DiagnosticsButton" Content="{local:Loc Help.OpenDiagnostics}" AutomationProperties.Name="{local:Loc Help.OpenDiagnostics}" Click="Diagnostics_Click"/>
+              </StackPanel>
+            </Expander>
+          </StackPanel>
+        </Border>
+        <TextBlock Classes="helpSection" Text="{local:Loc Help.Privacy}"/>
+        <Border Classes="helpCard" Name="PrivacyCard">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.PrivacyBody}"/>
+            <TextBlock Name="KeyWindows" Classes="helpBody" Text="{local:Loc Help.KeyWindows}"/>
+            <TextBlock Name="KeyMac" Classes="helpBody" Text="{local:Loc Help.KeyMac}"/>
+            <TextBlock Name="Version" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock Classes="helpBody" Text="{local:Loc Help.License}"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

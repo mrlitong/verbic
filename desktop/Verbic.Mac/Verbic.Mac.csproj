@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The macOS head: Program, the Mac.Native implementations of the shared app's platform ports
+         (MacPlatform), key import and the single-instance lock. The interface lives in Verbic.App. -->
+    <!-- WinExe matches the Windows client; on macOS the SDK builds the same apphost as Exe. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Verbic.Mac</AssemblyName>
+    <RootNamespace>Verbic</RootNamespace>
+    <!-- The single product version: tools/build-mac-app.sh stamps it on the bundle, and the shared
+         app's tray menu and preview report read it from the entry assembly. -->
+    <Version>0.1.0</Version>
+    <Product>琢言 · Verbic</Product>
+    <Description>Speak naturally. Write clearly. 自然说，清晰表达。</Description>
+    <!-- Avalonia.props arrives through Verbic.App and adds this list; clearing it skips
+         Avalonia.BuildServices build-time telemetry. -->
+    <UsedAvaloniaProducts></UsedAvaloniaProducts>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Verbic.Core/Verbic.Core.csproj" />
+    <ProjectReference Include="../Verbic.App/Verbic.App.csproj" />
+    <ProjectReference Include="../Verbic.Mac.Native/Verbic.Mac.Native.csproj" />
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+  <!-- Same gate as the shared app: language packs in Core, native error text in this project. -->
+  <Target Name="ValidateLocalization" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup><LocalizationValidationArtifacts>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'localization-validation'))</LocalizationValidationArtifacts></PropertyGroup>
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)/../Verbic/Localization/Validation/Validation.csproj&quot; --artifacts-path &quot;$(LocalizationValidationArtifacts)&quot; -- &quot;$(MSBuildProjectDirectory)/../Verbic.Core&quot; &quot;$(MSBuildProjectDirectory)&quot;" />
+  </Target>
+</Project>

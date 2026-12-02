@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The shared Avalonia interface; each platform head (Verbic.Mac, Verbic) is the executable and supplies
+         the platform ports (AppPlatform). It references no native layer. No Version here: the product
+         version is the head's, read from the entry assembly (tray menu, preview report). -->
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Verbic.App</AssemblyName>
+    <RootNamespace>Verbic</RootNamespace>
+    <Product>琢言 · Verbic</Product>
+    <Description>Speak naturally. Write clearly. 自然说，清晰表达。</Description>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Avalonia.props adds this list; clearing it skips Avalonia.BuildServices build-time telemetry. -->
+    <UsedAvaloniaProducts></UsedAvaloniaProducts>
+    <!-- Windows and dialogs take AppState in their constructors and are only created from code. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Verbic.Core/Verbic.Core.csproj" />
+    <PackageReference Include="Avalonia" Version="[12.1.5]" />
+    <PackageReference Include="Avalonia.Desktop" Version="[12.1.5]" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="[12.1.5]" />
+    <PackageReference Include="Avalonia.Skia" Version="[12.1.5]" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="[12.1.5]" />
+    <PackageReference Include="Avalonia.Headless" Version="[12.1.5]" />
+    <!-- Same brand mark as Windows, linked rather than copied. -->
+    <AvaloniaResource Include="../Verbic/Assets/verbic.png" Link="Assets/verbic.png" />
+    <AvaloniaResource Include="../Verbic/Assets/verbic-32.png" Link="Assets/verbic-32.png" />
+    <!-- The heads wire their platform into the app's internal ports and self-test fixtures. -->
+    <InternalsVisibleTo Include="Verbic.Mac" />
+    <InternalsVisibleTo Include="Verbic" />
+  </ItemGroup>
+  <!-- Same gate as the Windows client: language packs in Core, UI text in this project. -->
+  <Target Name="ValidateLocalization" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup><LocalizationValidationArtifacts>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'localization-validation'))</LocalizationValidationArtifacts></PropertyGroup>
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)/../Verbic/Localization/Validation/Validation.csproj&quot; --artifacts-path &quot;$(LocalizationValidationArtifacts)&quot; -- &quot;$(MSBuildProjectDirectory)/../Verbic.Core&quot; &quot;$(MSBuildProjectDirectory)&quot;" />
+  </Target>
+</Project>

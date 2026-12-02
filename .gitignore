@@ -1,0 +1,86 @@
+# Build, package and IDE output
+**/bin/
+**/obj/
+# SwiftPM build output and Xcode package state
+**/.build/
+**/.swiftpm/
+/build/
+/dist/
+/publish/
+/packages/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.exe
+*.dll
+*.msi
+*.msix
+*.msixbundle
+*.zip
+*.7z
+*.verbicbackup
+
+# Local credentials, signing material and machine configuration
+.env
+.env.*
+!.env.example
+**/cloud.env
+**/credentials.json
+**/settings.local.json
+/settings.json
+*.pfx
+*.p12
+*.pem
+*.key
+/runtime/
+/local/
+
+# Test results, diagnostics and temporary working files
+/artifacts/
+**/TestResults/
+**/test-results/
+**/playwright-report/
+**/previews/
+**/previews-*/
+/tmp/
+/temp/
+*.log
+*.tmp
+*.bak
+*.dmp
+*-result.json
+*-results.json
+*-test.json
+*-tests.json
+
+# Recorded audio and local databases
+*.wav
+!/desktop/Verbic.Core/Data/Ready.wav
+!/desktop/Verbic.Core/Data/Ended.wav
+*.pcm
+*.mp3
+*.ogg
+*.m4a
+*.webm
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Auxiliary runtime caches and OS metadata
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Claude Code worktrees
+.claude/worktrees/

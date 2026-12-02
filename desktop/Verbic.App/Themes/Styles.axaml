@@ -1,0 +1,99 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic">
+  <!-- Property-only overrides on top of Fluent for Clarity & Jade.
+       Styles outrank control-theme setters, including Fluent's template-part states. -->
+  <Style Selector="Window">
+    <Setter Property="FontFamily" Value="{x:Static local:UiFonts.Family}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Background" Value="{DynamicResource Paper}"/>
+  </Style>
+  <Style Selector="UserControl"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style Selector="ListBox"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style Selector="ListBoxItem"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style Selector="ContextMenu"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <!-- The text box menu uses the same surface as the history row menu (HistoryView). -->
+  <Style Selector="MenuFlyoutPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Background" Value="{DynamicResource Card}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="4"/>
+  </Style>
+  <Style Selector="MenuFlyoutPresenter Separator">
+    <Setter Property="Background" Value="{DynamicResource Line}"/>
+    <Setter Property="Margin" Value="12,4"/>
+  </Style>
+
+  <!-- A menu's items inherit the cursor of the control that opens it (the hand of a button).
+       The menu surface shows the arrow so a disabled item, which is not hit-tested, does not
+       show that hand; the items themselves keep their cursor. -->
+  <Style Selector="ContextMenu /template/ Border, MenuFlyoutPresenter /template/ Border"><Setter Property="Cursor" Value="Arrow"/></Style>
+
+  <!-- Thin overlay scrollbars appear while the scroll area is in use. -->
+  <Style Selector="ScrollViewer"><Setter Property="AllowAutoHide" Value="True"/></Style>
+  <Style Selector="ScrollViewer:pointerover /template/ ScrollBar, ScrollViewer:focus-within /template/ ScrollBar"><Setter Property="Opacity" Value="1"/></Style>
+
+  <!-- Fluent's text box menu (DefaultTextBoxContextFlyout) takes its labels from English theme
+       strings; this copy keeps its commands and follows the interface language. Like the
+       native macOS text menu it lists no shortcuts; items are sized as the history row menu. -->
+  <Styles.Resources>
+    <MenuFlyout x:Key="TextBoxContextFlyout">
+      <MenuItem Header="{local:Loc TextBox.Cut}" Padding="12,8" MinWidth="120" Command="{Binding $parent[TextBox].Cut}" IsEnabled="{Binding $parent[TextBox].CanCut}" InputGesture="{x:Static TextBox.CutGesture}"/>
+      <MenuItem Header="{local:Loc TextBox.Copy}" Padding="12,8" MinWidth="120" Command="{Binding $parent[TextBox].Copy}" IsEnabled="{Binding $parent[TextBox].CanCopy}" InputGesture="{x:Static TextBox.CopyGesture}"/>
+      <MenuItem Header="{local:Loc TextBox.Paste}" Padding="12,8" MinWidth="120" Command="{Binding $parent[TextBox].Paste}" IsEnabled="{Binding $parent[TextBox].CanPaste}" InputGesture="{x:Static TextBox.PasteGesture}"/>
+    </MenuFlyout>
+  </Styles.Resources>
+
+  <!-- Standard rounded text inputs (35-36px height, 8px radius). -->
+  <Style Selector="TextBox">
+    <Setter Property="ContextFlyout" Value="{StaticResource TextBoxContextFlyout}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+    <Setter Property="SelectionBrush" Value="{DynamicResource Selected}"/>
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource Ink}"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+    <Setter Property="Background" Value="{DynamicResource Card}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="MinHeight" Value="35"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Muted}"/>
+  </Style>
+  <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Card}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+  </Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Card}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style Selector="TextBox:pointerover, TextBox:focus"><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource CardSubtle}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+    <Setter Property="Opacity" Value="0.38"/>
+  </Style>
+
+  <!-- 16x16 geometric line icons with 1.5px stroke. -->
+  <Style Selector="Path.icon">
+    <Setter Property="Width" Value="16"/>
+    <Setter Property="Height" Value="16"/>
+    <Setter Property="Stretch" Value="None"/>
+    <Setter Property="StrokeThickness" Value="1.5"/>
+    <Setter Property="StrokeLineCap" Value="Round"/>
+    <Setter Property="StrokeJoin" Value="Round"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="TextBlock.pageTitle"><Setter Property="FontSize" Value="20"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.groupTitle"><Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style Selector="TextBlock.secondary"><Setter Property="FontSize" Value="12"/><Setter Property="Foreground" Value="{DynamicResource Secondary}"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style Selector="Border.settingsGroup"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="14"/></Style>
+  <Style Selector="Button.textAction"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="8,5"/></Style>
+  <Style Selector="Button.more"><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="Button.keycap"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="12,7"/></Style>
+  <Style Selector="Border.dialogChrome"><Setter Property="Background" Value="{DynamicResource Dialog}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/><Setter Property="Padding" Value="24"/><Setter Property="Margin" Value="14"/><Setter Property="BoxShadow" Value="0 10 32 0 #38000000"/></Style>
+</Styles>

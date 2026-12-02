@@ -1,0 +1,110 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic"
+        x:Class="Verbic.BackupWindow" Title="{local:Loc BackupWindow.Title}" Width="476" SizeToContent="Height" MaxHeight="556"
+        WindowStartupLocation="CenterOwner" WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent"
+        CanResize="False" ShowInTaskbar="False">
+  <Window.Resources>
+    <ControlTheme x:Key="SecondaryAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16,7"/>
+      <Setter Property="MinHeight" Value="36"/>
+    </ControlTheme>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="TextBlock#Status.error"><Setter Property="Foreground" Value="{DynamicResource DangerText}"/></Style>
+  </Window.Styles>
+  <Border Name="Chrome" Classes="dialogChrome">
+    <Grid RowDefinitions="Auto,Auto,Auto">
+      <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,10" Background="Transparent" PointerPressed="Drag">
+        <Border Width="36" Height="36" CornerRadius="9" Background="{DynamicResource Selected}" BorderBrush="{DynamicResource SelectedBorder}" BorderThickness="1" VerticalAlignment="Center" Margin="0,0,12,0">
+          <Viewbox Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Canvas Width="16" Height="16">
+              <Path Data="{StaticResource IconLock}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+            </Canvas>
+          </Viewbox>
+        </Border>
+        <TextBlock Name="Heading" Grid.Column="1" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+      </Grid>
+
+      <ScrollViewer Grid.Row="1" MaxHeight="380" Theme="{StaticResource PaperScrollViewer}">
+        <StackPanel Margin="0">
+          <TextBlock Name="Description" Foreground="{DynamicResource Secondary}" TextWrapping="Wrap" LineHeight="19"/>
+
+          <Border Name="SourcePanel" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,12,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Path Classes="icon" Data="{StaticResource IconFile}" Stroke="{DynamicResource AccentText}" Margin="0,0,8,0"/>
+              <TextBlock Grid.Column="1" Name="SourceFile" FontWeight="Medium" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <Button Name="ChangeSourceButton" Grid.Column="2" Classes="textAction" Foreground="{DynamicResource AccentText}" FontWeight="SemiBold" Content="{local:Loc BackupWindow.ChangeFile}" Click="ChangeSource_Click"/>
+            </Grid>
+          </Border>
+
+          <StackPanel Name="PasswordPanel" Margin="0,14,0,0">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+              <TextBlock Text="{local:Loc BackupWindow.Password}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Name="PasswordLengthBadge" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" IsVisible="False">
+                  <Border Width="14" Height="14" CornerRadius="7" Background="{DynamicResource Success}" VerticalAlignment="Center">
+                    <Viewbox Width="9" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Canvas Width="16" Height="16">
+                        <Path Data="{StaticResource IconCheck}" Stroke="#FFFFFF" StrokeThickness="2.2" StrokeLineCap="Round" StrokeJoin="Round"/>
+                      </Canvas>
+                    </Viewbox>
+                  </Border>
+                  <TextBlock Name="PasswordLengthText" Text="{local:Loc BackupWindow.PasswordLengthReady}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SuccessText}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Name="PasswordShortHint" FontSize="12" FontFeatures="tnum" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" IsVisible="False"/>
+              </StackPanel>
+            </Grid>
+            <TextBox Name="Password" Theme="{StaticResource PasswordBox}" Height="36" TextChanged="Password_Changed" AutomationProperties.Name="{local:Loc BackupWindow.Password}"/>
+
+            <StackPanel Name="ConfirmPanel" Margin="0,12,0,0">
+              <TextBlock Text="{local:Loc BackupWindow.RepeatPassword}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,6"/>
+              <TextBox Name="ConfirmPassword" Theme="{StaticResource PasswordBox}" Height="36" AutomationProperties.Name="{local:Loc BackupWindow.ConfirmPassword}"/>
+              <TextBlock Text="{local:Loc BackupWindow.PasswordHint}" FontSize="12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+          </StackPanel>
+
+          <Border Name="AudioPanel" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="14,11" Margin="0,14,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Margin="0,0,14,0" VerticalAlignment="Center">
+                <TextBlock Text="{local:Loc BackupWindow.IncludeAudio}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock Text="{local:Loc BackupWindow.AudioDescription}" FontSize="12" Foreground="{DynamicResource Secondary}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+              </StackPanel>
+              <CheckBox Name="IncludeAudio" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc BackupWindow.IncludeAudio}"/>
+            </Grid>
+          </Border>
+
+          <Border Name="SummaryPanel" IsVisible="False" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,14,0,0">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+              <TextBlock Text="{local:Loc BackupWindow.BackupTime}" Foreground="{DynamicResource Secondary}" Margin="0,0,12,8"/><TextBlock Name="CreatedAtValue" Grid.Column="1" FontWeight="Medium" Margin="0,0,0,8"/>
+              <TextBlock Grid.Row="1" Text="{local:Loc MainWindow.Dictionary}" Foreground="{DynamicResource Secondary}" Margin="0,0,12,8"/><TextBlock Name="WordsValue" Grid.Row="1" Grid.Column="1" FontWeight="Medium" Margin="0,0,0,8"/>
+              <TextBlock Grid.Row="2" Text="{local:Loc BackupWindow.HistoryLabel}" Foreground="{DynamicResource Secondary}" Margin="0,0,12,8"/><TextBlock Name="HistoryValue" Grid.Row="2" Grid.Column="1" FontWeight="Medium" Margin="0,0,0,8"/>
+              <TextBlock Grid.Row="3" Text="{local:Loc BackupWindow.AudioLabel}" Foreground="{DynamicResource Secondary}" Margin="0,0,12,0"/><TextBlock Name="AudioValue" Grid.Row="3" Grid.Column="1" FontWeight="Medium"/>
+            </Grid>
+          </Border>
+
+          <Grid Name="NoticePanel" ColumnDefinitions="Auto,*" Margin="0,13,0,0">
+            <Viewbox Name="NoticeInfoIcon" Width="15" Height="15" VerticalAlignment="Top" Margin="0,2,7,0">
+              <Canvas Width="16" Height="16">
+                <Path Data="{StaticResource IconInfo}" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+            <Ellipse Name="RestoreWarningDot" Width="7" Height="7" Fill="{DynamicResource Warning}" IsVisible="False" VerticalAlignment="Top" Margin="0,6,8,0"/>
+            <TextBlock Name="Notice" Grid.Column="1" FontSize="12" Foreground="{DynamicResource Secondary}" TextWrapping="Wrap" LineHeight="18"/>
+          </Grid>
+
+          <TextBlock Name="Status" IsVisible="{Binding Text, RelativeSource={RelativeSource Self}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     FontSize="12.5" TextWrapping="Wrap" LineHeight="18" Margin="0,12,0,0" AutomationProperties.LiveSetting="Polite"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Row="2" Padding="0,16,0,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+          <Button Name="CancelButton" Theme="{StaticResource SecondaryAction}" MinWidth="76" Content="{local:Loc HistoryView.Cancel}" IsCancel="True" Click="Close_Click"/>
+          <Button Name="ProceedButton" Theme="{StaticResource Primary}" MinWidth="96" MinHeight="36" Padding="18,7" IsDefault="True" Click="Proceed_Click"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+</Window>

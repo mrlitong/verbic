@@ -1,0 +1,164 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.HistoryView">
+  <UserControl.Resources>
+    <ControlTheme x:Key="HistoryRetryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Padding" Value="10,4"/>
+      <Setter Property="MinHeight" Value="28"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel Name="Surface">
+            <Border Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="999"/>
+            <Border Name="Feedback" Background="{DynamicResource FeedbackBrush}" Opacity="0" CornerRadius="999" IsHitTestVisible="False"/>
+            <StackPanel Orientation="Horizontal" Spacing="5" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Viewbox Width="12" Height="12" VerticalAlignment="Center">
+                <Canvas Width="16" Height="16">
+                  <Path Data="{StaticResource IconRefresh}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+                </Canvas>
+              </Viewbox>
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </StackPanel>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Border#SearchSurface"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/></Style>
+    <Style Selector="Border#SearchSurface:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    <Style Selector="Border#SearchSurface:focus-within"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    <Style Selector="TextBox#SearchBox">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0,7"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="TextBox#SearchBox:pointerover /template/ Border#PART_BorderElement, TextBox#SearchBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <Style Selector="Border.historyRow">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="Border.historyRow:not(.retryable):pointerover, Border.historyRow:not(.retryable):focus-within, Border.historyRow:not(.retryable).active">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+    </Style>
+    <Style Selector="Border.historyRow.retryable">
+      <Setter Property="Background" Value="{DynamicResource DangerSoft}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource DangerBorder}"/>
+    </Style>
+    <Style Selector="StackPanel.rowActions"><Setter Property="Opacity" Value="0"/><Setter Property="IsHitTestVisible" Value="False"/></Style>
+    <Style Selector="Border.historyRow:pointerover StackPanel.rowActions, Border.historyRow:focus-within StackPanel.rowActions, Border.historyRow.active StackPanel.rowActions, ListBoxItem:focus-within StackPanel.rowActions">
+      <Setter Property="Opacity" Value="1"/>
+      <Setter Property="IsHitTestVisible" Value="True"/>
+    </Style>
+    <Style Selector="Button.rowIconAction Path.icon"><Setter Property="Stroke" Value="{DynamicResource Secondary}"/></Style>
+    <Style Selector="Button.rowIconAction:pointerover Path.icon"><Setter Property="Stroke" Value="{DynamicResource Ink}"/></Style>
+    <Style Selector="Button#RowDeleteButton:pointerover Path.icon"><Setter Property="Stroke" Value="{DynamicResource DangerText}"/></Style>
+
+    <Style Selector="TextBlock.rowTime"><Setter Property="VerticalAlignment" Value="Top"/><Setter Property="Margin" Value="0,2,8,0"/></Style>
+    <Style Selector="TextBlock.rowTime.singleLine"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,8,0"/></Style>
+    <Style Selector="TextBlock.detail"><Setter Property="Foreground" Value="{DynamicResource Muted}"/></Style>
+    <Style Selector="TextBlock.detail.processing"><Setter Property="Foreground" Value="{DynamicResource SuccessText}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.detail.failed"><Setter Property="Foreground" Value="{DynamicResource DangerText}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  </UserControl.Styles>
+
+  <Grid ColumnDefinitions="*,16" RowDefinitions="Auto,*,Auto">
+    <!-- Local in-memory keyword search -->
+    <Border Name="SearchSurface" CornerRadius="8" BorderThickness="1" MinHeight="36" Margin="0,0,0,8">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Path Data="{StaticResource IconSearch}" Width="16" Height="16" Stretch="None" Stroke="{DynamicResource Muted}" StrokeThickness="1.45" StrokeLineCap="Round" StrokeJoin="Round" Margin="12,0,8,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+        <TextBox Name="SearchBox" Grid.Column="1" VerticalContentAlignment="Center"
+                 PlaceholderText="{local:Loc HistoryView.SearchPlaceholder}"
+                 AutomationProperties.Name="{local:Loc HistoryView.SearchPlaceholder}"
+                 TextChanged="Search_Changed" KeyDown="Search_KeyDown"/>
+        <Button Name="ClearSearchButton" Grid.Column="2" Classes="textAction" Width="26" Height="26" Padding="0" Margin="4,0,6,0" VerticalAlignment="Center" IsVisible="False"
+                Click="ClearSearch_Click" ToolTip.Tip="{local:Loc HistoryView.ClearSearch}" AutomationProperties.Name="{local:Loc HistoryView.ClearSearch}">
+          <Path Width="12" Height="12" Stretch="None" Data="M 3,3 L 9,9 M 9,3 L 3,9" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Button>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,16">
+      <ListBox Grid.ColumnSpan="2" Name="HistoryList" Background="Transparent" BorderThickness="0" Padding="0" KeyboardNavigation.TabNavigation="Continue" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{local:Loc History.HistoryList}">
+        <ListBox.ItemContainerTheme>
+          <ControlTheme TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+            <Setter Property="Template">
+              <ControlTemplate>
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch"/>
+              </ControlTemplate>
+            </Setter>
+          </ControlTheme>
+        </ListBox.ItemContainerTheme>
+        <ListBox.DataTemplates>
+          <DataTemplate DataType="local:HistoryDay">
+            <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold" Margin="{Binding HeaderMargin}"/>
+          </DataTemplate>
+          <DataTemplate DataType="local:HistoryRow">
+            <Border Classes="historyRow" Classes.retryable="{Binding CanRetry}" CornerRadius="10" Padding="14,10,10,10" Margin="0,0,16,4">
+              <Grid ColumnDefinitions="50,*,Auto">
+                <TextBlock Classes="rowTime" Classes.singleLine="{Binding !HasText}" Text="{Binding Time}" Foreground="{DynamicResource Muted}" FontSize="12" ToolTip.Tip="{Binding Timestamp}"/>
+                <StackPanel Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="20" IsVisible="{Binding HasText}" FontSize="13" AutomationProperties.Name="{local:Loc HistoryView.Transcript}"/>
+                  <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasDetail}">
+                    <Ellipse Width="6" Height="6" Fill="{DynamicResource Success}" Margin="0,0,6,0" VerticalAlignment="Center" IsVisible="{Binding Processing}"/>
+                    <TextBlock Grid.Column="1" Classes="detail" Classes.processing="{Binding Processing}" Classes.failed="{Binding Failed}" Padding="0,0,3,0" Text="{Binding Detail}" ToolTip.Tip="{Binding Entry.Error}" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center"/>
+                  </Grid>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
+                  <StackPanel Name="RowActions" Classes="rowActions" Orientation="Horizontal" VerticalAlignment="Center" Spacing="2">
+                    <Button Name="RowCopyButton" Classes="textAction rowIconAction" Width="28" Height="28" Padding="6" IsVisible="{Binding Completed}" Click="Copy_Click" ToolTip.Tip="{local:Loc HistoryView.CopyText}" AutomationProperties.Name="{local:Loc History.CopyEntry, Argument={Binding Timestamp}}">
+                      <Path Classes="icon" Data="{StaticResource IconCopy}"/>
+                    </Button>
+                    <Button Name="RowDeleteButton" Classes="textAction rowIconAction" Padding="6" Width="28" Height="28" IsVisible="{Binding Finished}" IsEnabled="{Binding Owner.CanManage}" Click="Delete_Click" ToolTip.Tip="{local:Loc HistoryView.DeleteEntry}" AutomationProperties.Name="{local:Loc History.DeleteEntry, Argument={Binding Timestamp}}">
+                      <Path Classes="icon" Data="{StaticResource IconDelete}"/>
+                    </Button>
+                  </StackPanel>
+                  <Button Name="RowRetryButton" Theme="{StaticResource HistoryRetryButton}" Content="{local:Loc MainWindow.Retry}" IsVisible="{Binding CanRetry}" IsEnabled="{Binding Owner.CanManage}" Click="Retry_Click" ToolTip.Tip="{local:Loc HistoryView.RetryHint}" AutomationProperties.Name="{local:Loc History.RetryEntry, Argument={Binding Timestamp}}"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.DataTemplates>
+      </ListBox>
+
+      <!-- Clean empty state when local search matches nothing -->
+      <StackPanel Name="SearchEmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" Margin="24" IsVisible="False">
+        <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" HorizontalAlignment="Center">
+          <Path Data="{StaticResource IconSearch}" Width="16" Height="16" Stretch="None" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock Name="SearchEmptyTitle" Text="{local:Loc HistoryView.NoSearchResults}" FontSize="14" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+        <TextBlock Text="{local:Loc HistoryView.NoSearchResultsHint}" Classes="secondary" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320"/>
+        <Button Name="ClearSearchEmptyButton" Content="{local:Loc HistoryView.ClearSearch}" Padding="14,6" Margin="0,4,0,0" HorizontalAlignment="Center" Click="ClearSearch_Click"/>
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Name="HistoryError" Grid.Row="2" Foreground="{DynamicResource DangerText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+
+    <Popup Name="DeletePopup" Placement="BottomEdgeAlignedRight" IsLightDismissEnabled="True" VerticalOffset="4">
+      <Border Name="Confirmation" Background="{DynamicResource Dialog}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="16" Width="320" Margin="8" BoxShadow="0 6 20 0 #30000000">
+        <StackPanel Spacing="12">
+          <TextBlock Name="ConfirmationText" Text="{local:Loc HistoryView.ConfirmDelete}" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Name="CancelConfirmation" Content="{local:Loc HistoryView.Cancel}" Click="Cancel_Click" Padding="12,7"/>
+            <Button Name="ApplyConfirmation" Content="{local:Loc DictionaryView.Delete}" Theme="{StaticResource DangerPrimary}" Click="Confirm_Click" Padding="12,7"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
+</UserControl>

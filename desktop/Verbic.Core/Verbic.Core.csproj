@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Verbic.Core</AssemblyName>
+    <RootNamespace>Verbic</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>琢言 · Verbic</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data/CorrectionReadings.txt.gz" LogicalName="Verbic.CorrectionReadings.txt.gz" />
+    <EmbeddedResource Include="Prompts/TranscriptCorrection.txt" LogicalName="Verbic.TranscriptCorrection.txt" />
+    <EmbeddedResource Include="Data/Ready.wav;Data/Ended.wav" LogicalName="Verbic.%(Filename)%(Extension)" />
+    <!-- Language packs keep the resource names the desktop clients have always used. -->
+    <EmbeddedResource Include="Localization/*.json" LogicalName="Verbic.Localization.%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Verbic" />
+    <InternalsVisibleTo Include="Verbic.Windows.Native" />
+    <InternalsVisibleTo Include="Verbic.HistoryTests" />
+    <InternalsVisibleTo Include="Verbic.DictionaryTests" />
+    <InternalsVisibleTo Include="Verbic.MicrophoneTests" />
+    <InternalsVisibleTo Include="Verbic.SettingsTests" />
+    <InternalsVisibleTo Include="Verbic.ShortcutTests" />
+    <InternalsVisibleTo Include="Verbic.InputTests" />
+    <InternalsVisibleTo Include="Verbic.DictationTests" />
+    <InternalsVisibleTo Include="Verbic.Mac" />
+    <InternalsVisibleTo Include="Verbic.App" />
+    <InternalsVisibleTo Include="Verbic.Mac.Native" />
+    <InternalsVisibleTo Include="Verbic.MacNativeTests" />
+  </ItemGroup>
+</Project>

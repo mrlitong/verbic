@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.HistorySettingsView">
+  <UserControl.Resources>
+    <ControlTheme x:Key="DangerOutlineAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource DangerSoft}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Danger}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DangerText}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </ControlTheme>
+  </UserControl.Resources>
+  <StackPanel Spacing="9">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="3" Margin="0,0,12,0" VerticalAlignment="Center">
+        <TextBlock FontWeight="Medium" Text="{local:Loc History.LocalHistoryTitle}" TextWrapping="Wrap"/>
+        <TextBlock Name="HistoryCountHint" Classes="secondary"/>
+      </StackPanel>
+      <Button Name="ClearButton" Grid.Column="1" Theme="{StaticResource DangerOutlineAction}" VerticalAlignment="Center"
+              AutomationProperties.Name="{local:Loc History.OpenClearConfirmation}"
+              Click="Clear_Click" ToolTip.Tip="{local:Loc HistoryView.ClearHint}">
+        <TextBlock Text="{local:Loc History.OpenClearConfirmation}" Padding="0,0,3,0"/>
+      </Button>
+    </Grid>
+    <TextBlock Name="Feedback" Classes="secondary" Foreground="{DynamicResource DangerText}" IsVisible="False" AutomationProperties.LiveSetting="Polite"/>
+    <Border Height="1" Background="{DynamicResource Line}"/>
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="3" Margin="0,0,12,0" VerticalAlignment="Center">
+        <TextBlock FontWeight="Medium" Text="{local:Loc HistoryView.Retention}" TextWrapping="Wrap"/>
+        <TextBlock Name="RetentionHint" Classes="secondary"/>
+      </StackPanel>
+      <ComboBox Name="Retention" Grid.Column="1" MinWidth="124" HorizontalAlignment="Right" VerticalAlignment="Center"
+                SelectionChanged="Retention_Changed" AutomationProperties.Name="{local:Loc HistoryView.Retention}"/>
+    </Grid>
+    <Border Height="1" Background="{DynamicResource Line}"/>
+  </StackPanel>
+</UserControl>

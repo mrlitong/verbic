@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic"
+        x:Class="Verbic.PermissionWindow" Title="{local:Loc Permissions.WindowTitle}" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent" CanResize="False">
+  <Window.Styles>
+    <Style Selector="Border#ProgressBadge"><Setter Property="Background" Value="{DynamicResource WarningSoft}"/></Style>
+    <Style Selector="Border#ProgressBadge.granted"><Setter Property="Background" Value="{DynamicResource SuccessSoft}"/></Style>
+    <Style Selector="TextBlock#ProgressText"><Setter Property="Foreground" Value="{DynamicResource WarningText}"/></Style>
+    <Style Selector="TextBlock#ProgressText.granted"><Setter Property="Foreground" Value="{DynamicResource SuccessText}"/></Style>
+    <Style Selector="Border.permIcon"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/></Style>
+    <Style Selector="Border.permIcon Path.icon"><Setter Property="Stroke" Value="{DynamicResource AccentText}"/></Style>
+    <Style Selector="Border.permIcon.granted"><Setter Property="Background" Value="{DynamicResource SuccessSoft}"/><Setter Property="BorderBrush" Value="Transparent"/></Style>
+    <Style Selector="Border.permIcon.granted Path.icon"><Setter Property="Stroke" Value="{DynamicResource SuccessText}"/></Style>
+    <Style Selector="TextBlock#Summary"><Setter Property="Foreground" Value="{DynamicResource WarningText}"/></Style>
+    <Style Selector="TextBlock#Summary.granted"><Setter Property="Foreground" Value="{DynamicResource SuccessText}"/></Style>
+  </Window.Styles>
+  <Border Name="Chrome" Classes="dialogChrome">
+    <StackPanel Spacing="16">
+      <Grid ColumnDefinitions="*,Auto" Background="Transparent" PointerPressed="Drag">
+        <TextBlock Name="Heading" Text="{local:Loc Permissions.Title}" Classes="pageTitle" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        <Border Name="ProgressBadge" Grid.Column="1" CornerRadius="999" Padding="10,4" VerticalAlignment="Center">
+          <TextBlock Name="ProgressText" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </Border>
+      </Grid>
+      <TextBlock Text="{local:Loc Permissions.Description}" Classes="secondary" LineHeight="19"/>
+      <Border Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,2">
+        <ItemsControl Name="Items">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="local:PermissionRow">
+              <Border BorderBrush="{DynamicResource Line}" BorderThickness="{Binding RowBorder}" Padding="0,12">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <Border Classes="permIcon" Classes.granted="{Binding Granted}" Width="36" Height="36" CornerRadius="9" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <Path Classes="icon" Data="{Binding Icon}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="0,0,12,0" Spacing="3" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Description}" Classes="secondary"/>
+                  </StackPanel>
+                  <Grid Grid.Column="2" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" IsVisible="{Binding Granted}" Spacing="5" Margin="4,0">
+                      <Path Width="13" Height="11" Stretch="None" Data="M 1.5,5.5 L 4.8,8.8 L 11.5,2" Stroke="{DynamicResource SuccessText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center"/>
+                      <TextBlock Text="{Binding State}" Foreground="{DynamicResource SuccessText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Content="{Binding Action}" Theme="{StaticResource Primary}" IsVisible="{Binding !Granted}" Padding="14,7" Tag="{Binding Permission}" Click="Open_Click" ToolTip.Tip="{local:Loc Permissions.OpenSettingsHint}" AutomationProperties.Name="{Binding ActionName}"/>
+                  </Grid>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Border>
+      <TextBlock Text="{local:Loc Permissions.SigningNotice}" FontSize="12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+      <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
+        <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center" Margin="0,0,12,0">
+          <Ellipse Name="SummaryWarningDot" Width="7" Height="7" Fill="{DynamicResource Warning}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+          <Path Name="SummaryGrantedIcon" Width="13" Height="11" Stretch="None" Data="M 1.5,5.5 L 4.8,8.8 L 11.5,2" Stroke="{DynamicResource SuccessText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" Margin="0,0,7,0" IsVisible="False"/>
+          <TextBlock Name="Summary" Grid.Column="1" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+        </Grid>
+        <Button Name="DoneButton" Grid.Column="1" Content="{local:Loc Permissions.Later}" IsCancel="True" Click="Close_Click"/>
+      </Grid>
+    </StackPanel>
+  </Border>
+</Window>

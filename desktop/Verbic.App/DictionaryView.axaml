@@ -1,0 +1,337 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" xmlns:sys="using:System"
+             x:Class="Verbic.DictionaryView" KeyDown="View_KeyDown">
+  <UserControl.Resources>
+    <!-- Rounded square checkbox used for batch selection ("Select all" & disabled-state checks). -->
+    <ControlTheme x:Key="WordSelection" TargetType="CheckBox">
+      <Setter Property="ToolTip.ShowDelay" Value="400"/>
+      <Setter Property="ToolTip.BetweenShowDelay" Value="100"/>
+      <Setter Property="ToolTip.Placement" Value="TopEdgeAlignedLeft"/>
+      <Setter Property="ToolTip.VerticalOffset" Value="-6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="HitArea" Background="Transparent" Padding="6,4" CornerRadius="6">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Border Name="Box" Width="16" Height="16" CornerRadius="4" BorderBrush="{DynamicResource LineStrong}" BorderThickness="1.5" Background="Transparent" VerticalAlignment="Center">
+                <Path Name="Tick" IsVisible="False" Width="10" Height="8" Stretch="None" Data="M 1.5,4.2 L 4,6.7 L 8.5,1.5"
+                      Stroke="{DynamicResource OnAccent}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                VerticalAlignment="Center" RecognizesAccessKey="True"
+                                IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#HitArea"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+      <Style Selector="^:pointerover /template/ Border#Box"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+      <Style Selector="^:checked">
+        <Style Selector="^ /template/ Border#Box">
+          <Setter Property="Background" Value="{DynamicResource Accent}"/>
+          <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+          <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="^ /template/ Path#Tick"><Setter Property="IsVisible" Value="True"/></Style>
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Style Selector="^ /template/ Border#HitArea">
+          <Setter Property="Background" Value="Transparent"/>
+          <Setter Property="Opacity" Value="0.38"/>
+        </Style>
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SecondaryIconAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Style Selector="^:pointerover /template/ Border#Border"><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="JadeTintedAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Selected}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SelectedBorder}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="DangerOutlineAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource DangerSoft}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Danger}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DangerText}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="WordItem" TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- Local filter input box -->
+    <Style Selector="Border#FilterSurface"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/></Style>
+    <Style Selector="Border#FilterSurface:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    <Style Selector="Border#FilterSurface:focus-within"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    <Style Selector="TextBox#FilterBox">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0,6"/>
+      <Setter Property="MinHeight" Value="30"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="TextBox#FilterBox:pointerover /template/ Border#PART_BorderElement, TextBox#FilterBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <!-- Compact rounded pill tags (07: daily browse, zero-shift hover; 08: batch selection) -->
+    <Style Selector="Border.wordCard">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Border.batchCheckSlot"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="TextBlock.wordSizer"><Setter Property="Margin" Value="29,6"/></Style>
+    <Style Selector="TextBlock.wordLabel"><Setter Property="HorizontalAlignment" Value="Center"/><Setter Property="Margin" Value="12,0"/></Style>
+    <Style Selector="StackPanel.wordActions"><Setter Property="Opacity" Value="0"/><Setter Property="IsHitTestVisible" Value="False"/></Style>
+
+    <!-- Daily browse hover & keyboard focus: reveal edit/delete icons without changing wordCard Bounds -->
+    <Style Selector="ListBox:not(.batch) Border.wordCard:pointerover, ListBox:not(.batch) ListBoxItem:focus-within Border.wordCard">
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+    </Style>
+    <Style Selector="ListBox:not(.batch) Border.wordCard:pointerover TextBlock.wordLabel, ListBox:not(.batch) ListBoxItem:focus-within Border.wordCard TextBlock.wordLabel">
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Margin" Value="11,0,47,0"/>
+    </Style>
+    <Style Selector="ListBox:not(.batch) Border.wordCard:pointerover StackPanel.wordActions, ListBox:not(.batch) ListBoxItem:focus-within Border.wordCard StackPanel.wordActions">
+      <Setter Property="Opacity" Value="1"/>
+      <Setter Property="IsHitTestVisible" Value="True"/>
+    </Style>
+
+    <Style Selector="ListBox.readonly Border.wordCard"><Setter Property="Cursor" Value="Arrow"/></Style>
+    <Style Selector="Button.wordIconBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+      <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="Button.wordIconBtn:not(:disabled):pointerover"><Setter Property="Foreground" Value="{DynamicResource AccentText}"/></Style>
+    <Style Selector="Button.wordIconBtn.danger:not(:disabled):pointerover"><Setter Property="Foreground" Value="{DynamicResource DangerText}"/></Style>
+
+    <!-- Batch manage mode (08): fixed leading checkbox slot + Jade selected pill -->
+    <Style Selector="ListBox.batch Border.batchCheckSlot">
+      <Setter Property="IsVisible" Value="True"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+    <Style Selector="ListBox.batch Path.batchTick"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="ListBox.batch TextBlock.wordSizer"><Setter Property="Margin" Value="10,6,14,6"/></Style>
+    <Style Selector="ListBox.batch TextBlock.wordLabel"><Setter Property="HorizontalAlignment" Value="Left"/><Setter Property="Margin" Value="10,0,14,0"/></Style>
+    <Style Selector="ListBox.batch StackPanel.wordActions"><Setter Property="IsVisible" Value="False"/></Style>
+    <Style Selector="ListBox.batch Border.wordCard:pointerover"><Setter Property="Background" Value="{DynamicResource Hover}"/><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    <Style Selector="ListBox.batch ListBoxItem:selected Border.wordCard">
+      <Setter Property="Background" Value="{DynamicResource Selected}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+    </Style>
+    <Style Selector="ListBox.batch ListBoxItem:selected Border.batchCheckSlot">
+      <Setter Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Accent}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.batch ListBoxItem:selected Path.batchTick"><Setter Property="IsVisible" Value="True"/></Style>
+  </UserControl.Styles>
+
+  <Grid Margin="24,2,8,14" ColumnDefinitions="*,16" RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <!-- Row 0: Header with right-aligned action buttons and full-width subtitle -->
+    <Grid Margin="0,0,0,14" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+      <TextBlock Name="Heading" Classes="pageTitle" Text="{local:Loc TrayMenu.Dictionary}" VerticalAlignment="Center"/>
+      <StackPanel Name="NormalHeaderActions" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="8">
+        <Button Name="ImportCsv" Theme="{StaticResource SecondaryIconAction}" ToolTip.Tip="{local:Loc DictionaryView.CsvHint}" Click="Import_Click">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Viewbox Width="14" Height="14" VerticalAlignment="Center">
+              <Canvas Width="16" Height="16">
+                <Path Data="{StaticResource IconUpload}" Stroke="{DynamicResource Secondary}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="{local:Loc DictionaryView.ImportCsv}" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Name="BatchManageButton" Theme="{StaticResource JadeTintedAction}" Content="{local:Loc DictionaryView.BatchManage}"
+                ToolTip.Tip="{local:Loc DictionaryView.BatchManageHint}" Click="BatchManage_Click"/>
+      </StackPanel>
+      <StackPanel Name="BatchHeaderActions" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="8" IsVisible="False">
+        <Button Name="DeleteSelection" Theme="{StaticResource DangerOutlineAction}" ToolTip.Tip="{local:Loc DictionaryView.DeleteChecked}" Click="DeleteSelection_Click">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Viewbox Width="14" Height="14" VerticalAlignment="Center">
+              <Canvas Width="16" Height="16">
+                <Path Data="{StaticResource IconDelete}" Stroke="{DynamicResource DangerText}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+            <TextBlock Name="DeleteSelectionText" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Name="DoneBatchButton" Theme="{StaticResource SecondaryIconAction}" Content="{local:Loc DictionaryView.DoneBatch}" Click="DoneBatch_Click"/>
+      </StackPanel>
+      <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0" Text="{local:Loc DictionaryView.Description}" Classes="secondary"/>
+    </Grid>
+
+    <!-- Row 1: Add word input bar (shown in daily mode) -->
+    <Grid Name="AddBar" Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+      <TextBox Name="NewWord" PlaceholderText="{local:Loc DictionaryView.NewWordPlaceholder}" AutomationProperties.Name="{local:Loc DictionaryView.NewWord}"
+               ToolTip.Tip="{local:Loc DictionaryView.EnterToAdd}" VerticalContentAlignment="Center" KeyDown="NewWord_KeyDown"/>
+      <Button Name="AddWord" Grid.Column="1" Theme="{StaticResource Primary}" Margin="8,0,0,0" Padding="15,8" MinHeight="36"
+              ToolTip.Tip="{local:Loc DictionaryView.AddToDictionary}" AutomationProperties.Name="{local:Loc DictionaryView.AddToDictionary}" Click="Add_Click">
+        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+          <Viewbox Width="13" Height="13" VerticalAlignment="Center">
+            <Canvas Width="16" Height="16">
+              <Path Data="{StaticResource IconPlus}" Stroke="{DynamicResource OnAccent}" StrokeThickness="1.9" StrokeLineCap="Round"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock Text="{local:Loc DictionaryView.Add}" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Button>
+    </Grid>
+
+    <!-- Row 2: Sub-toolbar (entry count / select-all on left, local real-time filter on right) + divider -->
+    <StackPanel Name="SubToolbar" Grid.Row="2" Spacing="10" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="*,Auto" MinHeight="32">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Name="WordCount" Foreground="{DynamicResource Secondary}" FontSize="12.5" VerticalAlignment="Center"/>
+          <StackPanel Name="BatchSummaryPanel" Orientation="Horizontal" VerticalAlignment="Center" IsVisible="False">
+            <CheckBox Name="SelectAllCheckBox" Theme="{StaticResource WordSelection}" Content="{local:Loc DictionaryView.SelectAll}"
+                      Margin="-6,0,0,0" Click="SelectAll_Click"/>
+            <Border Width="1" Height="14" Background="{DynamicResource Line}" Margin="8,0,12,0" VerticalAlignment="Center"/>
+            <TextBlock Name="SelectionCount" Foreground="{DynamicResource Secondary}" FontSize="12.5" VerticalAlignment="Center"/>
+          </StackPanel>
+        </StackPanel>
+
+        <Border Name="FilterSurface" Grid.Column="1" CornerRadius="8" BorderThickness="1" Width="196" MinHeight="32" VerticalAlignment="Center">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Viewbox Width="14" Height="14" Margin="10,0,6,0" VerticalAlignment="Center" IsHitTestVisible="False">
+              <Canvas Width="16" Height="16">
+                <Path Data="{StaticResource IconSearch}" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+            <TextBox Name="FilterBox" Grid.Column="1" VerticalContentAlignment="Center" FontSize="12.5"
+                     PlaceholderText="{local:Loc DictionaryView.FilterPlaceholder}"
+                     AutomationProperties.Name="{local:Loc DictionaryView.FilterPlaceholder}"
+                     TextChanged="Filter_Changed"/>
+            <Button Name="ClearFilterButton" Grid.Column="2" Classes="textAction" Width="24" Height="24" Padding="0" Margin="2,0,4,0" VerticalAlignment="Center" IsVisible="False"
+                    Click="ClearFilter_Click" ToolTip.Tip="{local:Loc DictionaryView.ClearFilter}" AutomationProperties.Name="{local:Loc DictionaryView.ClearFilter}">
+              <Path Width="11" Height="11" Stretch="None" Data="M 2.5,2.5 L 8.5,8.5 M 8.5,2.5 L 2.5,8.5" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Button>
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Height="1" Background="{DynamicResource Line}"/>
+    </StackPanel>
+
+    <!-- Row 3: Word pills, empty dictionary state, or no-filter-matches state -->
+    <Grid Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="*,16">
+      <ListBox Grid.ColumnSpan="2" Name="WordList" Background="Transparent" BorderThickness="0" Padding="0" SelectionMode="Multiple,Toggle" ItemContainerTheme="{StaticResource WordItem}"
+               ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+               SelectionChanged="WordList_SelectionChanged" KeyDown="WordList_KeyDown">
+        <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel Margin="0,0,16,0" Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="sys:String">
+            <Border Classes="wordCard" BorderThickness="1" CornerRadius="8" Margin="0,0,8,8" MinHeight="34" MinWidth="72" MaxWidth="320"
+                    Tapped="WordCard_Tapped">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Classes="batchCheckSlot" Width="16" Height="16" CornerRadius="4" Margin="12,0,0,0" VerticalAlignment="Center">
+                  <Path Classes="batchTick" Width="10" Height="8" Stretch="None" Data="M 1.5,4.2 L 4,6.7 L 8.5,1.5"
+                        Stroke="{DynamicResource OnAccent}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <Panel Grid.Column="1" MinHeight="32">
+                  <TextBlock Classes="wordSizer" Text="{Binding}" FontSize="13" VerticalAlignment="Center"
+                             TextTrimming="CharacterEllipsis" Opacity="0" IsHitTestVisible="False"/>
+                  <TextBlock Classes="wordLabel" Text="{Binding}" FontSize="13" VerticalAlignment="Center"
+                             TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding}"/>
+                  <StackPanel Classes="wordActions" Orientation="Horizontal" Spacing="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0">
+                    <Button Name="EditWordButton" Classes="wordIconBtn" Width="20" Height="22" Click="Edit_Click"
+                            IsEnabled="{Binding $parent[local:DictionaryView].CanManage}"
+                            ToolTip.Tip="{local:Loc DictionaryView.Edit}" AutomationProperties.Name="{local:Loc DictionaryView.EditWord, Argument={Binding}}">
+                      <Viewbox Width="13" Height="13">
+                        <Canvas Width="16" Height="16">
+                          <Path Data="{StaticResource IconEdit}" Stroke="{Binding $parent[Button].Foreground}" StrokeThickness="1.55" StrokeLineCap="Round" StrokeJoin="Round"/>
+                        </Canvas>
+                      </Viewbox>
+                    </Button>
+                    <Button Name="DeleteWordButton" Classes="wordIconBtn danger" Width="20" Height="22" Click="Delete_Click"
+                            IsEnabled="{Binding $parent[local:DictionaryView].CanManage}"
+                            ToolTip.Tip="{local:Loc DictionaryView.Delete}" AutomationProperties.Name="{local:Loc DictionaryView.DeleteWord, Argument={Binding}}">
+                      <Viewbox Width="12" Height="12">
+                        <Canvas Width="16" Height="16">
+                          <Path Data="{StaticResource IconCloseSmall}" Stroke="{Binding $parent[Button].Foreground}" StrokeThickness="1.7" StrokeLineCap="Round"/>
+                        </Canvas>
+                      </Viewbox>
+                    </Button>
+                  </StackPanel>
+                </Panel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <!-- Empty dictionary guide -->
+      <StackPanel Name="EmptyHint" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" IsHitTestVisible="False">
+        <Border Width="44" Height="44" CornerRadius="22" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" HorizontalAlignment="Center">
+          <Path Width="20" Height="20" Stretch="Uniform" Data="{StaticResource IconDictionary}" Stroke="{DynamicResource Muted}" StrokeThickness="1.4" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock Text="{local:Loc DictionaryView.EmptyTitle}" FontSize="17" FontWeight="SemiBold" TextAlignment="Center"/>
+        <TextBlock Text="{local:Loc DictionaryView.EmptyDictionary}" Classes="secondary" TextAlignment="Center" MaxWidth="360"/>
+      </StackPanel>
+
+      <!-- Clean empty state when local filter matches nothing -->
+      <StackPanel Name="FilterEmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="8" Margin="24" IsVisible="False">
+        <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" HorizontalAlignment="Center">
+          <Path Data="{StaticResource IconSearch}" Width="16" Height="16" Stretch="None" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <TextBlock Name="FilterEmptyTitle" Text="{local:Loc DictionaryView.NoFilterResults}" FontSize="14" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+        <TextBlock Text="{local:Loc DictionaryView.NoFilterResultsHint}" Classes="secondary" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="320"/>
+        <Button Name="ClearFilterEmptyButton" Content="{local:Loc DictionaryView.ClearFilter}" Padding="14,6" Margin="0,4,0,0" HorizontalAlignment="Center" Click="ClearFilter_Click"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Row 4: Validation error status & auto-save privacy footer -->
+    <StackPanel Grid.Row="4" Margin="0,10,0,0" Spacing="6">
+      <TextBlock Name="Status" IsVisible="{Binding Text, RelativeSource={RelativeSource Self}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                 TextWrapping="Wrap" Foreground="{DynamicResource DangerText}" FontSize="12" AutomationProperties.LiveSetting="Polite"/>
+      <Grid ColumnDefinitions="Auto,*">
+        <Viewbox Width="14" Height="14" Margin="0,1,6,0" VerticalAlignment="Top">
+          <Canvas Width="16" Height="16">
+            <Path Data="{StaticResource IconInfo}" Stroke="{DynamicResource Muted}" StrokeThickness="1.45" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </Canvas>
+        </Viewbox>
+        <TextBlock Grid.Column="1" Text="{local:Loc DictionaryView.PrivacyHint}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</UserControl>

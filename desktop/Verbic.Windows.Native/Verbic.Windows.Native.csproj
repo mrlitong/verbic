@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Windows platform layer without any window or XAML. These switches add the WindowsDesktop
+         framework reference: WPF for the hook thread's Dispatcher/HwndSource and UI Automation,
+         WinForms for the clipboard. -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Verbic.Windows.Native</AssemblyName>
+    <RootNamespace>Verbic</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>琢言 · Verbic</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Verbic.Core/Verbic.Core.csproj" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <InternalsVisibleTo Include="Verbic" />
+    <InternalsVisibleTo Include="Verbic.ShortcutTests" />
+    <InternalsVisibleTo Include="Verbic.InputTests" />
+  </ItemGroup>
+</Project>

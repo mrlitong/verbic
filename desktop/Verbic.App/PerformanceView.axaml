@@ -1,0 +1,341 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.PerformanceView">
+  <UserControl.Resources>
+    <ControlTheme x:Key="SecondaryIconAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Style Selector="^:pointerover /template/ Border#Border"><Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="JadeTintedAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{DynamicResource Selected}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SelectedBorder}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentText}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="FilterSegment" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="Padding" Value="10,4"/>
+      <Setter Property="MinHeight" Value="26"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="SegmentSurface" CornerRadius="6" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#SegmentSurface"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+      <Style Selector="^:checked"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+      <Style Selector="^:checked /template/ Border#SegmentSurface">
+        <Setter Property="Background" Value="{DynamicResource Card}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource LineStrong}"/>
+      </Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.38"/><Setter Property="Cursor" Value="Arrow"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="RecordRowButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner" Value="{StaticResource KeyboardFocus}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel Name="Surface" Background="{TemplateBinding Background}">
+            <Border Name="SelectedBar" Width="3" HorizontalAlignment="Left" VerticalAlignment="Stretch" Background="{DynamicResource Accent}" IsVisible="False"/>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Margin="14,7,14,7" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Panel#Surface"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+      <Style Selector="^.selected /template/ Panel#Surface"><Setter Property="Background" Value="{DynamicResource Selected}"/></Style>
+      <Style Selector="^.selected /template/ Border#SelectedBar"><Setter Property="IsVisible" Value="True"/></Style>
+    </ControlTheme>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Border.diagCard">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="16,14"/>
+    </Style>
+    <Style Selector="Border.metricCard">
+      <Setter Property="Background" Value="{DynamicResource Card}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="14,10"/>
+    </Style>
+    <Style Selector="Border.segmentTrack">
+      <Setter Property="Background" Value="{DynamicResource CardSubtle}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="3"/>
+      <Setter Property="MinHeight" Value="34"/>
+    </Style>
+    <Style Selector="TextBlock.metricValue">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="TextBlock.tableHeader">
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid Margin="24,2,8,14" ColumnDefinitions="*,16" RowDefinitions="Auto,*">
+    <!-- Top header: title + local retention scope on left, Refresh + Export diagnostics on right -->
+    <Grid Margin="0,0,0,12" RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+      <TextBlock Name="Heading" Classes="pageTitle" Text="{local:Loc Performance.Title}" VerticalAlignment="Center"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="8">
+        <Button Name="RefreshButton" Theme="{StaticResource JadeTintedAction}" AutomationProperties.Name="{local:Loc Performance.Refresh}" Click="Refresh_Click">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Viewbox Width="13" Height="13" VerticalAlignment="Center">
+              <Canvas Width="16" Height="16">
+                <Path Data="{StaticResource IconRefresh}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.65" StrokeLineCap="Round" StrokeJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+            <TextBlock Name="RefreshLabel" Text="{local:Loc Performance.Refresh}" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Name="ExportButton" Theme="{StaticResource SecondaryIconAction}" Content="{local:Loc Diagnostics.Export}" Click="Export_Click"/>
+      </StackPanel>
+      <TextBlock Name="Coverage" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0" Classes="secondary"/>
+    </Grid>
+
+    <ScrollViewer Grid.ColumnSpan="2" Name="PerformanceScroll" Grid.Row="1" Theme="{StaticResource PaperScrollViewer}">
+      <StackPanel Spacing="12" Margin="0,0,16,4">
+        <!-- Compact single-row (wrapping cleanly on narrow English viewports) filter toolbar -->
+        <WrapPanel Name="FilterToolbar" Orientation="Horizontal" Margin="0,0,0,-6">
+          <Border Classes="segmentTrack" Margin="0,0,8,6" AutomationProperties.Name="{local:Loc Performance.Period}">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <RadioButton Name="Period7" Theme="{StaticResource FilterSegment}" Content="{local:Loc Performance.Days7}" IsChecked="True" Click="Period_Click"/>
+              <RadioButton Name="Period30" Theme="{StaticResource FilterSegment}" Content="{local:Loc Performance.Days30}" Click="Period_Click"/>
+              <RadioButton Name="PeriodAll" Theme="{StaticResource FilterSegment}" Content="{local:Loc Performance.PeriodAll}" Click="Period_Click"/>
+            </StackPanel>
+          </Border>
+          <Border Classes="segmentTrack" Margin="0,0,8,6" AutomationProperties.Name="{local:Loc Performance.Mode}">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <RadioButton Name="ModeAll" Theme="{StaticResource FilterSegment}" Content="{local:Loc Performance.ModeAll}" Click="Mode_Click"/>
+              <RadioButton Name="ModeBatch" Theme="{StaticResource FilterSegment}" Content="{local:Loc Performance.ModeBatch}" Click="Mode_Click"/>
+              <RadioButton Name="ModeStreaming" Theme="{StaticResource FilterSegment}" Content="{local:Loc Performance.ModeStreaming}" Click="Mode_Click"/>
+            </StackPanel>
+          </Border>
+          <ComboBox Name="Duration" MinHeight="34" MinWidth="136" FontSize="12.5" Margin="0,0,0,6"
+                    SelectionChanged="Filter_Changed" AutomationProperties.Name="{local:Loc Performance.AudioFilter}"/>
+        </WrapPanel>
+
+        <!-- Transient status / read error banner -->
+        <Border Name="StatusBanner" IsVisible="False" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+          <TextBlock Name="Status" FontSize="12" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        </Border>
+
+        <!-- Gap / incomplete warning -->
+        <Border Name="GapPanel" IsVisible="False" Background="{DynamicResource WarningSoft}" BorderBrush="{DynamicResource WarningBorder}" BorderThickness="1" CornerRadius="10" Padding="12,9">
+          <Grid ColumnDefinitions="14,*">
+            <Ellipse Width="7" Height="7" Fill="{DynamicResource Warning}" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+            <TextBlock Grid.Column="1" FontSize="12" Foreground="{DynamicResource WarningText}" TextWrapping="Wrap" Text="{local:Loc Performance.Gaps}"/>
+          </Grid>
+        </Border>
+
+        <!-- Empty filter state -->
+        <Border Name="EmptyCard" Classes="diagCard" Padding="24,28" IsVisible="False">
+          <StackPanel Spacing="8" HorizontalAlignment="Center">
+            <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" HorizontalAlignment="Center">
+              <Path Width="16" Height="16" Stretch="None" Data="{StaticResource IconDiagnostics}" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Name="Empty" Classes="secondary" Text="{local:Loc Performance.Empty}" TextAlignment="Center" MaxWidth="380" IsVisible="False"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 09: Three-card core metrics row -->
+        <StackPanel Name="Overview" Spacing="6">
+          <Grid ColumnDefinitions="*,10,*,10,*">
+            <!-- Card 1: Median wait -->
+            <Border Grid.Column="0" Classes="metricCard">
+              <StackPanel Spacing="4">
+                <TextBlock Name="MedianTitle" Classes="secondary" TextWrapping="Wrap" Text="{local:Loc Performance.Median}"/>
+                <TextBlock Name="MedianValue" Classes="metricValue"/>
+                <Border Name="MedianBadge" CornerRadius="999" Padding="8,2" HorizontalAlignment="Left" Margin="0,1,0,0">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Ellipse Name="MedianBadgeDot" Width="6" Height="6" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBlock Name="MedianBadgeText" Grid.Column="1" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                  </Grid>
+                </Border>
+              </StackPanel>
+            </Border>
+
+            <!-- Card 2: P95 slower wait -->
+            <Border Grid.Column="2" Classes="metricCard">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{local:Loc Performance.P95}"/>
+                <TextBlock Name="P95Value" Classes="metricValue"/>
+                <TextBlock Name="WaitSamples" Classes="secondary" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+              </StackPanel>
+            </Border>
+
+            <!-- Card 3: Completion rate & status micro-badges -->
+            <Border Grid.Column="4" Classes="metricCard" ToolTip.Tip="{local:Loc Performance.RateNote}">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{local:Loc Performance.CompletionRateTitle}"/>
+                <TextBlock Name="CompletionRateValue" Classes="metricValue"/>
+                <WrapPanel Name="OutcomeBadges" Orientation="Horizontal" Margin="0,1,0,-3"/>
+                <TextBlock Name="ExcludedCounts" Classes="secondary" FontSize="11.5" TextWrapping="Wrap" Margin="0,1,0,0" IsVisible="False"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+          <TextBlock Name="RateNote" Classes="secondary" FontSize="11.5" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Text="{local:Loc Performance.RateNote}"/>
+        </StackPanel>
+
+        <!-- 09: Daily post-stop wait horizontal stacked bars card -->
+        <StackPanel Name="TrendSection" Spacing="0">
+          <Border Classes="diagCard">
+            <StackPanel Spacing="12">
+              <WrapPanel Orientation="Horizontal">
+                <TextBlock Text="{local:Loc Performance.DailyTrend}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,4"/>
+                <TextBlock Name="TrendLimitNote" Text="{local:Loc Performance.RecentActiveDays}" FontSize="11.5" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,1,16,4" IsVisible="False"/>
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center" Margin="0,1,0,4">
+                  <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Fill="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{local:Loc Performance.LegendRecognition}" FontSize="11.5" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Fill="{DynamicResource StagePolish}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{local:Loc Performance.LegendPolish}" FontSize="11.5" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Fill="{DynamicResource StageDelivery}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{local:Loc Performance.LegendDelivery}" FontSize="11.5" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center"/>
+                  </StackPanel>
+                </StackPanel>
+              </WrapPanel>
+
+              <Grid Name="GroupHeader" ColumnDefinitions="*,Auto" IsVisible="False">
+                <TextBlock Name="GroupInfo" Classes="secondary" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Name="Group" Grid.Column="1" MinHeight="30" FontSize="12" MinWidth="160" SelectionChanged="Group_Changed" AutomationProperties.Name="{local:Loc Performance.TrendGroup}"/>
+              </Grid>
+
+              <StackPanel Name="TrendRows" Spacing="10"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- 10: Structured selectable recent records table -->
+        <StackPanel Name="RecentSection" Spacing="6">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{local:Loc Performance.Recent}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <TextBlock Grid.Column="1" Text="{local:Loc Performance.ClickToInspect}" Classes="secondary" TextWrapping="Wrap" VerticalAlignment="Center" ToolTip.Tip="{local:Loc Performance.RetryNote}"/>
+          </Grid>
+
+          <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+            <StackPanel>
+              <Grid ColumnDefinitions="114,110,*,52,72" Margin="14,7">
+                <TextBlock Grid.Column="0" Classes="tableHeader" Text="{local:Loc Performance.ColTime}"/>
+                <TextBlock Grid.Column="1" Classes="tableHeader" Text="{local:Loc Performance.ColMode}"/>
+                <TextBlock Grid.Column="2" Classes="tableHeader" Text="{local:Loc Performance.ColStatus}"/>
+                <TextBlock Grid.Column="3" Classes="tableHeader" Text="{local:Loc Performance.ColAudio}"/>
+                <TextBlock Grid.Column="4" Classes="tableHeader" Text="{local:Loc Performance.ColTotalWait}" HorizontalAlignment="Right"/>
+              </Grid>
+              <Border Height="1" Background="{DynamicResource Line}"/>
+              <StackPanel Name="RecentRows"/>
+            </StackPanel>
+          </Border>
+
+          <Grid Name="PaginationBar" ColumnDefinitions="Auto,*,Auto" IsVisible="False">
+            <Button Name="PreviousButton" Padding="10,4" MinHeight="28" FontSize="12" Content="{local:Loc Performance.Previous}" Click="Previous_Click"/>
+            <TextBlock Name="PageLabel" Grid.Column="1" Classes="secondary" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Button Name="NextButton" Grid.Column="2" Padding="10,4" MinHeight="28" FontSize="12" Content="{local:Loc Performance.Next}" Click="Next_Click"/>
+          </Grid>
+        </StackPanel>
+
+        <!-- 10: Single-attempt 4-stage proportional breakdown card -->
+        <Border Name="Details" Classes="diagCard" Padding="15,12" IsVisible="False">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Name="DetailTitle" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+              <Button Name="CopyDetailButton" Grid.Column="1" Theme="{StaticResource SecondaryIconAction}" Padding="10,5" MinHeight="30" Click="CopyDetail_Click">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                  <Viewbox Width="13" Height="13" VerticalAlignment="Center">
+                    <Canvas Width="16" Height="16">
+                      <Path Data="{StaticResource IconCopy}" Stroke="{DynamicResource Secondary}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+                    </Canvas>
+                  </Viewbox>
+                  <TextBlock Text="{local:Loc Performance.CopyDetail}" FontSize="12" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </Grid>
+
+            <WrapPanel Orientation="Horizontal" Margin="0,0,0,-4">
+              <Border Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="0,0,10,4" VerticalAlignment="Center">
+                <TextBlock Name="DetailOperationId" FontSize="11.5" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Name="DetailModel" FontSize="12" Foreground="{DynamicResource Ink}" VerticalAlignment="Center" Margin="0,0,10,4"/>
+              <Border Width="1" Height="13" Background="{DynamicResource Line}" VerticalAlignment="Center" Margin="0,0,10,4"/>
+              <TextBlock Name="DetailHttpStatus" FontSize="12" Foreground="{DynamicResource Secondary}" VerticalAlignment="Center" Margin="0,0,10,4"/>
+            </WrapPanel>
+
+            <Border Height="14" CornerRadius="7" Background="{DynamicResource CardSubtle}" ClipToBounds="True">
+              <Grid Name="DetailStageBar"/>
+            </Border>
+
+            <Grid Name="DetailStageGrid" ColumnDefinitions="*,1,*,1,*,1,*"/>
+
+            <Border Height="1" Background="{DynamicResource Line}"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Name="DetailFooter" Classes="secondary" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <Button Name="ToggleRawDetailButton" Grid.Column="1" Classes="textAction" FontSize="12" Foreground="{DynamicResource AccentText}" Click="ToggleRawDetail_Click"/>
+            </Grid>
+
+            <Border Name="RawDetailPanel" IsVisible="False" Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+              <StackPanel Spacing="6">
+                <TextBlock Name="DetailText" TextWrapping="Wrap" LineHeight="20" FontSize="11.5"/>
+                <TextBlock Classes="secondary" FontSize="11.5" TextWrapping="Wrap" Text="{local:Loc Performance.TimingNote}"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- Local retention notice & clear diagnostics action -->
+        <Border Background="{DynamicResource CardSubtle}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="10" Padding="14,10">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="secondary" Text="{local:Loc Performance.Privacy}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+              <Button Name="ClearButton" Grid.Column="1" Theme="{StaticResource SecondaryIconAction}" Padding="10,5" MinHeight="30" FontSize="12"
+                      Content="{local:Loc Performance.Clear}" VerticalAlignment="Center" Click="Clear_Click"/>
+            </Grid>
+            <Border Name="ClearConfirmation" IsVisible="False" Background="{DynamicResource Card}" BorderBrush="{DynamicResource DangerBorder}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="secondary" Text="{local:Loc Performance.ClearDescription}"/>
+                <WrapPanel Orientation="Horizontal">
+                  <Button Name="ConfirmClearButton" Theme="{StaticResource DangerPrimary}" Padding="12,6" FontSize="12"
+                          Content="{local:Loc Performance.ConfirmClear}" Click="ConfirmClear_Click" Margin="0,0,8,0"/>
+                  <Button Padding="12,6" FontSize="12" Content="{local:Loc Performance.Cancel}" Click="CancelClear_Click"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

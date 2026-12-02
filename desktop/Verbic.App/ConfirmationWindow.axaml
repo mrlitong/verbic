@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic"
+        x:Class="Verbic.ConfirmationWindow" Width="420" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent" CanResize="False" ShowInTaskbar="False">
+  <Border Name="Chrome" Classes="dialogChrome">
+    <StackPanel Spacing="16">
+      <TextBlock Name="Heading" Classes="pageTitle" TextWrapping="Wrap" Background="Transparent" PointerPressed="Drag"/>
+      <TextBlock Name="Description" Foreground="{DynamicResource Secondary}" LineHeight="20" TextWrapping="Wrap"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,4,0,0">
+        <Button Name="CancelConfirmation" Content="{local:Loc HistoryView.Cancel}" IsCancel="True" Click="Cancel_Click"/>
+        <Button Name="ApplyConfirmation" Theme="{StaticResource Primary}" IsDefault="True" Click="Confirm_Click"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

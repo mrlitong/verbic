@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.RecognitionOptionsView">
+  <UserControl.Styles>
+    <Style Selector="TextBlock"><Setter Property="LineHeight" Value="18"/></Style>
+    <Style Selector="TextBlock.secondary"><Setter Property="LineHeight" Value="16"/></Style>
+    <Style Selector="TextBlock.optionTitle"><Setter Property="FontWeight" Value="Medium"/></Style>
+    <Style Selector="StackPanel#Root.popover TextBlock.optionTitle"><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="StackPanel#Root.popover"><Setter Property="Spacing" Value="10"/></Style>
+  </UserControl.Styles>
+  <StackPanel Name="Root" Spacing="7">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Margin="0,0,12,0">
+        <TextBlock Classes="optionTitle" Text="{local:Loc Settings.StreamingOutput}"/>
+        <TextBlock Classes="secondary" Text="{local:Loc Recognition.StreamingDescription}" Margin="0,3,0,0"/>
+        <TextBlock Name="StreamingError" Foreground="{DynamicResource DangerText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+      <CheckBox Name="StreamingOutput" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc Settings.StreamingOutput}" Click="Streaming_Click"/>
+    </Grid>
+    <Border Height="1" Background="{DynamicResource Line}"/>
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Margin="0,0,12,0">
+        <TextBlock Classes="optionTitle" Text="{local:Loc MainWindow.Polish}"/>
+        <TextBlock Classes="secondary" Text="{local:Loc Recognition.PolishDescription}" Margin="0,3,0,0"/>
+        <TextBlock Name="PolishError" Foreground="{DynamicResource DangerText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+      <CheckBox Name="Polish" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc MainWindow.Polish}" ToolTip.Tip="{local:Loc ShortcutWindow.PolishHint}" Click="Polish_Click"/>
+    </Grid>
+    <Border Height="1" Background="{DynamicResource Line}"/>
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Margin="0,0,12,0">
+        <TextBlock Classes="optionTitle" Text="{local:Loc MainWindow.Context}"/>
+        <TextBlock Classes="secondary" Text="{local:Loc Recognition.ContextDescription}" Margin="0,3,0,0"/>
+        <TextBlock Name="ContextError" Foreground="{DynamicResource DangerText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.LiveSetting="Polite"/>
+      </StackPanel>
+      <CheckBox Name="ContextEnhancement" Grid.Column="1" VerticalAlignment="Center" AutomationProperties.Name="{local:Loc MainWindow.Context}" ToolTip.Tip="{local:Loc ShortcutWindow.ContextHint}" Click="Context_Click"/>
+    </Grid>
+    <Border Name="SettingsLinkDivider" Height="1" Background="{DynamicResource Line}" IsVisible="False"/>
+    <Button Name="ViewSettingsButton" Classes="textAction" Padding="6,5" Margin="-6,0,0,0" HorizontalAlignment="Left" IsVisible="False" Click="ViewSettings_Click">
+      <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+        <TextBlock Text="{local:Loc Recognition.ViewSettings}" Foreground="{DynamicResource AccentText}" FontWeight="SemiBold" FontSize="12.5" VerticalAlignment="Center"/>
+        <Viewbox Width="12" Height="12" VerticalAlignment="Center">
+          <Canvas Width="16" Height="16">
+            <Path Data="{StaticResource IconArrowRight}" Stroke="{DynamicResource AccentText}" StrokeThickness="1.7" StrokeLineCap="Round" StrokeJoin="Round"/>
+          </Canvas>
+        </Viewbox>
+      </StackPanel>
+    </Button>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,160 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic" x:Class="Verbic.ResultWindow"
+        Title="{local:Loc ResultWindow.Title}" Width="424" WindowStartupLocation="Manual" Foreground="#F8FAFC" UseLayoutRounding="True"
+        WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False" CanResize="False">
+  <Window.Resources>
+    <SolidColorBrush x:Key="ScrollThumb">#334155</SolidColorBrush>
+    <SolidColorBrush x:Key="ScrollHover">#475569</SolidColorBrush>
+
+    <!-- Primary jade action button (Copy) and quiet close button on obsidian glass. -->
+    <ControlTheme x:Key="ResultButton" TargetType="Button">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Foreground" Value="#F8FAFC"/>
+      <Setter Property="Background" Value="#0F766E"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Surface" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <Border.Transitions><Transitions><BrushTransition Property="Background" Duration="0:0:0.2"/></Transitions></Border.Transitions>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Surface"><Setter Property="Background" Value="#0D9488"/></Style>
+      <Style Selector="^:pressed /template/ Border#Surface"><Setter Property="Transitions" Value="{x:Null}"/><Setter Property="Background" Value="#115E59"/></Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="#64748B"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Style Selector="^ /template/ Border#Surface"><Setter Property="Transitions" Value="{x:Null}"/><Setter Property="Background" Value="#1E2530"/></Style>
+      </Style>
+      <Style Selector="^.quiet:pointerover:not(:disabled) /template/ Border#Surface"><Setter Property="Background" Value="#29FFFFFF"/></Style>
+      <Style Selector="^.quiet:pressed:not(:disabled) /template/ Border#Surface"><Setter Property="Background" Value="#40FFFFFF"/></Style>
+      <Style Selector="^.copied">
+        <Setter Property="Foreground" Value="#34D399"/>
+        <Style Selector="^ /template/ Border#Surface"><Setter Property="Background" Value="Transparent"/></Style>
+      </Style>
+    </ControlTheme>
+
+    <!-- Secondary obsidian-outlined button (Retry) with refresh vector icon. -->
+    <ControlTheme x:Key="RetryButton" TargetType="Button">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Foreground" Value="#E2E8F0"/>
+      <Setter Property="Background" Value="#181E29"/>
+      <Setter Property="BorderBrush" Value="#334155"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="12,5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Surface" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <Border.Transitions><Transitions><BrushTransition Property="Background" Duration="0:0:0.2"/></Transitions></Border.Transitions>
+            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Viewbox Width="13" Height="13" VerticalAlignment="Center">
+                <Canvas Width="16" Height="16">
+                  <Path Data="{StaticResource IconRefresh}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+                </Canvas>
+              </Viewbox>
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Surface"><Setter Property="Background" Value="#242C3A"/><Setter Property="BorderBrush" Value="#475569"/></Style>
+      <Style Selector="^:pressed /template/ Border#Surface"><Setter Property="Transitions" Value="{x:Null}"/><Setter Property="Background" Value="#2E3848"/></Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="#64748B"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Style Selector="^ /template/ Border#Surface"><Setter Property="Transitions" Value="{x:Null}"/><Setter Property="Background" Value="#1E2530"/><Setter Property="BorderBrush" Value="#262D3A"/></Style>
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="ToastButton" TargetType="Button">
+      <Setter Property="Width" Value="24"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Ellipse Fill="{TemplateBinding Background}"/>
+            <Ellipse Name="Feedback" Fill="{TemplateBinding Foreground}" Opacity="0"/>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Ellipse#Feedback"><Setter Property="Opacity" Value="0.15"/></Style>
+      <Style Selector="^:pressed /template/ Ellipse#Feedback"><Setter Property="Opacity" Value="0.28"/></Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Opacity" Value="0.4"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Style Selector="^ /template/ Ellipse#Feedback"><Setter Property="Opacity" Value="0"/></Style>
+      </Style>
+    </ControlTheme>
+  </Window.Resources>
+  <Grid Name="Root" Margin="32,32,32,24" Width="360" MaxWidth="360" HorizontalAlignment="Center">
+    <Border Name="Card" Background="#141922" BorderBrush="#2A3342" BorderThickness="1" BackgroundSizing="InnerBorderEdge"
+            CornerRadius="12" Padding="16" BoxShadow="0 6 20 0 #48000000">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+        <Border Grid.RowSpan="4" CornerRadius="11" BorderBrush="#1FFFFFFF" BorderThickness="1" Margin="-16" IsHitTestVisible="False"/>
+        <Grid Name="Header" ColumnDefinitions="*,24">
+          <StackPanel Name="TitleGroup" Margin="0,0,8,0" VerticalAlignment="Center">
+            <TextBlock Name="TitleText" Text="{local:Loc ResultWindow.CopyLast}" FontSize="13" Foreground="#94A3B8" LineHeight="18" TextWrapping="Wrap"/>
+          </StackPanel>
+          <Button Name="CloseButton" Grid.Column="1" Theme="{StaticResource ResultButton}" Classes="quiet" Width="24" Height="24" Padding="4" Background="Transparent" VerticalAlignment="Top" Click="Close_Click" AutomationProperties.Name="{local:Loc ResultWindow.Close}">
+            <Path Data="M 3.5,3.5 L 12.5,12.5 M 12.5,3.5 L 3.5,12.5" Width="16" Height="16" Stretch="None" Stroke="#94A3B8" StrokeThickness="1.4" StrokeLineCap="Round"/>
+          </Button>
+        </Grid>
+        <Grid Grid.Row="1" Name="ResultPreview" Margin="0,12,0,0">
+          <ScrollViewer Name="ResultScroll" Theme="{StaticResource PaperScrollViewer}" MaxHeight="220" Focusable="False">
+            <TextBlock Name="Result" Foreground="#F8FAFC" FontSize="14" LineHeight="22" TextAlignment="Left" TextWrapping="Wrap" Margin="0,0,8,0"/>
+          </ScrollViewer>
+        </Grid>
+        <ScrollViewer Grid.Row="2" Name="ReasonScroll" Theme="{StaticResource PaperScrollViewer}" MaxHeight="140" Margin="0,12,0,0" IsVisible="{Binding IsVisible, ElementName=Reason}">
+          <TextBlock Name="Reason" Foreground="#F8FAFC" FontSize="13" LineHeight="20" TextAlignment="Left" TextWrapping="Wrap" IsVisible="False" Margin="0,0,8,0"/>
+        </ScrollViewer>
+        <StackPanel Grid.Row="3" Name="Actions" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+          <Button Name="Retry" Theme="{StaticResource RetryButton}" Content="{local:Loc MainWindow.Retry}" IsVisible="False" Click="Retry_Click" AutomationProperties.Name="{local:Loc ResultWindow.RetryHint}"/>
+          <Button Name="Copy" Theme="{StaticResource ResultButton}" Click="Copy_Click" AutomationProperties.Name="{local:Loc ResultWindow.CopyHint}">
+            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+              <Viewbox Name="CopyIcon" Width="13" Height="13" VerticalAlignment="Center">
+                <Canvas Width="16" Height="16">
+                  <Path Data="{StaticResource IconCopy}" Stroke="{Binding #Copy.Foreground}" StrokeThickness="1.4" StrokeLineCap="Round" StrokeJoin="Round"/>
+                </Canvas>
+              </Viewbox>
+              <Viewbox Name="CopiedIcon" IsVisible="False" Width="12" Height="12" VerticalAlignment="Center">
+                <Canvas Width="16" Height="16">
+                  <Path Data="M 2,8 L 6,12 L 14,3" Stroke="#34D399" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"/>
+                </Canvas>
+              </Viewbox>
+              <TextBlock Name="CopyLabel" Text="{local:Loc MainWindow.Copy}" LineHeight="18" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border Name="Toast" MinHeight="40" IsVisible="False" CornerRadius="999" Background="#12161D" BorderBrush="#2A3342" BorderThickness="1"
+            BackgroundSizing="CenterBorder" Padding="12,7" BoxShadow="0 2 7 0 #58000000">
+      <Panel>
+        <Border CornerRadius="999" BorderBrush="#1FFFFFFF" BorderThickness="1" Margin="-12,-7" IsHitTestVisible="False"/>
+        <Grid ColumnDefinitions="6,*,24">
+          <Ellipse Name="ToastDot" Width="6" Height="6" Fill="#F59E0B" VerticalAlignment="Top" Margin="0,9,0,0"/>
+          <local:ToastTextBlock Name="ToastText" Grid.Column="1" Margin="8,4,8,4" Foreground="#F8FAFC" FontSize="12" LineHeight="16" TextWrapping="Wrap"/>
+          <Button Name="ToastClose" Grid.Column="2" Theme="{StaticResource ToastButton}" Background="Transparent" VerticalAlignment="Top" Click="Close_Click" AutomationProperties.Name="{local:Loc ResultWindow.Close}">
+            <Path Data="M 4,4 L 12,12 M 12,4 L 4,12" Width="16" Height="16" Stretch="None" Stroke="#94A3B8" StrokeThickness="1.4" StrokeLineCap="Round"/>
+          </Button>
+        </Grid>
+      </Panel>
+    </Border>
+  </Grid>
+</Window>

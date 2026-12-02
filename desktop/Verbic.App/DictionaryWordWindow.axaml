@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Verbic"
+        x:Class="Verbic.DictionaryWordWindow" Title="{local:Loc DictionaryWordWindow.EditWord}" Width="400" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent" CanResize="False" ShowInTaskbar="False">
+  <Border Name="Chrome" Classes="dialogChrome">
+    <StackPanel Spacing="14">
+      <TextBlock Name="Heading" Text="{local:Loc DictionaryWordWindow.EditWord}" Classes="pageTitle" Background="Transparent" PointerPressed="Drag"/>
+      <TextBox Name="Word" AutomationProperties.Name="{local:Loc DictionaryWordWindow.WordContent}" VerticalContentAlignment="Center" ToolTip.Tip="{local:Loc DictionaryWordWindow.SpellingHint}"/>
+      <TextBlock Text="{local:Loc DictionaryWordWindow.SpellingHint}" Classes="secondary"/>
+      <TextBlock Name="Error" IsVisible="{Binding Text, RelativeSource={RelativeSource Self}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Foreground="{DynamicResource DangerText}" FontSize="12" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,4,0,0">
+        <Button Name="CancelEdit" Content="{local:Loc HistoryView.Cancel}" IsCancel="True" Click="Cancel_Click" ToolTip.Tip="{local:Loc DictionaryWordWindow.Discard}"/>
+        <Button Name="SaveEdit" Theme="{StaticResource Primary}" Content="{local:Loc DictionaryWordWindow.Save}" IsDefault="True" Click="Save_Click" ToolTip.Tip="{local:Loc DictionaryWordWindow.SaveHint}"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

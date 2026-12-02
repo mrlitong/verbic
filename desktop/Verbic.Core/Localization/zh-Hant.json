@@ -1,0 +1,3046 @@
+{
+  "culture": "zh-Hant",
+  "nativeName": "繁體中文",
+  "messages": {
+    "DesktopInput.ShortcutHeld": {
+      "text": "按鍵仍被按住，文字已為你保留",
+      "source": "按键仍被按住，文字已为你保留"
+    },
+    "DesktopInput.CopyToUse": {
+      "text": "點選複製即可使用",
+      "source": "点击复制即可使用"
+    },
+    "DesktopInput.TargetClosed": {
+      "text": "輸入視窗已關閉，文字已為你保留",
+      "source": "输入窗口已关闭，文字已为你保留"
+    },
+    "DesktopInput.UnsupportedTarget": {
+      "text": "此位置不支援自動輸入，請複製文字",
+      "source": "此位置不支持自动输入，请复制文字"
+    },
+    "DesktopInput.ClipboardChanged": {
+      "text": "準備貼上時剪貼簿發生變化，請視需要複製本次結果",
+      "source": "准备粘贴时剪贴板发生变化，请按需复制本次结果"
+    },
+    "DesktopInput.TargetChanged": {
+      "text": "輸入位置已改變，文字已為你保留",
+      "source": "输入位置已改变，文字已为你保留"
+    },
+    "DesktopInput.PasteRejected": {
+      "text": "此視窗未接受自動輸入，請複製文字",
+      "source": "此窗口未接受自动输入，请复制文字"
+    },
+    "DesktopInput.PasteAttempted": {
+      "text": "已嘗試貼上，未輸入時請點選複製",
+      "source": "已尝试粘贴，未输入时请点击复制"
+    },
+    "DesktopInput.ClipboardBusyCopy": {
+      "text": "剪貼簿正忙，請點選複製重試",
+      "source": "剪贴板正忙，请点击复制重试"
+    },
+    "Recognition.ConnectionClosed": {
+      "text": "辨識連線已關閉，請重試。",
+      "source": "识别连接已关闭，请重试。"
+    },
+    "Recognition.TaskNotStarted": {
+      "text": "辨識服務未能啟動任務。",
+      "source": "识别服务未能启动任务。"
+    },
+    "Recognition.TaskEndedEarly": {
+      "text": "辨識服務在錄音結束前終止任務。",
+      "source": "识别服务在录音结束前终止任务。"
+    },
+    "HistoryStore.EmptyFile": {
+      "text": "歷史記錄檔案為空。",
+      "source": "历史记录文件为空。"
+    },
+    "HistoryStore.Interrupted": {
+      "text": "上次辨識未完成",
+      "source": "上次识别未完成"
+    },
+    "HistoryStore.EntryGone": {
+      "text": "這條記錄已刪除或過期。",
+      "source": "这条记录已删除或过期。"
+    },
+    "HistoryStore.RetryNotNeeded": {
+      "text": "這條記錄不需要重試。",
+      "source": "这条记录不需要重试。"
+    },
+    "HistoryStore.RecoveredRecording": {
+      "text": "上個版本保留的待重試錄音",
+      "source": "上个版本保留的待重试录音"
+    },
+    "HistoryStore.InvalidRetention": {
+      "text": "不支援的歷史保留期限。",
+      "source": "不支持的历史保留期限。"
+    },
+    "HistoryStore.InvalidFile": {
+      "text": "歷史記錄檔案格式錯誤。",
+      "source": "历史记录文件格式错误。"
+    },
+    "App.FinishBeforeTransfer": {
+      "text": "請先結束轉錄，再備份或還原。",
+      "source": "请先结束转录，再备份或恢复。"
+    },
+    "App.ShortcutOccupiedSettings": {
+      "text": "快捷鍵已被其他軟體佔用，請在左下角設定中更換。",
+      "source": "快捷键已被其他软件占用，请在左下角设置中更换。"
+    },
+    "App.TrayTitle": {
+      "text": "琢言 · ",
+      "source": "琢言 · "
+    },
+    "App.HistoryCleanupFailed": {
+      "text": "歷史清理失敗：",
+      "source": "历史清理失败："
+    },
+    "App.ShortcutOccupiedTray": {
+      "text": "琢言 · 快捷鍵被佔用，請開啟設定",
+      "source": "琢言 · 快捷键被占用，请打开设置"
+    },
+    "App.ShortcutOccupiedSave": {
+      "text": "快捷鍵已被其他軟體佔用，請更換快捷鍵並儲存。",
+      "source": "快捷键已被其他软件占用，请更换快捷键并保存。"
+    },
+    "App.StartupFailed": {
+      "text": "琢言 · 啟動失敗",
+      "source": "琢言 · 启动失败"
+    },
+    "App.CurrentResult": {
+      "text": "本次辨識結果",
+      "source": "本次识别结果"
+    },
+    "App.ConfigureKey": {
+      "text": "請點選左下角設定，在“模型”中填寫並儲存百煉 API Key。",
+      "source": "请点击左下角设置，在“模型”中填写并保存百炼 API Key。"
+    },
+    "App.UploadBacklog": {
+      "text": "連線傳送積壓，錄音已保留，請重試。",
+      "source": "连接发送积压，录音已保留，请重试。"
+    },
+    "App.MicrophoneError": {
+      "text": "麥克風異常：",
+      "source": "麦克风异常："
+    },
+    "App.ConnectionTimeout": {
+      "text": "連線超時，請檢查服務配置後重試。",
+      "source": "连接超时，请检查服务配置后重试。"
+    },
+    "App.KeyHidden": {
+      "text": "[金鑰已隱藏]",
+      "source": "[密钥已隐藏]"
+    },
+    "App.NoSpeech": {
+      "text": "沒有辨識到語音，請檢查麥克風後重試。",
+      "source": "没有识别到语音，请检查麦克风后重试。"
+    },
+    "App.InputIncomplete": {
+      "text": "自動輸入未完成，請複製本次結果",
+      "source": "自动输入未完成，请复制本次结果"
+    },
+    "App.ResultTimeout": {
+      "text": "等待結果超時，錄音已保留，可以重試。",
+      "source": "等待结果超时，录音已保留，可以重试。"
+    },
+    "App.HistoryOperationFailed": {
+      "text": " · 本地歷史操作失敗：",
+      "source": " · 本地历史操作失败："
+    },
+    "App.RecordingGone": {
+      "text": "錄音已刪除或過期，請重新錄音。",
+      "source": "录音已删除或过期，请重新录音。"
+    },
+    "App.RecordingUnavailable": {
+      "text": "錄音已刪除或過期，請重新錄音",
+      "source": "录音已删除或过期，请重新录音"
+    },
+    "App.FinishRecording": {
+      "text": "請先結束當前錄音或辨識。",
+      "source": "请先结束当前录音或识别。"
+    },
+    "App.RetryUnavailable": {
+      "text": "錄音已刪除或過期，無法重試。",
+      "source": "录音已删除或过期，无法重试。"
+    },
+    "App.EmptyRecording": {
+      "text": "錄音為空，無法重試。",
+      "source": "录音为空，无法重试。"
+    },
+    "VocabularyStore.InvalidFile": {
+      "text": "個人詞典檔案格式錯誤。",
+      "source": "个人词典文件格式错误。"
+    },
+    "VocabularyStore.EnterWord": {
+      "text": "請輸入一個詞條。",
+      "source": "请输入一个词条。"
+    },
+    "VocabularyStore.WordGone": {
+      "text": "這個詞條已不存在，請重新選擇。",
+      "source": "这个词条已不存在，请重新选择。"
+    },
+    "VocabularyStore.DuplicateWord": {
+      "text": "這個詞條已在詞典中，請使用其他寫法。",
+      "source": "这个词条已在词典中，请使用其他写法。"
+    },
+    "VocabularyStore.CapacityExceeded": {
+      "text": "個人詞典最多支援 {0} 個詞條，本次操作未儲存。",
+      "source": "个人词典最多支持 {0} 个词条，本次操作未保存。"
+    },
+    "VocabularyStore.SingleLineOnly": {
+      "text": "每條熱詞只能包含一行文字，不能包含定位字元等控制字元。",
+      "source": "每条热词只能包含一行文字，不能包含制表符等控制字符。"
+    },
+    "VocabularyStore.NonAsciiTooLong": {
+      "text": "“{0}”超過長度限制：含中文等非 ASCII 字元的詞條最多 15 個字元。",
+      "source": "“{0}”超过长度限制：含中文等非 ASCII 字符的词条最多 15 个字符。"
+    },
+    "VocabularyStore.AsciiTooLong": {
+      "text": "“{0}”超過長度限制：純英文詞條最多 7 個空格分隔的片段。",
+      "source": "“{0}”超过长度限制：纯英文词条最多 7 个空格分隔的片段。"
+    },
+    "VocabularyStore.SelectCsv": {
+      "text": "請選擇 CSV 檔案（.csv）。",
+      "source": "请选择 CSV 文件（.csv）。"
+    },
+    "VocabularyStore.CsvMultipleColumns": {
+      "text": "CSV 第 {0} 行包含多列。請使用無表頭、單列的 CSV，每行一個詞條。",
+      "source": "CSV 第 {0} 行包含多列。请使用无表头、单列的 CSV，每行一个词条。"
+    },
+    "VocabularyStore.CsvLineError": {
+      "text": "CSV 第 {0} 行：{1}",
+      "source": "CSV 第 {0} 行：{1}"
+    },
+    "VocabularyStore.CsvMalformed": {
+      "text": "CSV 第 {0} 行格式錯誤，請檢查引號或分隔符。",
+      "source": "CSV 第 {0} 行格式错误，请检查引号或分隔符。"
+    },
+    "VocabularyStore.CsvEncoding": {
+      "text": "無法讀取檔案編碼，請另存為 CSV UTF-8 後匯入。",
+      "source": "无法读取文件编码，请另存为 CSV UTF-8 后导入。"
+    },
+    "MainWindow.CharacterCount": {
+      "text": "{0:N0} 字",
+      "source": "{0:N0} 字"
+    },
+    "MainWindow.HistoryOff": {
+      "text": "歷史不儲存",
+      "source": "历史不保存"
+    },
+    "MainWindow.NoDictationToday": {
+      "text": "今日暫無口述",
+      "source": "今日暂无口述"
+    },
+    "MainWindow.TodayCharacters": {
+      "text": "今日 +{0:N0} 字",
+      "source": "今日 +{0:N0} 字"
+    },
+    "MainWindow.Seconds": {
+      "text": "{0:0} 秒",
+      "source": "{0:0} 秒"
+    },
+    "MainWindow.Minutes": {
+      "text": "{0:0.#} 分鐘",
+      "source": "{0:0.#} 分钟"
+    },
+    "MainWindow.Hours": {
+      "text": "{0:0.#} 小時",
+      "source": "{0:0.#} 小时"
+    },
+    "MainWindow.DictationCount": {
+      "text": "已完成 {0:N0} 次口述",
+      "source": "已完成 {0:N0} 次口述"
+    },
+    "MainWindow.WordCount": {
+      "text": "{0:N0} 詞",
+      "source": "{0:N0} 词"
+    },
+    "MainWindow.DoNotSave": {
+      "text": "不儲存",
+      "source": "不保存"
+    },
+    "MainWindow.KeepForever": {
+      "text": "永久保留",
+      "source": "永久保留"
+    },
+    "MainWindow.KeepDays": {
+      "text": "保留 {0} 天",
+      "source": "保留 {0} 天"
+    },
+    "MainWindow.Polish": {
+      "text": "自然成文",
+      "source": "自然成文"
+    },
+    "MainWindow.Verbatim": {
+      "text": "原聲直出",
+      "source": "原声直出"
+    },
+    "MainWindow.TodayShort": {
+      "text": "今",
+      "source": "今"
+    },
+    "MainWindow.Weekdays": {
+      "text": "日|一|二|三|四|五|六",
+      "source": "日|一|二|三|四|五|六"
+    },
+    "MainWindow.DayCharacters": {
+      "text": "{0:M/d} · {1:N0} 字",
+      "source": "{0:M/d} · {1:N0} 字"
+    },
+    "MainWindow.ShortcutPrefix": {
+      "text": "快捷鍵 · ",
+      "source": "快捷键 · "
+    },
+    "MainWindow.Processing": {
+      "text": "處理中",
+      "source": "处理中"
+    },
+    "MainWindow.Characters": {
+      "text": "{0} 字",
+      "source": "{0} 字"
+    },
+    "MainWindow.Recognizing": {
+      "text": "辨識中",
+      "source": "识别中"
+    },
+    "MainWindow.AwaitingRetry": {
+      "text": "待重試",
+      "source": "待重试"
+    },
+    "MainWindow.NoRecording": {
+      "text": "未完成 · 無可用錄音",
+      "source": "未完成 · 无可用录音"
+    },
+    "MainWindow.UnfinishedTranscription": {
+      "text": "這次錄音尚未完成轉錄",
+      "source": "这次录音尚未完成转录"
+    },
+    "MainWindow.Copy": {
+      "text": "複製",
+      "source": "复制"
+    },
+    "MainWindow.Retry": {
+      "text": "重試",
+      "source": "重试"
+    },
+    "MainWindow.EmptyHistory": {
+      "text": "還沒有轉錄記錄，按下快捷鍵開口即寫",
+      "source": "还没有转录记录，按下快捷键开口即写"
+    },
+    "MainWindow.NoHistoryHint": {
+      "text": "已開啟歷史不儲存，轉錄文字僅直達當前輸入框",
+      "source": "已开启历史不保存，转录文字仅直达当前输入框"
+    },
+    "MainWindow.Context": {
+      "text": "上下文增強",
+      "source": "上下文增强"
+    },
+    "MainWindow.SaveFailed": {
+      "text": "設定儲存失敗：",
+      "source": "设置保存失败："
+    },
+    "MainWindow.ClipboardBusy": {
+      "text": "剪貼簿正忙，請稍後重試",
+      "source": "剪贴板正忙，请稍后重试"
+    },
+    "Microphone.DefaultDevice": {
+      "text": "系統預設 · {0}",
+      "source": "系统默认 · {0}"
+    },
+    "Microphone.DefaultUnavailable": {
+      "text": "系統預設麥克風（不可用）",
+      "source": "系统默认麦克风（不可用）"
+    },
+    "Microphone.UnsupportedChannels": {
+      "text": "請選擇單聲道或雙聲道麥克風。",
+      "source": "请选择单声道或双声道麦克风。"
+    },
+    "ShortcutWindow.RecoveryPending": {
+      "text": "資料還原未完成，請退出並重新啟動琢言。",
+      "source": "数据恢复未完成，请退出并重新启动琢言。"
+    },
+    "ShortcutWindow.RecordingActive": {
+      "text": "轉錄進行中。可調整語言與外觀；其他設定請在結束後修改。",
+      "source": "转录进行中。可调整语言和外观；其他设置请在结束后修改。"
+    },
+    "ShortcutWindow.SelectedDisconnected": {
+      "text": "已選麥克風（未連線）",
+      "source": "已选麦克风（未连接）"
+    },
+    "ShortcutWindow.NoMicrophones": {
+      "text": "未檢測到麥克風，請連線裝置後重新整理。",
+      "source": "未检测到麦克风，请连接设备后刷新。"
+    },
+    "ShortcutWindow.SelectedUnavailable": {
+      "text": "已選麥克風未連線，請選擇其他裝置或連線後重新整理。",
+      "source": "已选麦克风未连接，请选择其他设备或连接后刷新。"
+    },
+    "ShortcutWindow.DevicesFailed": {
+      "text": "無法讀取麥克風裝置：",
+      "source": "无法读取麦克风设备："
+    },
+    "ShortcutWindow.RefreshDevices": {
+      "text": "所選麥克風不可用，請重新整理裝置列表。",
+      "source": "所选麦克风不可用，请刷新设备列表。"
+    },
+    "ShortcutWindow.StopTest": {
+      "text": "停止測試",
+      "source": "停止测试"
+    },
+    "ShortcutWindow.TestMicrophone": {
+      "text": "測試麥克風",
+      "source": "测试麦克风"
+    },
+    "ShortcutWindow.PressShortcut": {
+      "text": "請按下快捷鍵…",
+      "source": "请按下快捷键…"
+    },
+    "ShortcutWindow.Capturing": {
+      "text": "正在錄入，鬆開全部按鍵完成；Esc 取消。",
+      "source": "正在录入，松开全部按键完成；Esc 取消。"
+    },
+    "ShortcutWindow.TryCaptureAgain": {
+      "text": "請重新錄入。",
+      "source": "请重新录入。"
+    },
+    "ShortcutWindow.CaptureCancelled": {
+      "text": "錄入已取消，原快捷鍵保持不變。",
+      "source": "录入已取消，原快捷键保持不变。"
+    },
+    "ShortcutWindow.KeySaved": {
+      "text": "金鑰已安全儲存",
+      "source": "密钥已安全保存"
+    },
+    "ShortcutWindow.KeyMissing": {
+      "text": "尚未配置",
+      "source": "尚未配置"
+    },
+    "ShortcutWindow.EnterApiKey": {
+      "text": "輸入 API Key",
+      "source": "输入 API Key"
+    },
+    "ShortcutWindow.SelectBackup": {
+      "text": "選擇琢言備份",
+      "source": "选择琢言备份"
+    },
+    "ShortcutWindow.BackupFilter": {
+      "text": "琢言加密備份 (*.verbicbackup)|*.verbicbackup",
+      "source": "琢言加密备份 (*.verbicbackup)|*.verbicbackup"
+    },
+    "ShortcutWindow.UsingSavedKey": {
+      "text": "繼續使用已儲存的金鑰。",
+      "source": "继续使用已保存的密钥。"
+    },
+    "ShortcutWindow.KeyRequired": {
+      "text": "先填入北京地域的百煉 API Key。",
+      "source": "先填入北京地域的百炼 API Key。"
+    },
+    "ShortcutWindow.Testing": {
+      "text": "測試中…",
+      "source": "测试中…"
+    },
+    "ShortcutWindow.ConnectingModel": {
+      "text": "正在測試語音辨識和自然成文…",
+      "source": "正在测试语音识别和自然成文…"
+    },
+    "ShortcutWindow.NetworkTimeout": {
+      "text": "連線超時，請檢查網路後重試。",
+      "source": "连接超时，请检查网络后重试。"
+    },
+    "ShortcutWindow.ConnectionFailed": {
+      "text": "連線失敗：",
+      "source": "连接失败："
+    },
+    "ShortcutWindow.TestConnection": {
+      "text": "測試連線",
+      "source": "测试连接"
+    },
+    "ShortcutWindow.ShortcutOccupied": {
+      "text": "這個組合已被系統或其他軟體佔用，請更換。",
+      "source": "这个组合已被系统或其他软件占用，请更换。"
+    },
+    "ShortcutWindow.SaveFailed": {
+      "text": "儲存失敗：",
+      "source": "保存失败："
+    },
+    "ShortcutBinding.PressKeys": {
+      "text": "請按下你想使用的按鍵。",
+      "source": "请按下你想使用的按键。"
+    },
+    "ShortcutBinding.EscapeReserved": {
+      "text": "Esc 用於取消錄音，請選擇其他按鍵。",
+      "source": "Esc 用于取消录音，请选择其他按键。"
+    },
+    "ShortcutBinding.CombinationHint": {
+      "text": "組合鍵請使用修飾鍵加一個普通按鍵。",
+      "source": "组合键请使用修饰键加一个普通按键。"
+    },
+    "ShortcutBinding.WindowsKeyReserved": {
+      "text": "Windows 鍵單獨按下會開啟系統選單，請搭配其他按鍵。",
+      "source": "Windows 键单独按下会打开系统菜单，请搭配其他按键。"
+    },
+    "ShortcutBinding.SingleKeyHint": {
+      "text": "單鍵可使用左右 Alt、Ctrl、Shift、F1–F24 或 PgUp/PgDn；字母和空格請搭配修飾鍵。",
+      "source": "单键可使用左右 Alt、Ctrl、Shift、F1–F24 或 PgUp/PgDn；字母和空格请搭配修饰键。"
+    },
+    "MicrophoneTestSession.TestHint": {
+      "text": "點選測試後，說句話試試。",
+      "source": "点击测试后，说句话试试。"
+    },
+    "MicrophoneTestSession.TestingLocally": {
+      "text": "正在本機測試，請說句話。",
+      "source": "正在本机测试，请说句话。"
+    },
+    "MicrophoneTestSession.SoundDetected": {
+      "text": "已檢測到聲音，可繼續觀察音量變化。",
+      "source": "已检测到声音，可继续观察音量变化。"
+    },
+    "MicrophoneTestSession.NoSound": {
+      "text": "暫未檢測到聲音，請說話或嘗試其他麥克風。",
+      "source": "暂未检测到声音，请说话或尝试其他麦克风。"
+    },
+    "MicrophoneTestSession.AccessDenied": {
+      "text": "無法訪問麥克風，請檢查 Windows 麥克風隱私許可權。",
+      "source": "无法访问麦克风，请检查 Windows 麦克风隐私权限。"
+    },
+    "MicrophoneTestSession.Disconnected": {
+      "text": "麥克風已斷開或不可用，請重新整理裝置後重試。",
+      "source": "麦克风已断开或不可用，请刷新设备后重试。"
+    },
+    "MicrophoneTestSession.TestFailed": {
+      "text": "無法測試麥克風：",
+      "source": "无法测试麦克风："
+    },
+    "BackupStore.AudioTooLarge": {
+      "text": "待重試錄音過大，請不包含錄音後重新匯出。",
+      "source": "待重试录音过大，请不包含录音后重新导出。"
+    },
+    "BackupStore.PasswordTooShort": {
+      "text": "備份密碼至少需要 8 個字元。",
+      "source": "备份密码至少需要 8 个字符。"
+    },
+    "BackupStore.BackupTooLarge": {
+      "text": "備份超過 128 MB，請減少歷史記錄或不包含錄音。",
+      "source": "备份超过 128 MB，请减少历史记录或不包含录音。"
+    },
+    "BackupStore.InvalidSize": {
+      "text": "備份檔案大小無效（最大 128 MB）。",
+      "source": "备份文件大小无效（最大 128 MB）。"
+    },
+    "BackupStore.UnsupportedFile": {
+      "text": "不是受支援的琢言備份檔案，請確認檔案或更新客戶端。",
+      "source": "不是受支持的琢言备份文件，请确认文件或更新客户端。"
+    },
+    "BackupStore.EmptyBackup": {
+      "text": "備份內容為空。",
+      "source": "备份内容为空。"
+    },
+    "BackupStore.WrongPassword": {
+      "text": "密碼不正確，或備份檔案已損壞。",
+      "source": "密码不正确，或备份文件已损坏。"
+    },
+    "BackupStore.InvalidFormat": {
+      "text": "備份格式不受支援或內容已損壞。",
+      "source": "备份格式不受支持或内容已损坏。"
+    },
+    "BackupStore.UnsupportedVersion": {
+      "text": "此備份版本暫不支援，請更新琢言後重試。",
+      "source": "此备份版本暂不支持，请更新琢言后重试。"
+    },
+    "BackupStore.MissingData": {
+      "text": "備份缺少必要的資料。",
+      "source": "备份缺少必要的数据。"
+    },
+    "BackupStore.InvalidShortcut": {
+      "text": "備份中的快捷鍵無效。",
+      "source": "备份中的快捷键无效。"
+    },
+    "BackupStore.InvalidDictionary": {
+      "text": "備份中的詞典無效。",
+      "source": "备份中的词典无效。"
+    },
+    "BackupStore.InvalidHistory": {
+      "text": "備份包含無效或尚未完成的歷史記錄。",
+      "source": "备份包含无效或尚未完成的历史记录。"
+    },
+    "BackupStore.AudioMismatch": {
+      "text": "備份中的錄音與歷史記錄不匹配。",
+      "source": "备份中的录音与历史记录不匹配。"
+    },
+    "BackupStore.InvalidJournal": {
+      "text": "還原記錄無效。",
+      "source": "恢复日志无效。"
+    },
+    "BackupStore.UnknownJournalFiles": {
+      "text": "還原記錄包含未知檔案。",
+      "source": "恢复日志包含未知文件。"
+    },
+    "Settings.KeyRollbackFailed": {
+      "text": "設定儲存失敗，且無法還原原金鑰。請重新配置 API Key。",
+      "source": "设置保存失败，且无法恢复原密钥。请重新配置 API Key。"
+    },
+    "Settings.CredentialDescription": {
+      "text": "琢言 · 阿里雲百煉",
+      "source": "琢言 · 阿里云百炼"
+    },
+    "DictionaryView.EnterWord": {
+      "text": "請先輸入一個詞條。",
+      "source": "请先输入一个词条。"
+    },
+    "DictionaryView.DuplicateWord": {
+      "text": "這個詞條已在詞典中。",
+      "source": "这个词条已在词典中。"
+    },
+    "DictionaryView.WordAdded": {
+      "text": "已新增，下次辨識生效。",
+      "source": "已添加，下次识别生效。"
+    },
+    "DictionaryView.ImportDictionary": {
+      "text": "匯入個人詞典",
+      "source": "导入个人词典"
+    },
+    "DictionaryView.CsvFilter": {
+      "text": "CSV 檔案 (*.csv)|*.csv",
+      "source": "CSV 文件 (*.csv)|*.csv"
+    },
+    "DictionaryView.ImportSummary": {
+      "text": "已匯入 {0} 個詞條，跳過 {1} 個重複項。共 {2} 個詞條。",
+      "source": "已导入 {0} 个词条，跳过 {1} 个重复项。共 {2} 个词条。"
+    },
+    "DictionaryView.DeleteSelectedCount": {
+      "text": "刪除所選 ({0})",
+      "source": "删除所选 ({0})"
+    },
+    "DictionaryView.WordSaved": {
+      "text": "已儲存，下次辨識生效。",
+      "source": "已保存，下次识别生效。"
+    },
+    "DictionaryView.WordDeleted": {
+      "text": "已刪除，下次辨識生效。",
+      "source": "已删除，下次识别生效。"
+    },
+    "DictionaryView.WordsDeleted": {
+      "text": "已刪除 {0} 個詞條，下次辨識生效。",
+      "source": "已删除 {0} 个词条，下次识别生效。"
+    },
+    "ResultWindow.CopyLast": {
+      "text": "複製最後的轉錄",
+      "source": "复制最后的转录"
+    },
+    "ResultWindow.Copied": {
+      "text": "已複製",
+      "source": "已复制"
+    },
+    "ResultWindow.ClipboardBusy": {
+      "text": "剪貼簿正忙，請稍後再試。",
+      "source": "剪贴板正忙，请稍后再试。"
+    },
+    "HistoryView.Today": {
+      "text": "今天",
+      "source": "今天"
+    },
+    "HistoryView.Yesterday": {
+      "text": "昨天",
+      "source": "昨天"
+    },
+    "HistoryView.DateFormat": {
+      "text": "yyyy 年 M 月 d 日",
+      "source": "yyyy 年 M 月 d 日"
+    },
+    "HistoryView.Incomplete": {
+      "text": "辨識未完成",
+      "source": "识别未完成"
+    },
+    "HistoryView.NoRetryAudio": {
+      "text": " · 沒有可重試的錄音",
+      "source": " · 没有可重试的录音"
+    },
+    "HistoryView.Recognizing": {
+      "text": "正在辨識…",
+      "source": "正在识别…"
+    },
+    "HistoryView.OneDay": {
+      "text": "24 小時",
+      "source": "24 小时"
+    },
+    "HistoryView.OneWeek": {
+      "text": "7 天",
+      "source": "7 天"
+    },
+    "HistoryView.OneMonth": {
+      "text": "30 天",
+      "source": "30 天"
+    },
+    "HistoryView.OneYear": {
+      "text": "1 年",
+      "source": "1 年"
+    },
+    "HistoryView.Forever": {
+      "text": "永久",
+      "source": "永久"
+    },
+    "HistoryView.NoRetentionHint": {
+      "text": "不儲存文字或錄音；失敗後僅能在當前會話、下次錄音前重試。",
+      "source": "不保存文字或录音；失败后仅能在当前会话、下次录音前重试。"
+    },
+    "HistoryView.RetentionHint": {
+      "text": "成功後僅保留文字；失敗錄音用於重試，到期一併清除。",
+      "source": "成功后仅保留文字；失败录音用于重试，到期一并清除。"
+    },
+    "HistoryView.HistoryDisabled": {
+      "text": "歷史儲存已關閉。",
+      "source": "历史保存已关闭。"
+    },
+    "HistoryView.EmptyHistory": {
+      "text": "還沒有歷史記錄。\n下一次語音輸入完成後，會顯示在這裡。",
+      "source": "还没有历史记录。\n下一次语音输入完成后，会显示在这里。"
+    },
+    "HistoryView.Copied": {
+      "text": "已複製",
+      "source": "已复制"
+    },
+    "HistoryView.ClipboardBusy": {
+      "text": "剪貼簿正忙，請稍後重試。",
+      "source": "剪贴板正忙，请稍后重试。"
+    },
+    "HistoryView.ConfirmDelete": {
+      "text": "刪除這條記錄及其待重試錄音？",
+      "source": "删除这条记录及其待重试录音？"
+    },
+    "HistoryView.ConfirmClear": {
+      "text": "將刪除 {0} 筆記錄和待重試錄音，無法復原。",
+      "source": "将删除 {0} 条记录和待重试录音，无法恢复。"
+    },
+    "HistoryView.ConfirmRetention": {
+      "text": "更改後將刪除 {0} 條記錄及其待重試錄音。繼續？",
+      "source": "更改后将删除 {0} 条记录及其待重试录音。继续？"
+    },
+    "HistoryView.Updated": {
+      "text": "已更新。",
+      "source": "已更新。"
+    },
+    "HistoryView.OperationIncomplete": {
+      "text": "未完成：",
+      "source": "未完成："
+    },
+    "Hotkeys.KeysReset": {
+      "text": "按鍵狀態已還原，請重新錄入快捷鍵。",
+      "source": "按键状态已恢复，请重新录入快捷键。"
+    },
+    "Hotkeys.SessionChanged": {
+      "text": "系統會話已切換，請重新錄入快捷鍵。",
+      "source": "系统会话已切换，请重新录入快捷键。"
+    },
+    "Hotkeys.WindowChanged": {
+      "text": "視窗已切換，錄入已取消。",
+      "source": "窗口已切换，录入已取消。"
+    },
+    "Hotkeys.CaptureCancelled": {
+      "text": "已取消錄入。",
+      "source": "已取消录入。"
+    },
+    "TrayMenu.Open": {
+      "text": "開啟琢言",
+      "source": "打开琢言"
+    },
+    "TrayMenu.Dictionary": {
+      "text": "詞典",
+      "source": "词典"
+    },
+    "TrayMenu.Settings": {
+      "text": "設定",
+      "source": "设置"
+    },
+    "TrayMenu.LastResult": {
+      "text": "顯示上次結果",
+      "source": "显示上次结果"
+    },
+    "TrayMenu.Version": {
+      "text": "琢言 v",
+      "source": "琢言 v"
+    },
+    "TrayMenu.Exit": {
+      "text": "退出琢言",
+      "source": "退出琢言"
+    },
+    "Overlay.Connecting": {
+      "text": "連線中",
+      "source": "连接中"
+    },
+    "Overlay.NoSound": {
+      "text": "沒聽到聲音",
+      "source": "没听到声音"
+    },
+    "Overlay.NoSoundStatus": {
+      "text": "{0}。{1}",
+      "source": "{0}。{1}"
+    },
+    "Overlay.Listening": {
+      "text": "正在聆聽",
+      "source": "正在聆听"
+    },
+    "Overlay.Retrying": {
+      "text": "重新辨識",
+      "source": "重新识别"
+    },
+    "BackupWindow.Export": {
+      "text": "匯出備份",
+      "source": "导出备份"
+    },
+    "BackupWindow.Restore": {
+      "text": "還原備份",
+      "source": "恢复备份"
+    },
+    "BackupWindow.ExportDescription": {
+      "text": "將本機設定、個人詞典與轉錄歷史打包為 AES 加密備份檔案。",
+      "source": "将本机设置、个人词典和转录历史打包为 AES 加密备份文件。"
+    },
+    "BackupWindow.RestoreDescription": {
+      "text": "輸入匯出時設定的密碼，檢查備份內容後再還原。",
+      "source": "输入导出时设置的密码，检查备份内容后再恢复。"
+    },
+    "BackupWindow.KeyNotice": {
+      "text": "為保護帳戶安全，備份不包含 API Key；在新電腦還原後需重新填寫。",
+      "source": "为保护账户安全，备份不包含 API Key；在新电脑恢复后需重新填写。"
+    },
+    "BackupWindow.Inspect": {
+      "text": "檢查備份",
+      "source": "检查备份"
+    },
+    "BackupWindow.OverwriteWarning": {
+      "text": "還原將覆蓋目前的設定、詞典和歷史。",
+      "source": "恢复将覆盖当前设置、词典和历史。"
+    },
+    "BackupWindow.SafetyBackupNotice": {
+      "text": "覆蓋前會自動儲存本機資料的加密備份，使用本次輸入的密碼。API Key 保持不變。",
+      "source": "覆盖前会自动保存本机数据的加密备份，使用本次输入的密码。API Key 保持不变。"
+    },
+    "BackupWindow.MissingMicrophone": {
+      "text": "\n原麥克風在本機不可用，將改用系統預設裝置。",
+      "source": "\n原麦克风在本机不可用，将改用系统默认设备。"
+    },
+    "BackupWindow.RetentionNotice": {
+      "text": "\n歷史按原始時間計算期限，過期記錄不會還原。",
+      "source": "\n历史按原始时间计算期限，过期记录不会恢复。"
+    },
+    "BackupWindow.RestoreOverwrite": {
+      "text": "還原並覆蓋",
+      "source": "恢复并覆盖"
+    },
+    "BackupWindow.PasswordMismatch": {
+      "text": "兩次輸入的密碼不一致。",
+      "source": "两次输入的密码不一致。"
+    },
+    "BackupWindow.SaveBackup": {
+      "text": "儲存琢言備份",
+      "source": "保存琢言备份"
+    },
+    "BackupWindow.BackupFilename": {
+      "text": "琢言備份-{0:yyyyMMdd-HHmmss}",
+      "source": "琢言备份-{0:yyyyMMdd-HHmmss}"
+    },
+    "BackupWindow.EnterPassword": {
+      "text": "請輸入備份密碼。",
+      "source": "请输入备份密码。"
+    },
+    "BackupWindow.Encrypting": {
+      "text": "正在加密並儲存…",
+      "source": "正在加密并保存…"
+    },
+    "BackupWindow.Saved": {
+      "text": "備份已儲存。\n",
+      "source": "备份已保存。\n"
+    },
+    "BackupWindow.Decrypting": {
+      "text": "正在解密並檢查…",
+      "source": "正在解密并检查…"
+    },
+    "BackupWindow.Restoring": {
+      "text": "正在儲存還原前備份並還原資料…",
+      "source": "正在保存恢复前备份并恢复数据…"
+    },
+    "BackupWindow.Restored": {
+      "text": "還原完成。\n還原前備份：",
+      "source": "恢复完成。\n恢复前备份："
+    },
+    "BackupWindow.PasswordNotice": {
+      "text": "\n該檔案使用本次輸入的備份密碼。",
+      "source": "\n该文件使用本次输入的备份密码。"
+    },
+    "BackupWindow.ShortcutConflict": {
+      "text": "\n還原的快捷鍵已被佔用，已保留本機原快捷鍵。",
+      "source": "\n恢复的快捷键已被占用，已保留本机原快捷键。"
+    },
+    "BackupWindow.ConfigureKey": {
+      "text": "\n請在設定中填寫 API Key。",
+      "source": "\n请在设置中填写 API Key。"
+    },
+    "BackupWindow.RecoveryFailed": {
+      "text": "還原未完成，請關閉此視窗並重啟琢言以還原原資料：",
+      "source": "恢复未完成，请关闭此窗口并重启琢言以恢复原数据："
+    },
+    "BackupWindow.RefreshFailed": {
+      "text": "資料已還原，但重新整理失敗，請重啟琢言：",
+      "source": "数据已恢复，但刷新失败，请重启琢言："
+    },
+    "BackupWindow.OperationFailed": {
+      "text": "操作失敗：",
+      "source": "操作失败："
+    },
+    "BackupWindow.Done": {
+      "text": "完成",
+      "source": "完成"
+    },
+    "DictionaryView.Description": {
+      "text": "記住常用的人名、專案名稱和專業術語，讓辨識更懂你。",
+      "source": "记住常用的人名、项目名和专业术语，让识别更懂你。"
+    },
+    "DictionaryView.NewWord": {
+      "text": "新詞條",
+      "source": "新词条"
+    },
+    "DictionaryView.EnterToAdd": {
+      "text": "輸入一個詞條，按 Enter 新增",
+      "source": "输入一个词条，按 Enter 添加"
+    },
+    "DictionaryView.Add": {
+      "text": "新增",
+      "source": "添加"
+    },
+    "DictionaryView.AddToDictionary": {
+      "text": "新增到個人詞典",
+      "source": "添加到个人词典"
+    },
+    "DictionaryView.ImportCsv": {
+      "text": "匯入 CSV",
+      "source": "导入 CSV"
+    },
+    "DictionaryView.CsvHint": {
+      "text": "CSV：無表頭，單列，一行一詞。\n請使用 UTF-8 編碼，重複詞條會自動跳過。",
+      "source": "CSV：无表头，单列，一行一词。\n请使用 UTF-8 编码，重复词条会自动跳过。"
+    },
+    "DictionaryView.DeleteChecked": {
+      "text": "刪除勾選的詞條",
+      "source": "删除勾选的词条"
+    },
+    "DictionaryView.EditWord": {
+      "text": "編輯詞條：{0}",
+      "source": "编辑词条：{0}"
+    },
+    "DictionaryView.Edit": {
+      "text": "編輯",
+      "source": "编辑"
+    },
+    "DictionaryView.DeleteWord": {
+      "text": "刪除詞條：{0}",
+      "source": "删除词条：{0}"
+    },
+    "DictionaryView.Delete": {
+      "text": "刪除",
+      "source": "删除"
+    },
+    "DictionaryView.EmptyDictionary": {
+      "text": "新增第一個常用詞，或匯入現有詞庫。",
+      "source": "添加第一个常用词，或导入已有词库。"
+    },
+    "DictionaryView.PrivacyHint": {
+      "text": "自動儲存，下次辨識生效。詞條會隨錄音請求傳送到阿里雲輔助辨識。",
+      "source": "自动保存，下次识别生效。词条会随录音请求发送到阿里云辅助识别。"
+    },
+    "ResultWindow.Title": {
+      "text": "琢言 · 本次結果",
+      "source": "琢言 · 本次结果"
+    },
+    "ResultWindow.Close": {
+      "text": "關閉結果卡片",
+      "source": "关闭结果卡片"
+    },
+    "ResultWindow.RetryHint": {
+      "text": "重新辨識上次錄音",
+      "source": "重新识别上次录音"
+    },
+    "ResultWindow.CopyHint": {
+      "text": "複製辨識結果",
+      "source": "复制识别结果"
+    },
+    "Overlay.CancelHint": {
+      "text": "取消錄音 · Esc",
+      "source": "取消录音 · Esc"
+    },
+    "Overlay.Cancel": {
+      "text": "取消錄音",
+      "source": "取消录音"
+    },
+    "Overlay.FinishHint": {
+      "text": "完成錄音 · 鬆開或再按快捷鍵",
+      "source": "完成录音 · 松开或再按快捷键"
+    },
+    "Overlay.Finish": {
+      "text": "完成錄音",
+      "source": "完成录音"
+    },
+    "Overlay.CancelBusyHint": {
+      "text": "取消 · Esc",
+      "source": "取消 · Esc"
+    },
+    "Overlay.CancelRecognition": {
+      "text": "取消辨識",
+      "source": "取消识别"
+    },
+    "HistoryView.Clear": {
+      "text": "清空",
+      "source": "清空"
+    },
+    "HistoryView.ClearHint": {
+      "text": "刪除全部歷史及待重試錄音",
+      "source": "删除全部历史及待重试录音"
+    },
+    "HistoryView.KeepOnDevice": {
+      "text": "在此裝置保留",
+      "source": "在此设备保留"
+    },
+    "HistoryView.Retention": {
+      "text": "歷史保留期限",
+      "source": "历史保留期限"
+    },
+    "HistoryView.Cancel": {
+      "text": "取消",
+      "source": "取消"
+    },
+    "HistoryView.Confirm": {
+      "text": "確認",
+      "source": "确认"
+    },
+    "HistoryView.Transcript": {
+      "text": "歷史轉錄正文",
+      "source": "历史转录正文"
+    },
+    "HistoryView.RetryHint": {
+      "text": "使用保留的錄音重新辨識，結果更新到本條記錄",
+      "source": "使用保留的录音重新识别，结果更新到本条记录"
+    },
+    "HistoryView.CopyText": {
+      "text": "複製文字",
+      "source": "复制文字"
+    },
+    "HistoryView.CopyEntry": {
+      "text": "複製這條記錄",
+      "source": "复制这条记录"
+    },
+    "HistoryView.DeleteEntry": {
+      "text": "刪除記錄",
+      "source": "删除记录"
+    },
+    "MainWindow.Title": {
+      "text": "琢言 · Verbic",
+      "source": "琢言 · Verbic"
+    },
+    "MainWindow.Brand": {
+      "text": "琢言",
+      "source": "琢言"
+    },
+    "MainWindow.BrandSlogan": {
+      "text": "如切如磋，如琢如磨",
+      "source": "如切如磋，如琢如磨"
+    },
+    "MainWindow.DictionaryHint": {
+      "text": "管理個人詞典",
+      "source": "管理个人词典"
+    },
+    "MainWindow.Dictionary": {
+      "text": "詞典",
+      "source": "词典"
+    },
+    "MainWindow.Minimize": {
+      "text": "最小化",
+      "source": "最小化"
+    },
+    "MainWindow.CloseToTray": {
+      "text": "關閉視窗，繼續在托盤執行",
+      "source": "关闭窗口，继续在托盘运行"
+    },
+    "MainWindow.Close": {
+      "text": "關閉視窗",
+      "source": "关闭窗口"
+    },
+    "MainWindow.SettingsHint": {
+      "text": "開啟設定，配置快捷鍵與麥克風",
+      "source": "打开设置，配置快捷键与麦克风"
+    },
+    "MainWindow.ReadinessHint": {
+      "text": "就緒狀態與快捷鍵設定",
+      "source": "就绪状态与快捷键设置"
+    },
+    "MainWindow.ReadyLabel": {
+      "text": "就緒",
+      "source": "就绪"
+    },
+    "MainWindow.TimeSavedHint": {
+      "text": "估算值：每 120 字約節省 1 分鐘打字時間",
+      "source": "估算值：每 120 字约节省 1 分钟打字时间"
+    },
+    "MainWindow.TimeSaved": {
+      "text": "效率提升",
+      "source": "效率提升"
+    },
+    "MainWindow.RecognitionMode": {
+      "text": "辨識模式",
+      "source": "识别模式"
+    },
+    "MainWindow.PolishHint": {
+      "text": "自然成文去除語氣詞，整段模式還會修正聽錯的詞；原聲直出保留辨識原樣。",
+      "source": "自然成文去掉语气词，整段模式还会纠正听错的词；原声直出保留识别原样。"
+    },
+    "MainWindow.ContextHint": {
+      "text": "參考最近 5 條成功轉錄",
+      "source": "参考最近 5 条成功转录"
+    },
+    "MainWindow.ContextPrivacy": {
+      "text": "開啟後，近期成功轉錄將作為參考傳送給模型廠商",
+      "source": "开启后，近期成功转录将作为参考发送给模型厂商"
+    },
+    "DictionaryWordWindow.EditWord": {
+      "text": "編輯詞條",
+      "source": "编辑词条"
+    },
+    "DictionaryWordWindow.WordContent": {
+      "text": "詞條內容",
+      "source": "词条内容"
+    },
+    "DictionaryWordWindow.SpellingHint": {
+      "text": "修改詞條的準確寫法",
+      "source": "修改词条的准确写法"
+    },
+    "DictionaryWordWindow.Discard": {
+      "text": "放棄本次修改",
+      "source": "放弃本次修改"
+    },
+    "DictionaryWordWindow.Save": {
+      "text": "儲存",
+      "source": "保存"
+    },
+    "DictionaryWordWindow.SaveHint": {
+      "text": "儲存詞條，下次辨識生效",
+      "source": "保存词条，下次识别生效"
+    },
+    "ShortcutWindow.Shortcut": {
+      "text": "快捷鍵",
+      "source": "快捷键"
+    },
+    "ShortcutWindow.VoiceInput": {
+      "text": "語音輸入",
+      "source": "语音输入"
+    },
+    "ShortcutWindow.ToggleHint": {
+      "text": "輕按開始/結束；按住說話，鬆開即完成。",
+      "source": "轻按开始/结束；按住说话，松手即完成。"
+    },
+    "ShortcutWindow.CaptureName": {
+      "text": "錄入語音輸入快捷鍵",
+      "source": "录入语音输入快捷键"
+    },
+    "ShortcutWindow.CaptureHint": {
+      "text": "點選錄入語音輸入快捷鍵",
+      "source": "点击录入语音输入快捷键"
+    },
+    "ShortcutWindow.Reset": {
+      "text": "還原預設",
+      "source": "恢复默认"
+    },
+    "ShortcutWindow.ResetHint": {
+      "text": "恢復預設快捷鍵",
+      "source": "恢复默认快捷键"
+    },
+    "ShortcutWindow.CaptureInstructions": {
+      "text": "點選錄入，鬆開按鍵完成；Esc 取消。",
+      "source": "点击录入，松开按键完成；Esc 取消。"
+    },
+    "ShortcutWindow.ShortcutHint": {
+      "text": "支援單鍵和組合鍵，請避開其他軟體的快捷鍵。",
+      "source": "支持单键和组合键，请避开其他软件的快捷键。"
+    },
+    "ShortcutWindow.Model": {
+      "text": "模型",
+      "source": "模型"
+    },
+    "ShortcutWindow.Provider": {
+      "text": "阿里雲百煉 · 北京地域",
+      "source": "阿里云百炼 · 北京地域"
+    },
+    "ShortcutWindow.KeyHint": {
+      "text": "新密鑰通過測試後才會儲存；留空保留目前密鑰。",
+      "source": "新密钥通过测试后才会保存；留空保留当前密钥。"
+    },
+    "ShortcutWindow.KeyName": {
+      "text": "百煉 API 金鑰",
+      "source": "百炼 API 密钥"
+    },
+    "ShortcutWindow.TestConnectionHint": {
+      "text": "驗證語音辨識和自然成文，不擷取麥克風或傳送轉錄。整段辨識使用一秒靜音，自然成文使用固定短句，可能產生少量費用；新金鑰仍需儲存。",
+      "source": "验证语音识别和自然成文，不采集麦克风或发送转录。整段识别使用一秒静音，自然成文使用固定短句，可能产生少量费用；新密钥仍需保存。"
+    },
+    "ShortcutWindow.KeyStorageHint": {
+      "text": "加密儲存於 Windows 認證管理員 · 直連阿里雲不經第三方",
+      "source": "加密存储于 Windows 凭据管理器 · 直连阿里云不经第三方"
+    },
+    "ShortcutWindow.ContextDescription": {
+      "text": "將最近 5 條成功轉錄傳送給模型，輔助辨識。",
+      "source": "将最近 5 条成功转录发送给模型，辅助识别。"
+    },
+    "ShortcutWindow.ContextHint": {
+      "text": "每條最多 400 字；關閉後不傳送歷史轉錄。歷史不儲存時無上下文可用。",
+      "source": "每条最多 400 字；关闭后不发送历史转录。历史不保存时无上下文可用。"
+    },
+    "ShortcutWindow.PolishDescription": {
+      "text": "自然成文去除語氣詞，整段模式下還會修正聽錯的詞。",
+      "source": "自然成文去掉语气词，整段模式下还会纠正听错的词。"
+    },
+    "ShortcutWindow.PolishHint": {
+      "text": "開啟為自然成文；關閉為原聲直出，保留辨識原樣。",
+      "source": "开启为自然成文；关闭为原声直出，保留识别原样。"
+    },
+    "ShortcutWindow.Audio": {
+      "text": "音訊與麥克風",
+      "source": "音频与麦克风"
+    },
+    "ShortcutWindow.Microphone": {
+      "text": "麥克風",
+      "source": "麦克风"
+    },
+    "ShortcutWindow.RefreshMicrophones": {
+      "text": "重新整理麥克風列表",
+      "source": "刷新麦克风列表"
+    },
+    "ShortcutWindow.MicrophoneLevel": {
+      "text": "麥克風輸入音量",
+      "source": "麦克风输入音量"
+    },
+    "ShortcutWindow.TestMicrophoneHint": {
+      "text": "在本機檢測所選裝置的音量，不需要 API Key",
+      "source": "在本机检测所选设备的音量，不需要 API Key"
+    },
+    "ShortcutWindow.Backup": {
+      "text": "加密備份與遷移",
+      "source": "加密备份与迁移"
+    },
+    "ShortcutWindow.BackupDescription": {
+      "text": "用加密備份將設定、詞典和歷史帶到新電腦。",
+      "source": "用加密备份将设置、词典和历史带到新电脑。"
+    },
+    "ShortcutWindow.ExportHint": {
+      "text": "匯出已儲存的資料，不包含 API Key",
+      "source": "导出已保存的数据，不包含 API Key"
+    },
+    "ShortcutWindow.RestoreHint": {
+      "text": "檢查加密備份後，整體還原資料",
+      "source": "检查加密备份后，整体恢复数据"
+    },
+    "BackupWindow.Title": {
+      "text": "琢言 · 備份與還原",
+      "source": "琢言 · 备份与恢复"
+    },
+    "BackupWindow.Password": {
+      "text": "備份密碼",
+      "source": "备份密码"
+    },
+    "BackupWindow.RepeatPassword": {
+      "text": "再次確認密碼",
+      "source": "再次确认密码"
+    },
+    "BackupWindow.ConfirmPassword": {
+      "text": "再次輸入備份密碼",
+      "source": "再次输入备份密码"
+    },
+    "BackupWindow.PasswordHint": {
+      "text": "至少 8 個字元。請妥善保管密碼，遺忘後無法解密還原。",
+      "source": "至少 8 个字符。请妥善保管密码，遗忘后无法解密恢复。"
+    },
+    "BackupWindow.IncludeAudio": {
+      "text": "包含待重試錄音",
+      "source": "包含待重试录音"
+    },
+    "BackupWindow.AudioDescription": {
+      "text": "將尚未成功辨識的本機音訊一併打包帶走。",
+      "source": "将尚未成功识别的本地音频一并打包带走。"
+    },
+    "Settings.Language": {
+      "text": "軟體語言",
+      "source": "软件语言"
+    },
+    "Settings.LanguageHint": {
+      "text": "變更後立即生效，不影響語音辨識。",
+      "source": "更改后立即生效，不影响语音识别。"
+    },
+    "Settings.Appearance": {
+      "text": "外觀",
+      "source": "外观"
+    },
+    "Settings.Theme": {
+      "text": "主題",
+      "source": "主题"
+    },
+    "Settings.AppearanceName": {
+      "text": "外觀主題",
+      "source": "外观主题"
+    },
+    "Settings.AppearanceHint": {
+      "text": "淺色、深色或跟隨 Windows 系統，選取後立即生效。",
+      "source": "浅色、深色或跟随 Windows 系统，选择后立即生效。"
+    },
+    "Settings.Light": {
+      "text": "淺色",
+      "source": "浅色"
+    },
+    "Settings.Dark": {
+      "text": "深色",
+      "source": "深色"
+    },
+    "Settings.System": {
+      "text": "跟隨系統",
+      "source": "跟随系统"
+    },
+    "Settings.StreamingOutput": {
+      "text": "串流輸出",
+      "source": "流式输出"
+    },
+    "Settings.StreamingOutputHint": {
+      "text": "開啟：即時辨識並逐句輸入；尚未開始寫入時，結束後嘗試貼上，部分輸入後受阻則保留卡片。關閉：停止後整段辨識，統一輸入。",
+      "source": "开启：实时识别并逐句输入；未开始写入时，结束后尝试粘贴，部分输入后受阻则保留卡片。关闭：停止后整段识别，统一输入。"
+    },
+    "ResultWindow.Streaming": {
+      "text": "正在轉錄",
+      "source": "正在转录"
+    },
+    "Mac.KeyStorageHint": {
+      "text": "加密儲存於 macOS 鑰匙圈 · 直連阿里雲不經第三方",
+      "source": "加密存储于 macOS 钥匙串 · 直连阿里云不经第三方"
+    },
+    "Mac.AppearanceHint": {
+      "text": "淺色、深色或跟隨 macOS 系統，選取後立即生效。",
+      "source": "浅色、深色或跟随 macOS 系统，选择后立即生效。"
+    },
+    "Mac.StreamingOutputHint": {
+      "text": "開啟：即時辨識，在卡片中預覽，結束後嘗試貼上。關閉：停止錄音後整段辨識，統一輸入；長錄音自動分段。",
+      "source": "开启：实时识别，在卡片中预览，结束后尝试粘贴。关闭：停止录音后整段识别，统一输入；长录音自动分段。"
+    },
+    "Permissions.WindowTitle": {
+      "text": "琢言 · 系統權限",
+      "source": "琢言 · 系统权限"
+    },
+    "Permissions.Title": {
+      "text": "系統權限",
+      "source": "系统权限"
+    },
+    "Permissions.Description": {
+      "text": "琢言需要以下權限來回應快捷鍵、錄音，並把文字輸入到當前應用程式。開啟後此頁會自動更新，無需重新啟動。",
+      "source": "琢言需要以下权限来响应快捷键、录音，并把文字输入到当前应用。开启后此页会自动更新，无需重启。"
+    },
+    "Permissions.Accessibility": {
+      "text": "輔助使用",
+      "source": "辅助功能"
+    },
+    "Permissions.AccessibilityHint": {
+      "text": "把轉錄文字輸入到當前應用程式的游標處。",
+      "source": "把转录文字输入到当前应用的光标处。"
+    },
+    "Permissions.InputMonitoring": {
+      "text": "輸入監控",
+      "source": "输入监控"
+    },
+    "Permissions.InputMonitoringHint": {
+      "text": "在任何應用程式中回應語音輸入快捷鍵。",
+      "source": "在任意应用中响应语音输入快捷键。"
+    },
+    "Permissions.Microphone": {
+      "text": "麥克風",
+      "source": "麦克风"
+    },
+    "Permissions.MicrophoneHint": {
+      "text": "錄製你的語音，僅在按下快捷鍵後開始。",
+      "source": "录制你的语音，仅在按下快捷键后开始。"
+    },
+    "Permissions.Granted": {
+      "text": "已開啟",
+      "source": "已开启"
+    },
+    "Permissions.Missing": {
+      "text": "未開啟",
+      "source": "未开启"
+    },
+    "Permissions.OpenSettings": {
+      "text": "打開系統設定",
+      "source": "打开系统设置"
+    },
+    "Permissions.Allow": {
+      "text": "允許取用",
+      "source": "允许访问"
+    },
+    "Permissions.ActionName": {
+      "text": "{0}：{1}",
+      "source": "{0}：{1}"
+    },
+    "Permissions.OpenSettingsHint": {
+      "text": "在「系統設定 › 隱私權與安全性」中為琢言開啟此權限",
+      "source": "在“系统设置 › 隐私与安全性”中为琢言开启此权限"
+    },
+    "Permissions.SigningNotice": {
+      "text": "更新或重新安裝琢言後，系統可能撤回授權，屆時請在此重新開啟。",
+      "source": "更新或重新安装琢言后，系统可能撤回授权，届时请在此重新开启。"
+    },
+    "Permissions.Remaining": {
+      "text": "還有 {0} 項必需權限未開啟",
+      "source": "还有 {0} 项必需权限未开启"
+    },
+    "Permissions.AllGranted": {
+      "text": "全部權限已開啟，可以開始語音輸入。",
+      "source": "全部权限已开启，可以开始语音输入。"
+    },
+    "Permissions.SummaryGranted": {
+      "text": "3 項權限均已開啟",
+      "source": "3 项权限均已开启"
+    },
+    "Permissions.SummaryMissing": {
+      "text": "還有 {0} 項未開啟",
+      "source": "还有 {0} 项未开启"
+    },
+    "Permissions.SettingsDescription": {
+      "text": "輔助使用 · 輸入監控 · 麥克風",
+      "source": "辅助功能 · 输入监控 · 麦克风"
+    },
+    "Permissions.Review": {
+      "text": "查看詳情",
+      "source": "查看详情"
+    },
+    "Permissions.ReviewHint": {
+      "text": "查看並開啟琢言需要的系統權限",
+      "source": "查看并开启琢言需要的系统权限"
+    },
+    "Mac.ApiKeyLabel": {
+      "text": "API Key",
+      "source": "API Key"
+    },
+    "Mac.MicrophoneDenied": {
+      "text": "琢言沒有麥克風權限，請在「系統設定 › 隱私權與安全性 › 麥克風」中開啟。",
+      "source": "琢言没有麦克风权限，请在“系统设置 › 隐私与安全性 › 麦克风”中开启。"
+    },
+    "Mac.MicrophoneStartFailed": {
+      "text": "麥克風無法啟動（錯誤碼 {0}），請換一個麥克風或稍後重試。",
+      "source": "麦克风无法启动（错误码 {0}），请换一个麦克风或稍后重试。"
+    },
+    "Mac.KeychainFailed": {
+      "text": "無法存取 macOS 鑰匙圈（錯誤碼 {0}），請確認鑰匙圈已解鎖後重試。",
+      "source": "无法访问 macOS 钥匙串（错误码 {0}），请确认钥匙串已解锁后重试。"
+    },
+    "Mac.ShortcutUnavailableTray": {
+      "text": "琢言 · 快捷鍵暫時無法使用，請開啟設定查看系統權限",
+      "source": "琢言 · 快捷键暂不可用，请打开设置查看系统权限"
+    },
+    "Mac.MicrophoneUsageDescription": {
+      "text": "琢言在你按下快捷鍵錄音時使用麥克風，錄音只傳送到你設定的語音辨識服務。",
+      "source": "琢言在你按下快捷键录音时使用麦克风，录音只发送到你配置的语音识别服务。"
+    },
+    "TextBox.Cut": {
+      "text": "剪下",
+      "source": "剪切"
+    },
+    "TextBox.Copy": {
+      "text": "複製",
+      "source": "复制"
+    },
+    "TextBox.Paste": {
+      "text": "貼上",
+      "source": "粘贴"
+    },
+    "HistoryStore.Unavailable": {
+      "text": "歷史暫不可用，本次錄音不會儲存。請修復歷史資料或存取權限後重新啟動。",
+      "source": "历史暂不可用，本次录音不会保存。请修复历史数据或访问权限后重启。"
+    },
+    "Connection.Connecting": {
+      "text": "正在連線",
+      "source": "正在连接"
+    },
+    "Connection.Failed": {
+      "text": "連線失敗，錄音時將重試",
+      "source": "连接失败，录音时将重试"
+    },
+    "Overlay.Reconnecting": {
+      "text": "正在重新連線",
+      "source": "正在重新连接"
+    },
+    "HistoryStore.UnavailableLabel": {
+      "text": "歷史暫不可用",
+      "source": "历史暂不可用"
+    },
+    "HistoryStore.MaintenanceFailed": {
+      "text": "歷史維護未完成，部分舊記錄或錄音暫未清理。仍可繼續錄音。",
+      "source": "历史维护未完成，部分旧记录或录音暂未清理。录音仍可继续。"
+    },
+    "Overlay.PreviousProcessing": {
+      "text": "上一段仍在處理中，按 Esc 可取消",
+      "source": "上一条还在处理，按 Esc 可取消"
+    },
+    "Overlay.Finishing": {
+      "text": "正在轉錄",
+      "source": "正在转录"
+    },
+    "Connection.Configured": {
+      "text": "已設定",
+      "source": "已配置"
+    },
+    "App.RetryResult": {
+      "text": "重試已完成，請複製使用，避免重複輸入。",
+      "source": "重试已完成，请复制使用，避免重复输入。"
+    },
+    "Recognition.InvalidAudio": {
+      "text": "錄音格式無效，原始錄音已保留。",
+      "source": "录音格式无效，原始录音已保留。"
+    },
+    "Recognition.HttpError": {
+      "text": "語音服務請求失敗（HTTP {0}），錄音可重試。",
+      "source": "语音服务请求失败（HTTP {0}），录音可重试。"
+    },
+    "Recognition.RequestFailed": {
+      "text": "語音服務未完成辨識，請檢查模型權限或稍後重試。",
+      "source": "语音服务未完成识别，请检查模型权限或稍后重试。"
+    },
+    "Recognition.InvalidResponse": {
+      "text": "語音服務傳回無效結果，錄音可重試。",
+      "source": "语音服务返回了无效结果，录音可重试。"
+    },
+    "Settings.StreamingOutputDescription": {
+      "text": "開啟即時逐句，關閉停止後整段。",
+      "source": "开启实时逐句，关闭停止后整段。"
+    },
+    "Mac.StreamingOutputDescription": {
+      "text": "開啟即時預覽，結束後輸入。",
+      "source": "开启实时预览，结束后输入。"
+    },
+    "ShortcutWindow.ModeChanged": {
+      "text": "模型已切換，可重新測試連線。",
+      "source": "模型已切换，可重新测试连接。"
+    },
+    "App.CorrectionFallback": {
+      "text": "自然成文未完成，已使用原話",
+      "source": "自然成文未完成，已使用原话"
+    },
+    "ShortcutWindow.CorrectionUnavailable": {
+      "text": "語音辨識可用；自然成文校對暫不可用，整段錄音會使用原話。",
+      "source": "语音识别可用；自然成文校对暂不可用，整段录音会使用原话。"
+    },
+    "ShortcutBinding.LeftCommand": {
+      "text": "左 Command",
+      "source": "左 Command"
+    },
+    "ShortcutBinding.RightCommand": {
+      "text": "右 Command",
+      "source": "右 Command"
+    },
+    "Settings.General": {
+      "text": "一般",
+      "source": "通用"
+    },
+    "Settings.Recognition": {
+      "text": "辨識與金鑰",
+      "source": "识别与密钥"
+    },
+    "Settings.Data": {
+      "text": "資料與備份",
+      "source": "数据与备份"
+    },
+    "Settings.ReplaceKey": {
+      "text": "更換",
+      "source": "更换"
+    },
+    "Settings.TestAndSave": {
+      "text": "測試並儲存",
+      "source": "测试并保存"
+    },
+    "Settings.KeyVerified": {
+      "text": "已驗證並儲存",
+      "source": "已验证并保存"
+    },
+    "Settings.KeyTestHint": {
+      "text": "測試不使用麥克風或轉錄內容，可能產生少量費用。",
+      "source": "测试不使用麦克风或转录正文，可能产生少量费用。"
+    },
+    "Settings.KeyFailed": {
+      "text": "測試失敗：{0}。原密鑰沒有變更。",
+      "source": "测试失败：{0}。原密钥没有改动。"
+    },
+    "Settings.FirstKeyFailed": {
+      "text": "測試失敗：{0}。密鑰尚未儲存。",
+      "source": "测试失败：{0}。密钥尚未保存。"
+    },
+    "Settings.Saved": {
+      "text": "已儲存",
+      "source": "已保存"
+    },
+    "Recognition.StreamingDescription": {
+      "text": "邊說邊顯示文字；關閉後，說完再整段辨識。",
+      "source": "边说边出字；关闭后，说完再整段识别。"
+    },
+    "Recognition.PolishDescription": {
+      "text": "去掉語氣詞，整段辨識時修正聽錯的詞。",
+      "source": "去掉语气词，整段识别时纠正听错的词。"
+    },
+    "Recognition.ContextDescription": {
+      "text": "參考最近 5 筆成功轉錄，會隨請求傳送給模型供應商。",
+      "source": "参考最近 5 条成功转录，会随请求发送给模型厂商。"
+    },
+    "Settings.InputDevice": {
+      "text": "輸入裝置",
+      "source": "输入设备"
+    },
+    "Settings.BackupDescription": {
+      "text": "將設定、個人詞典與歷史記錄匯出為本機加密包。",
+      "source": "将设置、个人词典和历史记录导出为本地加密包。"
+    },
+    "Settings.BeijingKey": {
+      "text": "貼上北京地域的百煉 API Key",
+      "source": "粘贴北京地域的百炼 API Key"
+    },
+    "Settings.ApiKeyLabel": {
+      "text": "阿里雲百煉 API Key",
+      "source": "阿里云百炼 API Key"
+    },
+    "Settings.BeijingRegion": {
+      "text": "北京地域",
+      "source": "北京地域"
+    },
+    "Transcription.Transcription": {
+      "text": "轉錄",
+      "source": "转录"
+    },
+    "Transcription.OpenTranscription": {
+      "text": "開啟轉錄頁",
+      "source": "打开转录页"
+    },
+    "Recognition.OpenRecognition": {
+      "text": "開啟辨識方式",
+      "source": "打开识别方式"
+    },
+    "Recognition.ViewSettings": {
+      "text": "在設定中查看完整辨識選項",
+      "source": "在设置中查看完整识别选项"
+    },
+    "Transcription.TodaySummary": {
+      "text": "今天 {0:N0} 字 · 約省下 {1}",
+      "source": "今天 {0:N0} 字 · 省下约 {1}"
+    },
+    "Recognition.BatchPolished": {
+      "text": "整段 · 自然成文",
+      "source": "整段 · 自然成文"
+    },
+    "Recognition.BatchVerbatim": {
+      "text": "整段 · 原音直出",
+      "source": "整段 · 原声直出"
+    },
+    "Recognition.StreamingPolished": {
+      "text": "串流 · 自然成文",
+      "source": "流式 · 自然成文"
+    },
+    "Recognition.StreamingVerbatim": {
+      "text": "串流 · 原音直出",
+      "source": "流式 · 原声直出"
+    },
+    "History.HistoryUnavailable": {
+      "text": "暫時無法讀取歷史。本次轉錄與錄音不會儲存，也不會使用歷史上下文。",
+      "source": "历史暂时无法读取。本次转录和录音不会保存，也不会使用历史上下文。"
+    },
+    "History.RepairHistory": {
+      "text": "請修復資料或存取權限後重新啟動琢言。",
+      "source": "请修复数据或访问权限后重启琢言。"
+    },
+    "History.HistoryOffDescription": {
+      "text": "已關閉歷史儲存。失敗錄音只能在本次工作階段、下次錄音前重試。",
+      "source": "历史保存已关闭。失败录音仅能在本次会话、下次录音前重试。"
+    },
+    "Transcription.EmptyTitle": {
+      "text": "按下 {0}，自然開口說話",
+      "source": "按下 {0}，自然开口说话"
+    },
+    "History.HistoryList": {
+      "text": "轉錄記錄清單",
+      "source": "转录记录列表"
+    },
+    "History.FailedRetained": {
+      "text": "辨識失敗，錄音已保留",
+      "source": "识别失败，录音已保留"
+    },
+    "History.CopyEntry": {
+      "text": "複製 {0} 的轉錄",
+      "source": "复制 {0} 的转录"
+    },
+    "History.DeleteEntry": {
+      "text": "刪除 {0} 的轉錄",
+      "source": "删除 {0} 的转录"
+    },
+    "History.RetryEntry": {
+      "text": "重試 {0} 的錄音",
+      "source": "重试 {0} 的录音"
+    },
+    "Settings.Export": {
+      "text": "匯出備份…",
+      "source": "导出备份…"
+    },
+    "Settings.Restore": {
+      "text": "匯入備份…",
+      "source": "导入备份…"
+    },
+    "DictionaryView.NewWordPlaceholder": {
+      "text": "輸入新詞條，按 Enter 快速新增…",
+      "source": "输入新词条，按回车快速添加…"
+    },
+    "DictionaryView.EntryCount": {
+      "text": "{0} 個詞條",
+      "source": "{0} 个词条"
+    },
+    "DictionaryView.EmptyTitle": {
+      "text": "詞典還是空的",
+      "source": "词典还是空的"
+    },
+    "History.ClearTitle": {
+      "text": "清空全部歷史？",
+      "source": "清空全部历史？"
+    },
+    "BackupWindow.ChangeFile": {
+      "text": "更換",
+      "source": "更换"
+    },
+    "BackupWindow.BackupTime": {
+      "text": "備份時間",
+      "source": "备份时间"
+    },
+    "BackupWindow.HistoryLabel": {
+      "text": "歷史",
+      "source": "历史"
+    },
+    "BackupWindow.AudioLabel": {
+      "text": "待重試錄音",
+      "source": "待重试录音"
+    },
+    "BackupWindow.HistoryCount": {
+      "text": "{0} 筆",
+      "source": "{0} 条"
+    },
+    "BackupWindow.AudioCount": {
+      "text": "{0} 段",
+      "source": "{0} 段"
+    },
+    "Overlay.Cancelling": {
+      "text": "正在取消…",
+      "source": "正在取消…"
+    },
+    "DictionaryView.EntryCountOne": {
+      "text": "{0} 個詞條",
+      "source": "{0} 个词条"
+    },
+    "BackupWindow.HistoryCountOne": {
+      "text": "{0} 筆",
+      "source": "{0} 条"
+    },
+    "BackupWindow.AudioCountOne": {
+      "text": "{0} 段",
+      "source": "{0} 段"
+    },
+    "Settings.KeyInvalidOrForbidden": {
+      "text": "API Key 無效或沒有權限",
+      "source": "API Key 无效或没有权限"
+    },
+    "History.OpenClearConfirmation": {
+      "text": "清空歷史…",
+      "source": "清空历史…"
+    },
+    "Settings.LowerOtherAudio": {
+      "text": "錄音時壓低其他媒體音量",
+      "source": "录音时压低其他媒体音量"
+    },
+    "Settings.LowerOtherAudioHint": {
+      "text": "轉錄完成後恢復原音量。",
+      "source": "转录完成后恢复原音量。"
+    },
+    "Settings.RecordingSounds": {
+      "text": "錄音提示音",
+      "source": "录音提示音"
+    },
+    "Settings.RecordingSoundsHint": {
+      "text": "麥克風接通和錄音結束時各響一聲。",
+      "source": "麦克风接通和录音结束时各响一声。"
+    },
+    "AudioDucking.Unavailable": {
+      "text": "未能降低其他聲音，請檢查系統音量。",
+      "source": "未能降低其他声音，请检查系统音量。"
+    },
+    "AudioDucking.RestoreFailed": {
+      "text": "未能恢復其他聲音，請手動調整系統音量。",
+      "source": "未能恢复其他声音，请手动调整系统音量。"
+    },
+    "Diagnostics.Title": {
+      "text": "問題診斷",
+      "source": "问题诊断"
+    },
+    "Diagnostics.Description": {
+      "text": "包含版本、執行狀態、錯誤與目標軟體識別資訊，不含轉錄、音訊或金鑰。",
+      "source": "包含版本、运行状态、错误和目标软件标识，不含转录、音频或密钥。"
+    },
+    "Diagnostics.Export": {
+      "text": "匯出診斷套件",
+      "source": "导出诊断包"
+    },
+    "Diagnostics.FileType": {
+      "text": "診斷套件（ZIP）",
+      "source": "诊断包（ZIP）"
+    },
+    "Diagnostics.Saved": {
+      "text": "診斷套件已儲存，可連同問題發生的大致時間一起傳送。",
+      "source": "诊断包已保存，可连同问题发生的大致时间一起发送。"
+    },
+    "Diagnostics.Incomplete": {
+      "text": "診斷套件已儲存，部分記錄缺失。請連同問題發生的大致時間一起傳送。",
+      "source": "诊断包已保存，部分记录缺失。请连同问题发生的大致时间一起发送。"
+    },
+    "Diagnostics.Failed": {
+      "text": "無法儲存診斷套件，請選擇其他位置再試。",
+      "source": "未能保存诊断包，请选择其他位置重试。"
+    },
+    "Diagnostics.Exporting": {
+      "text": "正在匯出診斷套件…",
+      "source": "正在导出诊断包…"
+    },
+    "Settings.LoginStartup": {
+      "text": "開機自動啟動",
+      "source": "开机自动启动"
+    },
+    "Settings.LoginStartupHint": {
+      "text": "登入後在系統匣待命，不開啟視窗。",
+      "source": "登录后在托盘待命，不打开窗口。"
+    },
+    "Mac.LoginStartupHint": {
+      "text": "登入後在選單列待命，不開啟視窗。",
+      "source": "登录后在菜单栏待命，不打开窗口。"
+    },
+    "Mac.LoginStartupApproval": {
+      "text": "需要在系統設定的登入項目中允許琢言。",
+      "source": "需要在系统设置的登录项中允许琢言。"
+    },
+    "Mac.LoginStartupSettings": {
+      "text": "開啟系統設定",
+      "source": "打开系统设置"
+    },
+    "Settings.LoginStartupFailed": {
+      "text": "未能更改開機自動啟動，請稍後再試。",
+      "source": "没能更改开机自动启动，请稍后重试。"
+    },
+    "Performance.Title": {
+      "text": "診斷",
+      "source": "诊断"
+    },
+    "Performance.Refresh": {
+      "text": "重新整理",
+      "source": "刷新"
+    },
+    "Performance.Period": {
+      "text": "統計時間",
+      "source": "统计时间"
+    },
+    "Performance.Mode": {
+      "text": "轉錄模式",
+      "source": "转录模式"
+    },
+    "Performance.Days7": {
+      "text": "最近 7 天",
+      "source": "最近 7 天"
+    },
+    "Performance.Days30": {
+      "text": "最近 30 天",
+      "source": "最近 30 天"
+    },
+    "Performance.AudioFilter": {
+      "text": "錄音時長",
+      "source": "录音时长"
+    },
+    "Performance.AudioAll": {
+      "text": "全部錄音時長",
+      "source": "全部录音时长"
+    },
+    "Performance.AudioShort": {
+      "text": "短句 · <10 秒",
+      "source": "短句 · <10 秒"
+    },
+    "Performance.AudioMedium": {
+      "text": "中段 · 10–30 秒",
+      "source": "中段 · 10–30 秒"
+    },
+    "Performance.AudioLong": {
+      "text": "長段 · ≥30 秒",
+      "source": "长段 · ≥30 秒"
+    },
+    "Performance.AudioUnknown": {
+      "text": "時長未知",
+      "source": "时长未知"
+    },
+    "Performance.Loading": {
+      "text": "正在讀取本機統計…",
+      "source": "正在读取本机统计…"
+    },
+    "Performance.ReadFailed": {
+      "text": "未能讀取統計。請重新整理再試，目前未顯示舊資料。",
+      "source": "未能读取统计。请刷新重试，当前未展示旧数据。"
+    },
+    "Performance.Coverage": {
+      "text": "本機保留 {2} 次記錄（{0} – {1}）· 不上傳任何遙測",
+      "source": "本机保留 {2} 次记录（{0} – {1}）· 不上传任何遥测"
+    },
+    "Performance.NoCoverage": {
+      "text": "尚無本機診斷記錄 · 不上傳任何遙測",
+      "source": "尚无本机诊断记录 · 不上传任何遥测"
+    },
+    "Performance.Gaps": {
+      "text": "部分統計不完整或已因容量限制移除，請結合保留範圍判斷。",
+      "source": "部分统计不完整或已因容量限制移除，请结合保留范围判断。"
+    },
+    "Performance.Empty": {
+      "text": "此篩選條件下暫無記錄。統計從啟用此功能後的聽寫開始。",
+      "source": "此筛选条件下暂无记录。统计从启用此功能后的听写开始。"
+    },
+    "Performance.Median": {
+      "text": "通常等待 · 中位數",
+      "source": "通常等待 · 中位数"
+    },
+    "Performance.P95": {
+      "text": "較慢等待 · P95",
+      "source": "较慢等待 · P95"
+    },
+    "Performance.RateNote": {
+      "text": "完成率只計算文字完成與明確失敗；排除重試、取消、進行中及不完整記錄。逾時、成文回退、輸入異常與結果卡片計數可能重疊；輸入處理完成不代表目標軟體已接收。",
+      "source": "完成率只计算文字完成与明确失败；排除重试、取消、进行中及不完整记录。超时、成文回退、输入异常与结果卡片计数可能重叠；输入处理完成不代表目标软件已接收。"
+    },
+    "Performance.TrendGroup": {
+      "text": "趨勢設定組",
+      "source": "趋势配置组"
+    },
+    "Performance.GroupLabel": {
+      "text": "設定 {0} · {1}",
+      "source": "配置 {0} · {1}"
+    },
+    "Performance.Configuration": {
+      "text": "{0}\n{1} · 成文 {2} · 上下文 {3} · 憑證修訂 {4}",
+      "source": "{0}\n{1} · 成文 {2} · 上下文 {3} · 凭据修订 {4}"
+    },
+    "Performance.On": {
+      "text": "開啟",
+      "source": "开启"
+    },
+    "Performance.Off": {
+      "text": "關閉",
+      "source": "关闭"
+    },
+    "Performance.Unknown": {
+      "text": "未知",
+      "source": "未知"
+    },
+    "Performance.StrategyUnknown": {
+      "text": "策略未知",
+      "source": "策略未知"
+    },
+    "Performance.StrategyBatch": {
+      "text": "整段辨識",
+      "source": "整段识别"
+    },
+    "Performance.StrategyContinuous": {
+      "text": "連續辨識",
+      "source": "连续识别"
+    },
+    "Performance.StrategySentences": {
+      "text": "逐句辨識",
+      "source": "逐句识别"
+    },
+    "Performance.UnknownGroup": {
+      "text": "沒有可比較的設定組。憑證修訂或辨識策略未知的記錄僅保留在概覽和明細中。",
+      "source": "没有可比较的配置组。凭据修订或识别策略未知的记录仅保留在概览和明细中。"
+    },
+    "Performance.Builds": {
+      "text": "版本：{0}",
+      "source": "版本：{0}"
+    },
+    "Performance.Recent": {
+      "text": "最近記錄",
+      "source": "最近记录"
+    },
+    "Performance.RetryNote": {
+      "text": "明細包含手動重試；重試不納入上方概覽與趨勢。",
+      "source": "明细包含手动重试；重试不进入上方概览与趋势。"
+    },
+    "Performance.Previous": {
+      "text": "上一頁",
+      "source": "上一页"
+    },
+    "Performance.Next": {
+      "text": "下一頁",
+      "source": "下一页"
+    },
+    "Performance.Page": {
+      "text": "{0} / {1}",
+      "source": "{0} / {1}"
+    },
+    "Performance.OutcomeCompleted": {
+      "text": "文字完成",
+      "source": "文字完成"
+    },
+    "Performance.OutcomeFailed": {
+      "text": "轉錄失敗",
+      "source": "转录失败"
+    },
+    "Performance.OutcomeCancelled": {
+      "text": "主動取消",
+      "source": "主动取消"
+    },
+    "Performance.OutcomeActive": {
+      "text": "進行中",
+      "source": "进行中"
+    },
+    "Performance.OutcomeIncomplete": {
+      "text": "記錄不完整",
+      "source": "记录不完整"
+    },
+    "Performance.TimingNote": {
+      "text": "用戶端測量不等於雲端推理耗時；串流輸出的交付收尾不包含錄音過程中的逐句輸入。",
+      "source": "客户端测量不等于云端推理耗时；流式输出的交付收尾不包含录音过程中的逐句输入。"
+    },
+    "Performance.Privacy": {
+      "text": "僅保留本機計時與狀態，最多 90 天，並受容量上限約束。不包含正文、音訊或金鑰。",
+      "source": "仅保留本机计时与状态，最多 90 天，并受容量上限约束。不包含正文、音频或密钥。"
+    },
+    "Performance.Clear": {
+      "text": "清除統計",
+      "source": "清除统计"
+    },
+    "Performance.ClearDescription": {
+      "text": "清除本機全部長期統計？聽寫歷史、音訊、設定和近期排障日誌將保留。",
+      "source": "清除本机全部长期统计？听写历史、音频、设置和近期排障日志将保留。"
+    },
+    "Performance.ConfirmClear": {
+      "text": "確認清除",
+      "source": "确认清除"
+    },
+    "Performance.Cancel": {
+      "text": "取消",
+      "source": "取消"
+    },
+    "Performance.Cleared": {
+      "text": "統計已清除。下一次聽寫開始重新記錄。",
+      "source": "统计已清除。下一次听写开始重新记录。"
+    },
+    "Performance.ClearFailed": {
+      "text": "未能完成清除，部分記錄可能仍在。請重新整理後再試。",
+      "source": "未能完成清除，部分记录可能仍在。请刷新后重试。"
+    },
+    "Performance.Missing": {
+      "text": "—",
+      "source": "—"
+    },
+    "Performance.Seconds": {
+      "text": "{0} 秒",
+      "source": "{0} 秒"
+    },
+    "Performance.Metric": {
+      "text": "{0}：{1}",
+      "source": "{0}：{1}"
+    },
+    "Performance.Operation": {
+      "text": "操作 ID：{0}",
+      "source": "操作 ID：{0}"
+    },
+    "Performance.DetailResult": {
+      "text": "{0} · 失敗類別：{1}",
+      "source": "{0} · 失败类别：{1}"
+    },
+    "Performance.Startup": {
+      "text": "按鍵到收音",
+      "source": "按键到收音"
+    },
+    "Performance.FirstResult": {
+      "text": "確認到首段結果",
+      "source": "确认到首段结果"
+    },
+    "Performance.EndWait": {
+      "text": "結束後等待",
+      "source": "结束后等待"
+    },
+    "Performance.RecognitionWait": {
+      "text": "辨識等待",
+      "source": "识别等待"
+    },
+    "Performance.CorrectionWait": {
+      "text": "成文等待",
+      "source": "成文等待"
+    },
+    "Performance.DeliveryWait": {
+      "text": "交付收尾",
+      "source": "交付收尾"
+    },
+    "Performance.Delivery": {
+      "text": "輸入：{0} · 成文：{1}",
+      "source": "输入：{0} · 成文：{1}"
+    },
+    "Performance.Tasks": {
+      "text": "辨識任務 {0} 個，保留 {1} 個任務明細。",
+      "source": "识别任务 {0} 个，保留 {1} 个任务明细。"
+    },
+    "Performance.Request": {
+      "text": "請求 {0} · HTTP {1}\n請求全程 {2} · 傳送結束後等待 {3}",
+      "source": "请求 {0} · HTTP {1}\n请求全程 {2} · 发送结束后等待 {3}"
+    },
+    "Performance.CorrectionRequest": {
+      "text": "成文請求：{0}",
+      "source": "成文请求：{0}"
+    },
+    "Performance.Timeline": {
+      "text": "階段時間軸（相對本次操作開始）",
+      "source": "阶段时间线（相对本次操作开始）"
+    },
+    "Performance.TimelineRow": {
+      "text": "+{0} · {1}",
+      "source": "+{0} · {1}"
+    },
+    "Performance.StageStarted": {
+      "text": "操作開始",
+      "source": "操作开始"
+    },
+    "Performance.StageConnected": {
+      "text": "辨識就緒",
+      "source": "识别就绪"
+    },
+    "Performance.StageStopped": {
+      "text": "停止錄音處理",
+      "source": "停止录音处理"
+    },
+    "Performance.StageRecognized": {
+      "text": "辨識完成",
+      "source": "识别完成"
+    },
+    "Performance.StageFailed": {
+      "text": "失敗",
+      "source": "失败"
+    },
+    "Performance.StageAudioStopped": {
+      "text": "音訊擷取停止",
+      "source": "音频采集停止"
+    },
+    "Performance.StageHistoryHandled": {
+      "text": "歷史處理完成",
+      "source": "历史处理完成"
+    },
+    "Performance.StageResourcesReleased": {
+      "text": "資源釋放完成",
+      "source": "资源释放完成"
+    },
+    "Performance.StageDeliveryFinished": {
+      "text": "交付處理結束",
+      "source": "交付处理结束"
+    },
+    "Performance.StageFinished": {
+      "text": "操作結束",
+      "source": "操作结束"
+    },
+    "Performance.StageCorrectionStarted": {
+      "text": "成文開始",
+      "source": "成文开始"
+    },
+    "Performance.StageCorrectionFinished": {
+      "text": "成文結束",
+      "source": "成文结束"
+    },
+    "Performance.StageCandidate": {
+      "text": "快捷鍵候選",
+      "source": "快捷键候选"
+    },
+    "Performance.StageConfirmed": {
+      "text": "觸發確認",
+      "source": "触发确认"
+    },
+    "Performance.StageMicrophoneOpening": {
+      "text": "開啟麥克風",
+      "source": "打开麦克风"
+    },
+    "Performance.StageMicrophoneStarted": {
+      "text": "麥克風啟動",
+      "source": "麦克风启动"
+    },
+    "Performance.StageFirstAudio": {
+      "text": "首個音訊影格",
+      "source": "首个音频帧"
+    },
+    "Performance.StageCancelRequested": {
+      "text": "請求取消",
+      "source": "请求取消"
+    },
+    "Performance.StageCleanupStarted": {
+      "text": "開始清理",
+      "source": "开始清理"
+    },
+    "Performance.StageRecognitionStarted": {
+      "text": "辨識流程開始",
+      "source": "识别流程开始"
+    },
+    "Performance.StageDeliveryStarted": {
+      "text": "交付收尾開始",
+      "source": "交付收尾开始"
+    },
+    "Performance.StageStopRequested": {
+      "text": "使用者停止操作",
+      "source": "用户停止操作"
+    },
+    "Performance.StageFirstResult": {
+      "text": "首個非空結果",
+      "source": "首个非空结果"
+    },
+    "Performance.FailureNone": {
+      "text": "無",
+      "source": "无"
+    },
+    "Performance.FailureCancelled": {
+      "text": "取消",
+      "source": "取消"
+    },
+    "Performance.FailureTimeout": {
+      "text": "逾時",
+      "source": "超时"
+    },
+    "Performance.FailureTransport": {
+      "text": "傳輸異常",
+      "source": "传输异常"
+    },
+    "Performance.FailureDelivery": {
+      "text": "輸入異常",
+      "source": "输入异常"
+    },
+    "Performance.FailureOther": {
+      "text": "其他",
+      "source": "其他"
+    },
+    "Performance.CorrectionSuccess": {
+      "text": "成功",
+      "source": "成功"
+    },
+    "Performance.CorrectionTimeout": {
+      "text": "逾時回退",
+      "source": "超时回退"
+    },
+    "Performance.CorrectionHttpFailure": {
+      "text": "服務錯誤回退",
+      "source": "服务错误回退"
+    },
+    "Performance.CorrectionTransportFailure": {
+      "text": "傳輸失敗回退",
+      "source": "传输失败回退"
+    },
+    "Performance.CorrectionInvalidResponse": {
+      "text": "無效回應回退",
+      "source": "无效响应回退"
+    },
+    "Performance.CorrectionCancelled": {
+      "text": "取消",
+      "source": "取消"
+    },
+    "Performance.InputNone": {
+      "text": "未記錄",
+      "source": "未记录"
+    },
+    "Performance.InputShortcutHeld": {
+      "text": "快捷鍵仍按下，保留卡片",
+      "source": "快捷键仍按下，保留卡片"
+    },
+    "Performance.InputNoTarget": {
+      "text": "無輸入目標，保留卡片",
+      "source": "无输入目标，保留卡片"
+    },
+    "Performance.InputOwnApplication": {
+      "text": "目前為琢言，保留卡片",
+      "source": "当前为琢言，保留卡片"
+    },
+    "Performance.InputTargetClosed": {
+      "text": "目標已關閉，保留卡片",
+      "source": "目标已关闭，保留卡片"
+    },
+    "Performance.InputTargetChanged": {
+      "text": "目標已變更，保留卡片",
+      "source": "目标已变化，保留卡片"
+    },
+    "Performance.InputRestrictedTarget": {
+      "text": "受限目標，保留卡片",
+      "source": "受限目标，保留卡片"
+    },
+    "Performance.InputClipboardChanged": {
+      "text": "剪貼簿已變更，保留卡片",
+      "source": "剪贴板已变化，保留卡片"
+    },
+    "Performance.InputClipboardSnapshotFailed": {
+      "text": "剪貼簿快照失敗",
+      "source": "剪贴板快照失败"
+    },
+    "Performance.InputClipboardBusy": {
+      "text": "剪貼簿忙碌",
+      "source": "剪贴板繁忙"
+    },
+    "Performance.InputPasteRejected": {
+      "text": "貼上被拒絕",
+      "source": "粘贴被拒绝"
+    },
+    "Performance.InputPasteDispatched": {
+      "text": "貼上已送出",
+      "source": "粘贴已发出"
+    },
+    "Performance.InputRetryCard": {
+      "text": "重試結果卡片",
+      "source": "重试结果卡片"
+    },
+    "Performance.InputStreaming": {
+      "text": "串流輸入處理完成",
+      "source": "流式输入处理完成"
+    },
+    "Performance.InputStreamingFallback": {
+      "text": "串流結果卡片",
+      "source": "流式结果卡片"
+    },
+    "Performance.InputInputException": {
+      "text": "輸入異常",
+      "source": "输入异常"
+    },
+    "App.NoMicrophone": {
+      "text": "沒有偵測到麥克風，請連接後再試。",
+      "source": "没有检测到麦克风，请连接后再试。"
+    },
+    "App.SelectedMicrophoneUnavailable": {
+      "text": "所選麥克風未連接，請重新連接或在設定中更換。",
+      "source": "所选麦克风未连接，请重新连接或在设置中更换。"
+    },
+    "App.AudioReleasePending": {
+      "text": "麥克風還沒釋放，請稍後再試。如果一直如此，請結束並重新開啟琢言。",
+      "source": "麦克风还没释放，请稍后再试。一直这样的话，请退出并重新打开琢言。"
+    },
+    "TrayMenu.SelectMicrophone": {
+      "text": "選擇麥克風",
+      "source": "选择麦克风"
+    },
+    "TrayMenu.NoMicrophones": {
+      "text": "無可用麥克風",
+      "source": "无可用麦克风"
+    },
+    "TrayMenu.MicrophonesFailed": {
+      "text": "無法讀取麥克風列表",
+      "source": "无法读取麦克风列表"
+    },
+    "PasswordBox.Show": {
+      "text": "顯示密碼",
+      "source": "显示密码"
+    },
+    "PasswordBox.Hide": {
+      "text": "隱藏密碼",
+      "source": "隐藏密码"
+    },
+    "MainWindow.Maximize": {
+      "text": "最大化",
+      "source": "最大化"
+    },
+    "MainWindow.Restore": {
+      "text": "向下還原",
+      "source": "向下还原"
+    },
+    "Permissions.Progress": {
+      "text": "已開啟 {0} / {1}",
+      "source": "已开启 {0} / {1}"
+    },
+    "Permissions.Later": {
+      "text": "稍後設定",
+      "source": "稍后设置"
+    },
+    "Transcription.StatusPermissions": {
+      "text": "待開啟權限",
+      "source": "待开启权限"
+    },
+    "Transcription.StatusPermissionsHint": {
+      "text": "點擊查看並開啟系統權限（快捷鍵：{0}）",
+      "source": "点击查看并开启系统权限（快捷键：{0}）"
+    },
+    "Transcription.StatusMissingKey": {
+      "text": "待設定密鑰",
+      "source": "待配置密钥"
+    },
+    "Transcription.StatusMissingKeyHint": {
+      "text": "點擊前往設定填寫阿里雲百煉 API Key（快捷鍵：{0}）",
+      "source": "点击前往设置填写阿里云百炼 API Key（快捷键：{0}）"
+    },
+    "Transcription.StatusReconnect": {
+      "text": "連線異常",
+      "source": "连接异常"
+    },
+    "Recognition.ModeWithContext": {
+      "text": "{0} · 上下文",
+      "source": "{0} · 上下文"
+    },
+    "Transcription.TrustBadge": {
+      "text": "自備密鑰 · 用戶端直連 · 零中間商留存",
+      "source": "自带密钥 · 客户端直连 · 零中间商留存"
+    },
+    "Transcription.KeyGuideTitle": {
+      "text": "設定阿里雲百煉 API Key",
+      "source": "配置阿里云百炼 API Key"
+    },
+    "Transcription.KeyGuideDescriptionMac": {
+      "text": "語音與文字僅直連你自己的阿里雲帳號，不經過任何第三方伺服器，密鑰加密儲存於本機鑰匙圈。",
+      "source": "语音与文本仅直连你自己的阿里云账号，不经过任何第三方服务器，密钥加密保存在本机钥匙串。"
+    },
+    "Transcription.KeyGuideDescriptionWindows": {
+      "text": "語音與文字僅直連你自己的阿里雲帳號，不經過任何第三方伺服器，密鑰加密儲存於 Windows 認證管理員。",
+      "source": "语音与文本仅直连你自己的阿里云账号，不经过任何第三方服务器，密钥加密保存在 Windows 凭据管理器。"
+    },
+    "Transcription.KeyStep1Title": {
+      "text": "開通百煉取得密鑰",
+      "source": "开通百炼获取密钥"
+    },
+    "Transcription.KeyStep1Hint": {
+      "text": "支援北京地域 API Key",
+      "source": "支持北京地域 API Key"
+    },
+    "Transcription.KeyStep2Title": {
+      "text": "貼上並驗證連通性",
+      "source": "粘贴并验证连通性"
+    },
+    "Transcription.KeyStep2HintMac": {
+      "text": "自動存入系統鑰匙圈",
+      "source": "自动存入系统钥匙串"
+    },
+    "Transcription.KeyStep2HintWindows": {
+      "text": "自動存入認證管理員",
+      "source": "自动存入凭据管理器"
+    },
+    "Transcription.KeyStep3Title": {
+      "text": "按下快捷鍵說話",
+      "source": "按下快捷键说话"
+    },
+    "Transcription.KeyStep3Hint": {
+      "text": "自動去口頭禪並輸入",
+      "source": "自动去口头禅并输入"
+    },
+    "Transcription.GoConfigureKey": {
+      "text": "前往設定填寫密鑰",
+      "source": "前往设置填写密钥"
+    },
+    "Transcription.HowToGetKey": {
+      "text": "如何取得阿里雲百煉 API Key？",
+      "source": "如何获取阿里云百炼 API Key？"
+    },
+    "Transcription.MissingKeyBanner": {
+      "text": "尚未設定 API Key，填寫後即可開始新的語音轉錄。",
+      "source": "尚未配置 API Key，填写后即可开始新的语音转录。"
+    },
+    "Transcription.GetKeyLink": {
+      "text": "取得密鑰",
+      "source": "获取密钥"
+    },
+    "Transcription.MacBookPageUpHint": {
+      "text": "MacBook 內建鍵盤請按 Fn + ↑",
+      "source": "MacBook 内置键盘请按 Fn + ↑"
+    },
+    "Transcription.MacBookPageDownHint": {
+      "text": "MacBook 內建鍵盤請按 Fn + ↓",
+      "source": "MacBook 内置键盘请按 Fn + ↓"
+    },
+    "Transcription.TapGestureTitle": {
+      "text": "輕按切換 · 適合長段口述",
+      "source": "轻按切换 · 适合长段口述"
+    },
+    "Transcription.TapGestureHint": {
+      "text": "按一次開始錄音，說完再按一次結束並輸入。",
+      "source": "按一次开始录音，说完再按一次结束并输入。"
+    },
+    "Transcription.HoldGestureTitle": {
+      "text": "按住說話 · 適合短句快回",
+      "source": "按住说话 · 适合短句快回"
+    },
+    "Transcription.HoldGestureHint": {
+      "text": "按住不放直接說話，鬆開手指即結束並輸入。",
+      "source": "按住不放直接说话，松开手指即结束并输入。"
+    },
+    "Transcription.ReadyFooter": {
+      "text": "文字會自動輸入到目前游標處；若焦點不可輸入，將彈出結果卡片供一鍵複製。",
+      "source": "文字会自动输入到当前光标处；若焦点不可输入，将弹出结果卡片供一键复制。"
+    },
+    "HistoryView.SearchPlaceholder": {
+      "text": "搜尋歷史轉錄內容…",
+      "source": "搜索历史转录内容…"
+    },
+    "HistoryView.ClearSearch": {
+      "text": "清除搜尋",
+      "source": "清空搜索"
+    },
+    "HistoryView.NoSearchResults": {
+      "text": "沒有相符的歷史記錄",
+      "source": "没有匹配的历史记录"
+    },
+    "HistoryView.NoSearchResultsHint": {
+      "text": "試試其他關鍵字，或清除搜尋以查看全部記錄。",
+      "source": "试试其他关键词，或清空搜索查看全部记录。"
+    },
+    "DictionaryView.TotalCount": {
+      "text": "共 {0} 個詞條",
+      "source": "共 {0} 个词条"
+    },
+    "DictionaryView.TotalCountOne": {
+      "text": "共 {0} 個詞條",
+      "source": "共 {0} 个词条"
+    },
+    "DictionaryView.FilteredCount": {
+      "text": "符合 {0} / {1} 個詞條",
+      "source": "匹配 {0} / {1} 个词条"
+    },
+    "DictionaryView.BatchManage": {
+      "text": "批次管理",
+      "source": "批量管理"
+    },
+    "DictionaryView.BatchManageHint": {
+      "text": "批次勾選並刪除多個詞條",
+      "source": "批量勾选并删除多个词条"
+    },
+    "DictionaryView.DoneBatch": {
+      "text": "完成管理",
+      "source": "完成管理"
+    },
+    "DictionaryView.SelectAll": {
+      "text": "全選",
+      "source": "全选"
+    },
+    "DictionaryView.SelectedCount": {
+      "text": "已選 {0} / {1} 個詞條",
+      "source": "已选 {0} / {1} 个词条"
+    },
+    "DictionaryView.FilterPlaceholder": {
+      "text": "篩選詞條…",
+      "source": "筛选词条…"
+    },
+    "DictionaryView.ClearFilter": {
+      "text": "清空篩選",
+      "source": "清空筛选"
+    },
+    "DictionaryView.NoFilterResults": {
+      "text": "沒有符合的詞條",
+      "source": "没有匹配的词条"
+    },
+    "DictionaryView.NoFilterResultsHint": {
+      "text": "試試其他關鍵字，或清空篩選檢視全部詞條。",
+      "source": "试试其他关键词，或清空筛选查看全部词条。"
+    },
+    "DictionaryView.ConfirmDeleteTitle": {
+      "text": "刪除所選詞條？",
+      "source": "删除所选词条？"
+    },
+    "DictionaryView.ConfirmDeleteDescription": {
+      "text": "將從個人詞典中刪除選取的 {0} 個詞條，無法復原。",
+      "source": "将从个人词典中删除选中的 {0} 个词条，无法恢复。"
+    },
+    "DictionaryView.ConfirmDeleteDescriptionOne": {
+      "text": "將從個人詞典中刪除選取的 1 個詞條，無法復原。",
+      "source": "将从个人词典中删除选中的 1 个词条，无法恢复。"
+    },
+    "Performance.PeriodAll": {
+      "text": "全部",
+      "source": "全部"
+    },
+    "Performance.ModeAll": {
+      "text": "全部",
+      "source": "全部"
+    },
+    "Performance.ModeBatch": {
+      "text": "整段辨識",
+      "source": "整段识别"
+    },
+    "Performance.ModeStreaming": {
+      "text": "串流輸出",
+      "source": "流式输出"
+    },
+    "Performance.ModeBatchPolish": {
+      "text": "整段 · 成文",
+      "source": "整段 · 成文"
+    },
+    "Performance.CompletionRateTitle": {
+      "text": "轉錄完成率",
+      "source": "转录完成率"
+    },
+    "Performance.FirstResultBadge": {
+      "text": "首字 {0}",
+      "source": "首字 {0}"
+    },
+    "Performance.PostStopBadge": {
+      "text": "結束後等待",
+      "source": "结束后等待"
+    },
+    "Performance.NoWaitSamplesBadge": {
+      "text": "尚無樣本",
+      "source": "暂无样本"
+    },
+    "Performance.BasedOnSamples": {
+      "text": "基於 {0} 次完成記錄",
+      "source": "基于 {0} 次完成记录"
+    },
+    "Performance.BelowP95Threshold": {
+      "text": "滿 20 次後計算（目前 {0} 次）",
+      "source": "满 20 次后计算（当前 {0} 次）"
+    },
+    "Performance.BadgeCompleted": {
+      "text": "完成 {0}",
+      "source": "完成 {0}"
+    },
+    "Performance.BadgeTimeout": {
+      "text": "逾時 {0}",
+      "source": "超时 {0}"
+    },
+    "Performance.BadgeFailed": {
+      "text": "失敗 {0}",
+      "source": "失败 {0}"
+    },
+    "Performance.BadgeFallback": {
+      "text": "成文回退 {0}",
+      "source": "成文回退 {0}"
+    },
+    "Performance.BadgeInputError": {
+      "text": "輸入異常 {0}",
+      "source": "输入异常 {0}"
+    },
+    "Performance.BadgeCard": {
+      "text": "結果卡片 {0}",
+      "source": "结果卡片 {0}"
+    },
+    "Performance.ExcludedCancelled": {
+      "text": "取消 {0}",
+      "source": "取消 {0}"
+    },
+    "Performance.ExcludedActive": {
+      "text": "進行中 {0}",
+      "source": "进行中 {0}"
+    },
+    "Performance.ExcludedIncomplete": {
+      "text": "不完整 {0}",
+      "source": "不完整 {0}"
+    },
+    "Performance.DailyTrend": {
+      "text": "每日結束後等待趨勢",
+      "source": "每日结束后等待趋势"
+    },
+    "Performance.RecentActiveDays": {
+      "text": "最近 10 個活躍日",
+      "source": "最近 10 个活跃日"
+    },
+    "Performance.LegendRecognition": {
+      "text": "辨識等待",
+      "source": "识别等待"
+    },
+    "Performance.LegendPolish": {
+      "text": "成文潤飾",
+      "source": "成文润色"
+    },
+    "Performance.LegendDelivery": {
+      "text": "輸入交付",
+      "source": "输入交付"
+    },
+    "Performance.GroupSummary": {
+      "text": "{0} · {1} · 憑證修訂 {2}",
+      "source": "{0} · {1} · 凭据修订 {2}"
+    },
+    "Performance.TrendDateFormat": {
+      "text": "M月d日",
+      "source": "M月d日"
+    },
+    "Performance.RunCount": {
+      "text": "{0} 次",
+      "source": "{0} 次"
+    },
+    "Performance.RunCountOne": {
+      "text": "{0} 次",
+      "source": "{0} 次"
+    },
+    "Performance.TrendTooltip": {
+      "text": "辨識中位：{0} · 成文中位：{1} · 交付中位：{2}\n版本：{3}",
+      "source": "识别中位：{0} · 成文中位：{1} · 交付中位：{2}\n版本：{3}"
+    },
+    "Performance.ClickToInspect": {
+      "text": "點擊任意記錄檢視分段耗時",
+      "source": "点击任意记录查看分段耗时"
+    },
+    "Performance.ColTime": {
+      "text": "時間",
+      "source": "时间"
+    },
+    "Performance.ColMode": {
+      "text": "模式",
+      "source": "模式"
+    },
+    "Performance.ColStatus": {
+      "text": "狀態",
+      "source": "状态"
+    },
+    "Performance.ColAudio": {
+      "text": "音訊",
+      "source": "音频"
+    },
+    "Performance.ColTotalWait": {
+      "text": "總等待",
+      "source": "总等待"
+    },
+    "Performance.RetryShort": {
+      "text": "重試",
+      "source": "重试"
+    },
+    "Performance.StatusFallback": {
+      "text": "原話完成",
+      "source": "原话完成"
+    },
+    "Performance.StatusTimeout": {
+      "text": "請求逾時",
+      "source": "请求超时"
+    },
+    "Performance.DetailHeading": {
+      "text": "單次耗時分解 · {0}",
+      "source": "单次耗时分解 · {0}"
+    },
+    "Performance.CopyDetail": {
+      "text": "複製診斷詳情",
+      "source": "复制诊断详情"
+    },
+    "Performance.DetailCopied": {
+      "text": "已複製單次診斷詳情",
+      "source": "已复制单次诊断详情"
+    },
+    "Performance.OperationShort": {
+      "text": "ID: {0}",
+      "source": "ID: {0}"
+    },
+    "Performance.HttpStatus": {
+      "text": "HTTP {0}",
+      "source": "HTTP {0}"
+    },
+    "Performance.StageLabelAudio": {
+      "text": "按鍵收音",
+      "source": "按键收音"
+    },
+    "Performance.StageLabelAsr": {
+      "text": "語音辨識",
+      "source": "语音识别"
+    },
+    "Performance.StageLabelPolish": {
+      "text": "自然成文",
+      "source": "自然成文"
+    },
+    "Performance.StageLabelFirstResult": {
+      "text": "首字回應",
+      "source": "首字响应"
+    },
+    "Performance.StageLabelFinish": {
+      "text": "停止收尾",
+      "source": "停止收尾"
+    },
+    "Performance.StageLabelInput": {
+      "text": "文字輸入",
+      "source": "文字输入"
+    },
+    "Performance.DetailSummaryFooter": {
+      "text": "結束後總等待 {0} · {1} · 上下文增強：{2}",
+      "source": "结束后总等待 {0} · {1} · 上下文增强：{2}"
+    },
+    "Performance.ShowTimeline": {
+      "text": "展開階段明細",
+      "source": "展开阶段明细"
+    },
+    "Performance.HideTimeline": {
+      "text": "收起階段明細",
+      "source": "收起阶段明细"
+    },
+    "Performance.YesterdayTime": {
+      "text": "昨天 {0}",
+      "source": "昨天 {0}"
+    },
+    "Performance.ShortSeconds": {
+      "text": "{0}s",
+      "source": "{0}s"
+    },
+    "ShortcutWindow.ToggleHintMacPageUp": {
+      "text": "輕按開始/結束；按住說話，鬆開即完成 · MacBook 可按 Fn + ↑",
+      "source": "轻按开始/结束；按住说话，松手即完成 · MacBook 可按 Fn + ↑"
+    },
+    "ShortcutWindow.ToggleHintMacPageDown": {
+      "text": "輕按開始/結束；按住說話，鬆開即完成 · MacBook 可按 Fn + ↓",
+      "source": "轻按开始/结束；按住说话，松手即完成 · MacBook 可按 Fn + ↓"
+    },
+    "Settings.MicrophoneTestTitle": {
+      "text": "麥克風測試",
+      "source": "麦克风测试"
+    },
+    "Settings.MicrophoneTestSubtitle": {
+      "text": "說話檢查收音電平，測試音訊僅在本機即時計算不上傳。",
+      "source": "说话检查收音电平，测试音频仅在本机实时计算不上传。"
+    },
+    "Settings.MeterWaiting": {
+      "text": "等待說話 · {0} dB",
+      "source": "等待说话 · {0} dB"
+    },
+    "Settings.MeterQuiet": {
+      "text": "音量偏小 · {0} dB",
+      "source": "音量偏小 · {0} dB"
+    },
+    "Settings.MeterClear": {
+      "text": "收音清晰 · {0} dB",
+      "source": "收音清晰 · {0} dB"
+    },
+    "Settings.MeterPeak": {
+      "text": "音量偏高 · {0} dB",
+      "source": "音量偏高 · {0} dB"
+    },
+    "History.LocalHistoryTitle": {
+      "text": "本機轉錄歷史",
+      "source": "本地转录历史"
+    },
+    "HistoryView.LocalRecordCount": {
+      "text": "僅儲存在本機，共 {0} 筆記錄。",
+      "source": "仅保存在本机，共 {0} 条记录。"
+    },
+    "HistoryView.LocalRecordCountOne": {
+      "text": "僅儲存在本機，共 {0} 筆記錄。",
+      "source": "仅保存在本机，共 {0} 条记录。"
+    },
+    "BackupWindow.ExportHeading": {
+      "text": "匯出加密備份",
+      "source": "导出加密备份"
+    },
+    "BackupWindow.RestoreHeading": {
+      "text": "還原加密備份",
+      "source": "恢复加密备份"
+    },
+    "BackupWindow.PasswordLengthReady": {
+      "text": "長度達標",
+      "source": "长度达标"
+    },
+    "BackupWindow.PasswordLengthProgress": {
+      "text": "{0} / {1} 位",
+      "source": "{0} / {1} 位"
+    },
+    "Help.Title": {
+      "text": "說明",
+      "source": "帮助"
+    },
+    "Help.QuickStart": {
+      "text": "快速上手",
+      "source": "快速上手"
+    },
+    "Help.Shortcut": {
+      "text": "快捷鍵與錄音",
+      "source": "快捷键与录音"
+    },
+    "Help.CurrentShortcut": {
+      "text": "目前快捷鍵：{0}",
+      "source": "当前快捷键：{0}"
+    },
+    "Help.Gestures": {
+      "text": "輕按開始，再按結束；按住說話，放開結束。按 Esc 取消。",
+      "source": "轻按开始，再按结束；按住说话，松手结束。按 Esc 取消。"
+    },
+    "Help.MacPageUp": {
+      "text": "MacBook：Fn + ↑",
+      "source": "MacBook：Fn + ↑"
+    },
+    "Help.MacPageDown": {
+      "text": "MacBook：Fn + ↓",
+      "source": "MacBook：Fn + ↓"
+    },
+    "Help.ShortcutSettings": {
+      "text": "設定快捷鍵與麥克風",
+      "source": "配置快捷键与麦克风"
+    },
+    "Help.ApiKey": {
+      "text": "取得阿里雲百煉 API Key",
+      "source": "获取阿里云百炼 API Key"
+    },
+    "Help.KeySteps": {
+      "text": "1. 登入阿里雲百煉控制台，選擇北京地域。\n2. 建立 API Key。\n3. 貼到「設定 › 辨識與金鑰」，點擊「測試並儲存」。",
+      "source": "1. 登录阿里云百炼控制台，选择北京地域。\n2. 创建 API Key。\n3. 粘贴到「设置 › 识别与密钥」，点击「测试并保存」。"
+    },
+    "Help.Console": {
+      "text": "開啟百煉控制台",
+      "source": "打开百炼控制台"
+    },
+    "Help.Settings": {
+      "text": "前往設定",
+      "source": "前往设置"
+    },
+    "Help.Permissions": {
+      "text": "系統權限",
+      "source": "系统权限"
+    },
+    "Help.PermissionsBody": {
+      "text": "輔助使用用於輸入文字，輸入監控用於監聽快捷鍵，麥克風用於錄音。更新後系統可能撤回授權，請重新開啟。",
+      "source": "辅助功能用于输入文字，输入监控用于监听快捷键，麦克风用于录音。更新后系统可能撤回授权，请重新开启。"
+    },
+    "Help.PermissionGuide": {
+      "text": "開啟權限引導",
+      "source": "打开权限引导"
+    },
+    "Help.Features": {
+      "text": "功能與模式",
+      "source": "功能与模式"
+    },
+    "Help.Modes": {
+      "text": "整段辨識與串流輸出",
+      "source": "整段识别与流式输出"
+    },
+    "Help.ModesWindows": {
+      "text": "整段說完後統一辨識，適合郵件、文件和長段口述，長錄音自動分段。串流在支援的輸入框中即時逐句輸入，適合聊天和短句；受阻時使用結果卡片。",
+      "source": "整段说完后统一识别，适合邮件、文档和长段口述，长录音自动分段。流式在支持的输入框中实时逐句输入，适合聊天和短句；受阻时使用结果卡片。"
+    },
+    "Help.ModesMac": {
+      "text": "整段說完後統一辨識，適合郵件、文件和長段口述，長錄音自動分段。串流在卡片中即時預覽，結束後嘗試貼上，適合聊天和短句。",
+      "source": "整段说完后统一识别，适合邮件、文档和长段口述，长录音自动分段。流式在卡片中实时预览，结束后尝试粘贴，适合聊天和短句。"
+    },
+    "Help.Polish": {
+      "text": "自然成文與原聲直出",
+      "source": "自然成文与原声直出"
+    },
+    "Help.PolishBody": {
+      "text": "自然成文去除口頭禪，並在整段模式下修正明確聽錯的詞，不改寫成書面語；原聲直出保留辨識原樣。",
+      "source": "自然成文去口头禅，并在整段模式下纠正明确听错的词，不做书面化改写；原声直出保留识别原样。"
+    },
+    "Help.Dictionary": {
+      "text": "個人詞典",
+      "source": "个人词典"
+    },
+    "Help.DictionaryBody": {
+      "text": "加入人名、專案名稱和術語作為熱詞輔助辨識，不做強制替換。",
+      "source": "添加人名、项目名和术语作为热词辅助识别，不做强制替换。"
+    },
+    "Help.OpenDictionary": {
+      "text": "前往詞典",
+      "source": "前往词典"
+    },
+    "Help.Context": {
+      "text": "上下文增強",
+      "source": "上下文增强"
+    },
+    "Help.ContextBody": {
+      "text": "預設關閉。開啟後參考最近 5 筆成功轉錄輔助辨識；不儲存歷史時無法使用。",
+      "source": "默认关闭。开启后参考最近 5 条成功转录辅助识别；历史不保存时不可用。"
+    },
+    "Help.Faq": {
+      "text": "常見問題",
+      "source": "常见问题"
+    },
+    "Help.DeliveryQuestion": {
+      "text": "文字沒有自動輸入到游標處怎麼辦？",
+      "source": "文字没有自动输入到光标处怎么办？"
+    },
+    "Help.DeliveryWindows": {
+      "text": "已識別的密碼欄位、無法使用的控制項或本應用程式視窗會顯示結果卡片；一般權限下可能無法向系統管理員權限視窗自動輸入。錄音期間請保持預期輸入框的焦點；若文字未出現，可在下次錄音前透過系統匣「顯示上次結果」取回，或到「轉錄」頁複製。",
+      "source": "已识别的密码框、不可用控件或本应用窗口会弹出结果卡片；普通权限下可能无法向管理员权限窗口自动输入。录音期间请保持预期输入框的焦点；若文字未出现，可在下一次录音前通过托盘「显示上次结果」取回，或到「转录」页复制。"
+    },
+    "Help.DeliveryMac": {
+      "text": "已識別的密碼欄位、無法使用的控制項或本應用程式視窗會顯示結果卡片。錄音期間請保持預期輸入框的焦點；若文字未出現，可在下次錄音前透過選單列「顯示上次結果」取回，或到「轉錄」頁複製。",
+      "source": "已识别的密码框、不可用控件或本应用窗口会弹出结果卡片。录音期间请保持预期输入框的焦点；若文字未出现，可在下一次录音前通过菜单栏「显示上次结果」取回，或到「转录」页复制。"
+    },
+    "Help.RetryQuestion": {
+      "text": "辨識失敗或逾時，說的話會遺失嗎？",
+      "source": "识别失败或超时，说的话会丢吗？"
+    },
+    "Help.RetryBody": {
+      "text": "失敗錄音暫存於本機，可在「轉錄」頁對應記錄點擊「重試」。關閉歷史儲存時，僅能在本次工作階段、下次錄音前重試；本機儲存失敗時也僅限這段時間。",
+      "source": "失败录音暂存本机，可在「转录」页对应记录点击「重试」。关闭历史保存时，仅能在本次会话、下一次录音前重试；本机保存失败时也仅限这段时间。"
+    },
+    "Help.ShortcutQuestion": {
+      "text": "快捷鍵沒反應或顯示已被占用？",
+      "source": "快捷键没反应或提示被占用？"
+    },
+    "Help.ShortcutWindows": {
+      "text": "檢查是否與其他軟體衝突，並在「設定」更換快捷鍵。單修飾鍵衝突無法自動偵測，可改用其他組合。",
+      "source": "检查是否与其他软件冲突，并在「设置」更换快捷键。单修饰键冲突无法自动检测，可改用其他组合。"
+    },
+    "Help.ShortcutMac": {
+      "text": "檢查「輸入監控」與「輔助使用」權限，更新後可能需要重新開啟。單修飾鍵衝突無法自動偵測，可在「設定」更換組合。",
+      "source": "检查「输入监控」与「辅助功能」权限，更新后可能需要重新开启。单修饰键冲突无法自动检测，可在「设置」更换组合。"
+    },
+    "Help.MigrationQuestion": {
+      "text": "如何將資料移轉到新電腦？",
+      "source": "如何在新电脑上迁移数据？"
+    },
+    "Help.MigrationBody": {
+      "text": "在「設定 › 資料與備份」匯出密碼加密的本機備份，再於新電腦匯入。備份不含 API Key，還原後需重新填寫。",
+      "source": "在「设置 › 数据与备份」导出密码加密的本地备份，再在新电脑导入。备份不含 API Key，恢复后需重新填写。"
+    },
+    "Help.DiagnosticsQuestion": {
+      "text": "遇到異常如何排查與匯出資訊？",
+      "source": "遇到异常如何排障与导出信息？"
+    },
+    "Help.DiagnosticsBody": {
+      "text": "在「診斷」頁查看耗時與失敗明細，或在「設定 › 資料與備份」匯出本機診斷 ZIP 封裝。診斷包不含轉錄內文、音訊與金鑰。",
+      "source": "在「诊断」页查看耗时与失败明细，或在「设置 › 数据与备份」导出本地诊断包 ZIP。诊断包不含转录正文、音频与密钥。"
+    },
+    "Help.OpenDiagnostics": {
+      "text": "前往診斷",
+      "source": "前往诊断"
+    },
+    "Help.Privacy": {
+      "text": "隱私邊界與關於",
+      "source": "隐私边界与关于"
+    },
+    "Help.PrivacyBody": {
+      "text": "自備 API Key 直接連線阿里雲百煉，無第三方中間伺服器、無帳號系統與遙測回報。歷史、詞典與本機統計均存於本機；錄音、熱詞及開啟上下文增強後的近期記錄僅直接傳送給設定的模型供應商。整段自然成文也會將辨識原文和相關詞典候選詞傳送給同一供應商校對。",
+      "source": "自带 API Key 直连阿里云百炼，无第三方中间服务器、无账号系统与遥测上报。历史、词典与本机统计均存本机；录音、热词和开启上下文增强后的近期记录仅直接发送给配置的模型厂商。整段自然成文也会将识别原文和相关词典候选词发送给同一厂商校对。"
+    },
+    "Help.KeyWindows": {
+      "text": "API Key 加密儲存於本機 Windows 認證管理員。",
+      "source": "API Key 加密保存在本机 Windows 凭据管理器。"
+    },
+    "Help.KeyMac": {
+      "text": "API Key 加密儲存於本機 macOS 鑰匙圈。",
+      "source": "API Key 加密保存在本机 macOS 钥匙串。"
+    },
+    "Help.Version": {
+      "text": "琢言 · Verbic {0}",
+      "source": "琢言 · Verbic {0}"
+    },
+    "Help.License": {
+      "text": "依 MIT 授權條款開放原始碼。",
+      "source": "基于 MIT 许可开源。"
+    },
+    "ShortcutBinding.FnAlone": {
+      "text": "單獨按下 Fn 會觸發系統功能，請搭配 Control、Option、Shift 或 Command。",
+      "source": "Fn 单独按下会触发系统功能，请搭配 Control、Option、Shift 或 Command。"
+    },
+    "ShortcutBinding.MacSingleKeyHint": {
+      "text": "單鍵可使用左右 Control、Option、Shift、Command，以及 F1–F20 或 PgUp/PgDn；字母和空格請搭配修飾鍵。",
+      "source": "单键可使用左右 Control、Option、Shift、Command，以及 F1–F20 或 PgUp/PgDn；字母和空格请搭配修饰键。"
+    },
+    "ShortcutBinding.LeftControl": {
+      "text": "左 Control",
+      "source": "左 Control"
+    },
+    "ShortcutBinding.RightControl": {
+      "text": "右 Control",
+      "source": "右 Control"
+    },
+    "ShortcutBinding.LeftOption": {
+      "text": "左 Option",
+      "source": "左 Option"
+    },
+    "ShortcutBinding.RightOption": {
+      "text": "右 Option",
+      "source": "右 Option"
+    },
+    "ShortcutBinding.LeftShift": {
+      "text": "左 Shift",
+      "source": "左 Shift"
+    },
+    "ShortcutBinding.RightShift": {
+      "text": "右 Shift",
+      "source": "右 Shift"
+    },
+    "BackupWindow.MacOnlyShortcut": {
+      "text": "\n備份中的快捷鍵僅適用於 Mac，已保留本機原快捷鍵。",
+      "source": "\n备份中的快捷键仅适用于 Mac，已保留本机原快捷键。"
+    }
+  }
+}

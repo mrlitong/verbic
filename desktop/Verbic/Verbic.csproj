@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The Windows head: Program, the Windows implementations of the shared app's platform ports
+         (WindowsPlatform), the single-instance lock and the Windows self-tests. The interface lives in
+         Verbic.App, the Windows platform layer in Verbic.Windows.Native. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Verbic</AssemblyName>
+    <RootNamespace>Verbic</RootNamespace>
+    <!-- The Windows product version: tools/build-windows.ps1 adds the build identity, and the shared
+         app's tray menu and preview report read it from the entry assembly. -->
+    <Version>0.1.0</Version>
+    <Product>琢言 · Verbic</Product>
+    <Description>Speak naturally. Write clearly. 自然说，清晰表达。</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/verbic.ico</ApplicationIcon>
+    <!-- Avalonia.props arrives through Verbic.App and adds this list; clearing it skips
+         Avalonia.BuildServices build-time telemetry. -->
+    <UsedAvaloniaProducts></UsedAvaloniaProducts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Localization/Validation/**/*.cs" />
+    <ProjectReference Include="../Verbic.Core/Verbic.Core.csproj" />
+    <ProjectReference Include="../Verbic.App/Verbic.App.csproj" />
+    <ProjectReference Include="../Verbic.Windows.Native/Verbic.Windows.Native.csproj" />
+    <!-- The window, taskbar and notification-area icon (avares://Verbic/Assets/verbic.ico). verbic.png
+         stays here for Verbic.App, which links it. -->
+    <AvaloniaResource Include="Assets/verbic.ico" />
+  </ItemGroup>
+  <!-- Publish: the native libraries' debug symbols (libSkiaSharp.pdb, libHarfBuzzSharp.pdb, about 105 MB)
+       stay out. The small symbols of this solution's own assemblies stay next to Verbic.exe, as with the
+       WPF client, so startup-error.log stack traces keep their line numbers. -->
+  <Target Name="ExcludeNativeSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' and !$([System.String]::Copy('%(Filename)').StartsWith('Verbic'))" />
+    </ItemGroup>
+  </Target>
+  <!-- Language packs in Core; text in this head and in the Windows native layer it ships. The shared
+       app validates its own folder when it builds. -->
+  <Target Name="ValidateLocalization" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup><LocalizationValidationArtifacts>$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'localization-validation'))</LocalizationValidationArtifacts></PropertyGroup>
+    <Exec Command="dotnet run --project &quot;$(MSBuildProjectDirectory)/Localization/Validation/Validation.csproj&quot; --artifacts-path &quot;$(LocalizationValidationArtifacts)&quot; -- &quot;$(MSBuildProjectDirectory)/../Verbic.Core&quot; &quot;$(MSBuildProjectDirectory)&quot; &quot;$(MSBuildProjectDirectory)/../Verbic.Windows.Native&quot;" />
+  </Target>
+</Project>
